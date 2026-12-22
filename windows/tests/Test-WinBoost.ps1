@@ -32,7 +32,7 @@ $matrix = @(
 
 Write-Host "=== Testing OS/Arch dry-run matrix ==="
 foreach ($m in $matrix) {
-    $out = (& $winBoost -DryRun -SimOS $m.OS -SimArch $m.Arch -Preset Full -NonInteractive | Out-String)
+    $out = (& $winBoost -DryRun -SimOS $m.OS -SimArch $m.Arch -Preset Full -NonInteractive *>&1 | Out-String -Width 4096)
     Assert-True ($LASTEXITCODE -eq 0) ("DryRun Full preset exits 0 on {0} {1}" -f $m.OS, $m.Arch)
     Assert-True ($out -match "failed=0") ("DryRun Full preset has failed=0 on {0} {1}" -f $m.OS, $m.Arch)
     if ($m.OS -eq "Win7" -and $m.Arch -eq "x86") {

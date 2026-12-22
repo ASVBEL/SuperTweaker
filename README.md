@@ -2,7 +2,7 @@
 
 > Windows (7 x86/x64 -> 11) + Linux (Ubuntu, Debian, Mint, Arch) in one repository. Formerly published as os-boost.
 
-All-in-one **MakuTweaker-style** interactive system tweaker, junk cleaner, and software setup toolkit for **Windows** (Windows 7 32-bit x86 through Windows 11 x64/ARM64) and **Linux** (**Ubuntu**, **Debian**, **Linux Mint**, and **Arch Linux**) — in **one single repository**.
+All-in-one interactive checkbox-style system tweaker, junk cleaner, and software setup toolkit for **Windows** (Windows 7 32-bit x86 through Windows 11 x64/ARM64) and **Linux** (**Ubuntu**, **Debian**, **Linux Mint**, and **Arch Linux**) — in **one single repository**.
 
 > Looking for macOS? See our companion repo **[mac-boost](https://github.com/ASVBEL/mac-boost)**.
 

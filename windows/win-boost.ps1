@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    win-boost - MakuTweaker-style interactive system tweaker, cleaner & setup tool
+    win-boost - Interactive checkbox-style system tweaker, cleaner & setup tool
     for Windows 7 (32-bit x86 / 64-bit x64), Windows 8, 8.1, 10, and 11.
 
 .DESCRIPTION
@@ -31,10 +31,14 @@ param(
 )
 
 $ErrorActionPreference = "Continue"
-$script:Version = "1.0.0"
+$script:Version = "1.1.0"
 
 # Paths (PS 2.0+ safe)
-$script:StateDir = if ($env:WIN_BOOST_STATE_DIR) { $env:WIN_BOOST_STATE_DIR } else { Join-Path $env:USERPROFILE ".win-boost" }
+if ($env:WIN_BOOST_STATE_DIR) {
+    $script:StateDir = $env:WIN_BOOST_STATE_DIR
+} else {
+    $script:StateDir = Join-Path $env:USERPROFILE ".win-boost"
+}
 $script:BaselineFile = Join-Path $script:StateDir "baseline.tsv"
 $script:RestorePointMarker = Join-Path $script:StateDir "restore-point.marker"
 $script:DownloadDir = Join-Path $script:StateDir "downloads"
@@ -114,7 +118,11 @@ function Detect-Environment {
         $script:DetectedArch = $SimArch
         $script:IsSimulated = $true
     } else {
-        $archRaw = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
+        if ($env:PROCESSOR_ARCHITEW6432) {
+            $archRaw = $env:PROCESSOR_ARCHITEW6432
+        } else {
+            $archRaw = $env:PROCESSOR_ARCHITECTURE
+        }
         if ($archRaw -match "ARM64") {
             $script:DetectedArch = "ARM64"
         } elseif ($archRaw -match "64") {
@@ -166,6 +174,48 @@ function Detect-Environment {
     $script:OsLabel = Get-OsFriendlyName $script:DetectedOS
 }
 
+function Get-RegValueUnexpanded {
+    param($RegKey, [string]$Name)
+    # RegistryValueOptions exists only in .NET 4.0+; stock Windows 7 ships .NET 2.0/3.5.
+    $optsType = "Microsoft.Win32.RegistryValueOptions" -as [type]
+    if ($null -ne $optsType) {
+        try {
+            $opt = [Enum]::Parse($optsType, "DoNotExpandEnvironmentNames")
+            return $RegKey.GetValue($Name, $null, $opt)
+        } catch { }
+    }
+    return $RegKey.GetValue($Name, $null)
+}
+
+function Test-FileExistsSafe {
+    param([string]$Path)
+    if ([string]::IsNullOrEmpty($Path)) { return $false }
+    return [System.IO.File]::Exists($Path)
+}
+
+function Test-DirExistsSafe {
+    param([string]$Path)
+    if ([string]::IsNullOrEmpty($Path)) { return $false }
+    return [System.IO.Directory]::Exists($Path)
+}
+
+function Test-PathExistsSafe {
+    # Uses .NET APIs (PS 2.0 compatible) that treat names literally.
+    param([string]$Path)
+    return ((Test-FileExistsSafe $Path) -or (Test-DirExistsSafe $Path))
+}
+
+function Remove-PathSafe {
+    param([string]$Path)
+    if (Test-DirExistsSafe $Path) {
+        [System.IO.Directory]::Delete($Path, $true)
+    } elseif (Test-FileExistsSafe $Path) {
+        $fi = New-Object System.IO.FileInfo($Path)
+        if ($fi.IsReadOnly) { $fi.IsReadOnly = $false }
+        [System.IO.File]::Delete($Path)
+    }
+}
+
 function Encode-B64 {
     param([string]$Text)
     if ($null -eq $Text) { return "" }
@@ -182,10 +232,10 @@ function Decode-B64 {
 
 function Ensure-StateDir {
     if ($DryRun) { return $true }
-    if (-not (Test-Path -LiteralPath $script:StateDir)) {
+    if (-not (Test-DirExistsSafe $script:StateDir)) {
         New-Item -Path $script:StateDir -ItemType Directory -Force | Out-Null
     }
-    if (-not (Test-Path -LiteralPath $script:BaselineFile)) {
+    if (-not (Test-FileExistsSafe $script:BaselineFile)) {
         $ts = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
         $header = @(
             "# win-boost baseline (created once; do not edit manually)"
@@ -202,7 +252,7 @@ function Ensure-StateDir {
 function Try-CreateRestorePoint {
     if ($DryRun) { return }
     if (-not $script:IsAdmin) { return }
-    if (Test-Path -LiteralPath $script:RestorePointMarker) { return }
+    if (Test-FileExistsSafe $script:RestorePointMarker) { return }
     Ensure-StateDir | Out-Null
     try {
         if (Get-Command Checkpoint-Computer -ErrorAction SilentlyContinue) {
@@ -218,7 +268,7 @@ function Try-CreateRestorePoint {
 
 function Test-BaselineHasEntry {
     param([string]$RecordType, [string]$Key1, [string]$Key2)
-    if (-not (Test-Path -LiteralPath $script:BaselineFile)) { return $false }
+    if (-not (Test-FileExistsSafe $script:BaselineFile)) { return $false }
     $lines = [System.IO.File]::ReadAllLines($script:BaselineFile, [System.Text.Encoding]::UTF8)
     foreach ($line in $lines) {
         if ($line.StartsWith("#") -or [string]::IsNullOrEmpty($line)) { continue }
@@ -275,8 +325,8 @@ function Capture-RegistryBaseline {
         $regKey = $hive.OpenSubKey($subPath, $false)
         if ($null -ne $regKey) {
             $keyExisted = "1"
-            $dotNetName = if ($Name -eq "(default)") { "" } else { $Name }
-            $val = $regKey.GetValue($dotNetName, $null, [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+            if ($Name -eq "(default)") { $dotNetName = "" } else { $dotNetName = $Name }
+            $val = Get-RegValueUnexpanded -RegKey $regKey -Name $dotNetName
             if ($null -ne $val) {
                 $valExisted = "1"
                 $kind = $regKey.GetValueKind($dotNetName)
@@ -317,7 +367,7 @@ function Set-RegValueSafe {
     try {
         $regKey = $hive.CreateSubKey($subPath)
         if ($null -eq $regKey) { throw "Cannot open/create key $Path" }
-        $dotNetName = if ($Name -eq "(default)") { "" } else { $Name }
+        if ($Name -eq "(default)") { $dotNetName = "" } else { $dotNetName = $Name }
         $regKind = [Microsoft.Win32.RegistryValueKind]::Parse([Microsoft.Win32.RegistryValueKind], $Kind)
         if ($regKind -eq [Microsoft.Win32.RegistryValueKind]::DWord) {
             $regKey.SetValue($dotNetName, [int]$Value, $regKind)
@@ -385,15 +435,17 @@ function Test-UwpProtected {
 $script:AppCatalog = @{
     "app_vcredist" = @{
         Name        = "Visual C++ Redistributable (2015-2022)"
+        Signer      = "Microsoft Corporation"
         WingetX64   = "Microsoft.VCRedist.2015+.x64"
         WingetX86   = "Microsoft.VCRedist.2015+.x86"
         WingetARM64 = "Microsoft.VCRedist.2015+.arm64"
-        LegacyX64   = "https://aka.ms/vs/17/release/vc_redist.x64.exe"
-        LegacyX86   = "https://aka.ms/vs/17/release/vc_redist.x86.exe"
+        LegacyX64   = "https://download.visualstudio.microsoft.com/download/pr/368cc6bf-087b-49f9-93e6-ab05b70a58e0/814E9DA5EC5E5D6A8FA701999D1FC3BADDF7F3ADC528E202590E9B1CB73E4A11/VC_redist.x64.exe"
+        LegacyX86   = "https://download.visualstudio.microsoft.com/download/pr/5cc0a375-ebc5-4a27-8a76-aa43097a8949/ED1967C2AC27D806806D121601B526F84E497AE1B99ED139C0C4C6B50147DF4A/VC_redist.x86.exe"
         LegacyArgs  = "/install /quiet /norestart"
-        LegacyNote  = "Official Microsoft VC++ 2015-2022 Redistributable (supports Win 7 SP1+)"
+        LegacyNote  = "Pinned Microsoft VC++ 2015-2022 Redistributable 14.40.33816 (VS 2022 17.10 line, supports Win 7 SP1+); newer builds require Windows 10+"
     }
     "app_7zip" = @{
+        Signer      = "Igor Pavlov"
         Name        = "7-Zip"
         WingetX64   = "7zip.7zip"
         WingetX86   = "7zip.7zip"
@@ -404,6 +456,7 @@ $script:AppCatalog = @{
         LegacyNote  = "Official 7-Zip installer (supports Win 7 x86/x64+)"
     }
     "app_notepadpp" = @{
+        Signer      = "Notepad++"
         Name        = "Notepad++"
         WingetX64   = "Notepad++.Notepad++"
         WingetX86   = "Notepad++.Notepad++"
@@ -414,6 +467,7 @@ $script:AppCatalog = @{
         LegacyNote  = "Notepad++ 8.6.9 official installer (supports Win 7 x86/x64+)"
     }
     "app_vlc" = @{
+        Signer      = "VideoLAN"
         Name        = "VLC Media Player"
         WingetX64   = "VideoLAN.VLC"
         WingetX86   = "VideoLAN.VLC"
@@ -424,6 +478,7 @@ $script:AppCatalog = @{
         LegacyNote  = "VLC 3.0.21 official installer (supports Win 7 SP1 x86/x64+)"
     }
     "app_git" = @{
+        Signer      = "Johannes Schindelin"
         Name        = "Git for Windows"
         WingetX64   = "Git.Git"
         WingetX86   = "Git.Git"
@@ -434,6 +489,7 @@ $script:AppCatalog = @{
         LegacyNote  = "Git 2.46.2 legacy build (last Win 7/8 compatible branch, x86/x64)"
     }
     "app_python" = @{
+        Signer      = "Python Software Foundation"
         Name        = "Python 3"
         WingetX64   = "Python.Python.3.12"
         WingetX86   = "Python.Python.3.12"
@@ -465,6 +521,41 @@ $script:AppCatalog = @{
         Name        = "Microsoft PowerToys"
         WingetX64   = "Microsoft.PowerToys"
         WingetARM64 = "Microsoft.PowerToys"
+    }
+}
+
+function Test-InstallerSignature {
+    param([string]$Path, [string]$ExpectedSigner)
+    try {
+        $sig = Get-AuthenticodeSignature -FilePath $Path -ErrorAction Stop
+    } catch {
+        Write-Fail ("Cannot read Authenticode signature of {0}: {1}" -f $Path, $_.Exception.Message)
+        return $false
+    }
+    if ($sig.Status -ne "Valid") {
+        Write-Fail ("Refusing to run {0}: Authenticode status is {1} (expected Valid)." -f $Path, $sig.Status)
+        return $false
+    }
+    $subject = ""
+    if ($null -ne $sig.SignerCertificate) { $subject = [string]$sig.SignerCertificate.Subject }
+    if (-not [string]::IsNullOrEmpty($ExpectedSigner) -and ($subject -notlike ("*" + $ExpectedSigner + "*"))) {
+        Write-Fail ("Refusing to run {0}: signed by '{1}', expected publisher containing '{2}'." -f $Path, $subject, $ExpectedSigner)
+        return $false
+    }
+    Write-Ok ("Signature valid: {0}" -f $subject)
+    return $true
+}
+
+function Write-InstalledAppLog {
+    param([string]$ItemId, [string]$Source, [int]$ExitCode)
+    try {
+        Ensure-StateDir | Out-Null
+        $log = Join-Path $script:StateDir "installed-apps.log"
+        $line = "{0}`t{1}`t{2}`texit={3}" -f (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ"), $ItemId, $Source, $ExitCode
+        $sw = New-Object System.IO.StreamWriter($log, $true, [System.Text.Encoding]::UTF8)
+        try { $sw.WriteLine($line) } finally { $sw.Close() }
+    } catch {
+        Write-Skip ("Could not write installed-apps.log: {0}" -f $_.Exception.Message)
     }
 }
 
@@ -507,13 +598,14 @@ function Install-AppItem {
         }
         & winget install --id $wgId --exact --architecture $wgArch --accept-package-agreements --accept-source-agreements
         if ($LASTEXITCODE -eq 0 -or $LASTEXITCODE -eq -1978335189) {
+            Write-InstalledAppLog -ItemId $ItemId -Source ("winget:" + $wgId) -ExitCode $LASTEXITCODE
             return 0
         }
         Write-Fail ("winget install failed for {0} (exit {1})" -f $wgId, $LASTEXITCODE)
         return 1
     }
 
-    $url = if ($script:DetectedArch -eq "x86") { $meta.LegacyX86 } else { $meta.LegacyX64 }
+    if ($script:DetectedArch -eq "x86") { $url = $meta.LegacyX86 } else { $url = $meta.LegacyX64 }
     if ([string]::IsNullOrEmpty($url)) {
         Write-Skip ("{0} is not supported on {1} ({2})." -f $meta.Name, $script:OsLabel, $script:DetectedArch)
         return 10
@@ -525,11 +617,14 @@ function Install-AppItem {
     }
 
     Ensure-StateDir | Out-Null
-    if (-not (Test-Path -LiteralPath $script:DownloadDir)) {
+    if (-not (Test-DirExistsSafe $script:DownloadDir)) {
         New-Item -Path $script:DownloadDir -ItemType Directory -Force | Out-Null
     }
+    # Unique per-download folder so a planted file at a predictable path cannot be executed
+    $uniqueDir = Join-Path $script:DownloadDir ([System.IO.Path]::GetRandomFileName())
+    New-Item -Path $uniqueDir -ItemType Directory -Force | Out-Null
     $fileName = [System.IO.Path]::GetFileName($url)
-    $dest = Join-Path $script:DownloadDir $fileName
+    $dest = Join-Path $uniqueDir $fileName
     Enable-Tls12Safe
     $wc = New-Object System.Net.WebClient
     try {
@@ -542,9 +637,15 @@ function Install-AppItem {
         $wc.Dispose()
     }
 
+    if (-not (Test-InstallerSignature -Path $dest -ExpectedSigner $meta.Signer)) {
+        try { [System.IO.Directory]::Delete($uniqueDir, $true) } catch { }
+        return 1
+    }
+
     try {
         $proc = Start-Process -FilePath $dest -ArgumentList $meta.LegacyArgs -Wait -PassThru
         if ($proc.ExitCode -eq 0 -or $proc.ExitCode -eq 3010) {
+            Write-InstalledAppLog -ItemId $ItemId -Source $url -ExitCode $proc.ExitCode
             return 0
         }
         Write-Fail ("Installer exited with code {0}" -f $proc.ExitCode)
@@ -644,7 +745,7 @@ function Get-UnsupportedReason {
 
 function Clear-DirContentsSafe {
     param([string]$TargetDir)
-    if ([string]::IsNullOrEmpty($TargetDir) -or -not (Test-Path -LiteralPath $TargetDir)) {
+    if ([string]::IsNullOrEmpty($TargetDir) -or -not (Test-DirExistsSafe $TargetDir)) {
         Write-Skip "Directory not found: $TargetDir"
         return 10
     }
@@ -654,15 +755,22 @@ function Clear-DirContentsSafe {
     }
     $removed = 0
     $locked = 0
-    Get-ChildItem -LiteralPath $TargetDir -Force -ErrorAction SilentlyContinue | ForEach-Object {
+    $entries = @()
+    try {
+        $entries = [System.IO.Directory]::GetFileSystemEntries($TargetDir)
+    } catch {
+        Write-Fail ("Cannot list {0}: {1}" -f $TargetDir, $_.Exception.Message)
+        return 1
+    }
+    foreach ($entry in $entries) {
         try {
-            Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction Stop
+            Remove-PathSafe $entry
             $removed++
         } catch {
             $locked++
         }
     }
-    Write-Info ("Cleaned {0} item(s) in {1} ({2} in-use skipped)" -f $removed, $TargetDir, $locked)
+    Write-Info ("Cleaned {0} item(s) in {1} ({2} in-use/locked skipped)" -f $removed, $TargetDir, $locked)
     return 0
 }
 
@@ -684,16 +792,23 @@ function Invoke-Tweak {
         "clean_win_temp"  { return (Clear-DirContentsSafe (Join-Path $env:SystemRoot "Temp")) }
         "clean_thumbs" {
             $dir = Join-Path $env:LOCALAPPDATA "Microsoft\Windows\Explorer"
-            if (-not (Test-Path -LiteralPath $dir)) { Write-Skip "Explorer cache folder missing"; return 10 }
+            if (-not (Test-DirExistsSafe $dir)) { Write-Skip "Explorer cache folder missing"; return 10 }
             if ($DryRun) {
                 Write-Host "  [dry-run] Remove thumbcache_*.db in $dir" -ForegroundColor DarkGray
                 return 0
             }
             $cnt = 0
-            Get-ChildItem -LiteralPath $dir -Filter "thumbcache_*.db" -Force -ErrorAction SilentlyContinue | ForEach-Object {
-                try { Remove-Item -LiteralPath $_.FullName -Force -ErrorAction Stop; $cnt++ } catch { }
+            $errs = 0
+            $files = @()
+            try { $files = [System.IO.Directory]::GetFiles($dir, "thumbcache_*.db") } catch { $errs++ }
+            foreach ($f in $files) {
+                try { Remove-PathSafe $f; $cnt++ } catch { $errs++ }
             }
-            Write-Info "Removed $cnt thumbnail cache file(s)."
+            Write-Info "Removed $cnt thumbnail cache file(s), $errs error(s)."
+            if ($errs -gt 0) {
+                Write-Fail "Some thumbnail cache files could not be removed (close Explorer and retry)."
+                return 1
+            }
             return 0
         }
         "clean_recycle_bin" {
@@ -707,8 +822,16 @@ function Invoke-Tweak {
                 } else {
                     $shell = New-Object -ComObject Shell.Application
                     $rb = $shell.Namespace(0xA)
-                    if ($rb) {
-                        $rb.Items() | ForEach-Object { Remove-Item -LiteralPath $_.Path -Recurse -Force -ErrorAction SilentlyContinue }
+                    if ($null -eq $rb) { throw "Cannot open Recycle Bin" }
+                    $errs = 0
+                    $paths = @()
+                    foreach ($item in $rb.Items()) { $paths += $item.Path }
+                    foreach ($p in $paths) {
+                        try { Remove-PathSafe $p } catch { $errs++ }
+                    }
+                    if ($errs -gt 0) {
+                        Write-Fail ("Recycle Bin: {0} item(s) could not be deleted" -f $errs)
+                        return 1
                     }
                 }
                 return 0
@@ -720,18 +843,35 @@ function Invoke-Tweak {
         "clean_wu_cache" {
             $wuDir = Join-Path $env:SystemRoot "SoftwareDistribution\Download"
             if ($DryRun) {
-                Write-Host "  [dry-run] Stop wuauserv -> clean $wuDir -> start wuauserv" -ForegroundColor DarkGray
+                Write-Host "  [dry-run] If wuauserv is running: stop it -> clean $wuDir -> start it again (left stopped if it was stopped)" -ForegroundColor DarkGray
                 return 0
             }
+            $wasRunning = $false
+            $stoppedByUs = $false
+            $rc = 1
             try {
-                Stop-Service -Name wuauserv -Force -ErrorAction SilentlyContinue
+                $svc = Get-Service -Name wuauserv -ErrorAction Stop
+                $wasRunning = ($svc.Status -eq "Running")
+                if ($wasRunning) {
+                    Stop-Service -Name wuauserv -Force -ErrorAction Stop
+                    $stoppedByUs = $true
+                } else {
+                    Write-Info ("wuauserv is {0}; leaving it stopped." -f $svc.Status)
+                }
                 $rc = Clear-DirContentsSafe $wuDir
-                Start-Service -Name wuauserv -ErrorAction SilentlyContinue
-                return $rc
             } catch {
                 Write-Fail ("Windows Update cache cleanup failed: {0}" -f $_.Exception.Message)
-                return 1
+                $rc = 1
             }
+            if ($stoppedByUs) {
+                try {
+                    Start-Service -Name wuauserv -ErrorAction Stop
+                } catch {
+                    Write-Fail ("Could not restart wuauserv: {0}" -f $_.Exception.Message)
+                    $rc = 1
+                }
+            }
+            return $rc
         }
         "flush_dns" {
             if ($DryRun) {
@@ -856,7 +996,7 @@ function Invoke-Restore {
     $script:Skipped = 0
     $script:Failed = 0
 
-    if (-not (Test-Path -LiteralPath $script:BaselineFile)) {
+    if (-not (Test-FileExistsSafe $script:BaselineFile)) {
         Write-Skip "No baseline found at $script:BaselineFile - nothing to restore."
         return $true
     }
@@ -906,7 +1046,7 @@ function Invoke-Restore {
         $netInfo = Convert-PsRegPathToNet $regPath
         $hive = $netInfo[0]
         $subPath = $netInfo[1]
-        $dotNetName = if ($regName -eq "(default)") { "" } else { $regName }
+        if ($regName -eq "(default)") { $dotNetName = "" } else { $dotNetName = $regName }
 
         try {
             if ($valExisted) {
@@ -949,6 +1089,18 @@ function Invoke-Restore {
     }
 
     Write-Host ("`nRestore summary: succeeded={0} skipped={1} failed={2}" -f $script:Succeeded, $script:Skipped, $script:Failed) -ForegroundColor White
+    if ($script:Failed -eq 0 -and -not $DryRun) {
+        # Archive the used baseline so later manual changes + new runs capture a fresh baseline
+        try {
+            $stamp = (Get-Date).ToUniversalTime().ToString("yyyyMMddTHHmmssZ")
+            $archiveName = "baseline.restored-" + $stamp + ".tsv"
+            [System.IO.File]::Move($script:BaselineFile, (Join-Path $script:StateDir $archiveName))
+            Write-Info ("Baseline archived as {0}" -f $archiveName)
+        } catch {
+            Write-Fail ("Could not archive baseline: {0}" -f $_.Exception.Message)
+            return $false
+        }
+    }
     return ($script:Failed -eq 0)
 }
 
@@ -1005,7 +1157,12 @@ function Select-ItemsList {
         if ($tok -match "^\d+$") {
             $idx = [int]$tok - 1
             if ($idx -ge 0 -and $idx -lt $script:TweakItems.Count) {
-                $script:TweakItems[$idx].Selected = $true
+                $cand = $script:TweakItems[$idx]
+                if (Test-ItemSupported $cand) {
+                    $cand.Selected = $true
+                } else {
+                    Write-Skip ("Item {0} ({1}) is not supported on {2} ({3}): {4}" -f $tok, $cand.Id, $script:OsLabel, $script:DetectedArch, (Get-UnsupportedReason $cand))
+                }
             } else {
                 Write-Fail "Item number out of range: $tok"
                 return $false
@@ -1013,7 +1170,15 @@ function Select-ItemsList {
         } else {
             $found = $false
             foreach ($it in $script:TweakItems) {
-                if ($it.Id -eq $tok) { $it.Selected = $true; $found = $true; break }
+                if ($it.Id -eq $tok) {
+                    $found = $true
+                    if (Test-ItemSupported $it) {
+                        $it.Selected = $true
+                    } else {
+                        Write-Skip ("Item {0} is not supported on {1} ({2}): {3}" -f $tok, $script:OsLabel, $script:DetectedArch, (Get-UnsupportedReason $it))
+                    }
+                    break
+                }
             }
             if (-not $found) {
                 Write-Fail "Unknown item ID: $tok"
@@ -1049,12 +1214,13 @@ function Toggle-Category {
 
 function Show-Status {
     Write-Host ("win-boost v{0}" -f $script:Version) -ForegroundColor White
-    $simTag = if ($script:IsSimulated) { " (SIMULATED)" } else { "" }
+    $simTag = ""
+    if ($script:IsSimulated) { $simTag = " (SIMULATED)" }
     Write-Host ("OS:           {0} [{1}] {2}{3}" -f $script:OsLabel, $script:DetectedOS, $script:DetectedArch, $simTag)
     Write-Host ("PowerShell:   v{0}" -f $script:PsVersion)
     Write-Host ("Admin:        {0}" -f $script:IsAdmin)
     Write-Host ("State dir:    {0}" -f $script:StateDir)
-    if (Test-Path -LiteralPath $script:BaselineFile) {
+    if (Test-FileExistsSafe $script:BaselineFile) {
         Write-Host ("Baseline:     present ({0})" -f $script:BaselineFile)
     } else {
         Write-Host "Baseline:     not created yet"
@@ -1095,7 +1261,8 @@ function Run-SelectedTweaks {
 }
 
 function Show-Menu {
-    $simTag = if ($script:IsSimulated) { " [SIM]" } else { "" }
+    $simTag = ""
+    if ($script:IsSimulated) { $simTag = " [SIM]" }
     Write-Host ("`n=== win-boost v{0} | {1} ({2}){3} | PS v{4} | Admin={5} ===" -f $script:Version, $script:OsLabel, $script:DetectedArch, $simTag, $script:PsVersion, $script:IsAdmin) -ForegroundColor White
     for ($cat = 1; $cat -le 5; $cat++) {
         Write-Host ("`n[C{0}] {1}" -f $cat, $script:CategoryNames[$cat]) -ForegroundColor Cyan
@@ -1104,8 +1271,13 @@ function Show-Menu {
             if ($it.Category -ne $cat) { continue }
             $num = $i + 1
             if (Test-ItemSupported $it) {
-                $box = if ($it.Selected) { "[x]" } else { "[ ]" }
-                $color = if ($it.Selected) { "Green" } else { "Gray" }
+                if ($it.Selected) {
+                    $box = "[x]"
+                    $color = "Green"
+                } else {
+                    $box = "[ ]"
+                    $color = "Gray"
+                }
                 Write-Host ("  {0,2}. {1} {2}" -f $num, $box, $it.Label) -ForegroundColor $color
             } else {
                 $reason = Get-UnsupportedReason $it

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# linux-boost — MakuTweaker-style interactive system tweaker, cleaner & dev setup
+# linux-boost — Interactive checkbox-style system tweaker, cleaner & dev setup
 # Supports Ubuntu, Debian, Linux Mint (apt) and Arch Linux (pacman).
 set -uo pipefail
 
-VERSION="1.0.0"
+VERSION="1.1.0"
 
 # Configurable paths (overridable in sandbox tests)
 STATE_DIR="${LINUX_BOOST_STATE_DIR:-$HOME/.linux-boost}"
@@ -94,7 +94,7 @@ declare -A ITEM_CAT=(
 )
 
 declare -A ITEM_LABEL=(
-  [clean_pkg_cache]="Package manager cache cleanup (apt clean+autoremove / pacman -Sc)"
+  [clean_pkg_cache]="Package manager cache cleanup (apt-get clean / pacman -Sc)"
   [clean_orphans]="Orphan packages cleanup (optional, off by default)"
   [clean_journal]="Systemd journal vacuum (keep last 7 days)"
   [clean_thumbnails]="Thumbnail cache cleanup (~/.cache/thumbnails)"
@@ -228,11 +228,24 @@ capture_sysctl_baseline() {
   local marker="$BASELINE_DIR/sysctl.state"
   [[ -f "$marker" ]] && return 0
   if [[ -f "$SYSCTL_FILE" ]]; then
+    # Only mark existed=1 AFTER the original copy succeeded
+    cp -p "$SYSCTL_FILE" "$BASELINE_DIR/99-linux-boost.conf.orig" || {
+      rm -f "$BASELINE_DIR/99-linux-boost.conf.orig"
+      log_err "Could not back up $SYSCTL_FILE"
+      return 1
+    }
     echo "existed=1" > "$marker"
-    cp "$SYSCTL_FILE" "$BASELINE_DIR/99-linux-boost.conf.orig"
   else
     echo "existed=0" > "$marker"
   fi
+  # Capture live runtime values so --restore can revert them without a reboot
+  local k v live="$BASELINE_DIR/sysctl.live"
+  : > "$live"
+  for k in vm.swappiness fs.inotify.max_user_watches; do
+    if command -v sysctl >/dev/null 2>&1 && v="$(sysctl -n "$k" 2>/dev/null)" && [[ -n "$v" ]]; then
+      printf "%s\t%s\n" "$k" "$v" >> "$live"
+    fi
+  done
 }
 
 capture_fstrim_baseline() {
@@ -242,7 +255,11 @@ capture_fstrim_baseline() {
   [[ -f "$marker" ]] && return 0
   if command -v systemctl >/dev/null 2>&1; then
     local st
-    st="$(systemctl is-enabled fstrim.timer 2>/dev/null || echo "disabled")"
+    # is-enabled prints the state (enabled/disabled/masked/...) and exits non-zero when not enabled,
+    # so capture output only and default to disabled when empty.
+    st="$(systemctl is-enabled fstrim.timer 2>/dev/null || true)"
+    st="$(printf '%s' "$st" | head -n 1 | tr -d '[:space:]')"
+    [[ -n "$st" ]] || st="disabled"
     echo "$st" > "$marker"
   else
     echo "absent" > "$marker"
@@ -286,15 +303,52 @@ capture_gsettings_baseline() {
 # ---------------------------------------------------------------------------
 # Shell RC marker block helpers (never clobber user content)
 # ---------------------------------------------------------------------------
+resolve_rc_target() {
+  # Follow symlinks (stow/chezmoi dotfiles) so we edit the real file and keep the link.
+  local p="$1"
+  if [[ -L "$p" ]]; then
+    local r
+    r="$(readlink -f "$p" 2>/dev/null || true)"
+    if [[ -z "$r" ]]; then
+      log_err "Cannot resolve symlink $p"
+      return 1
+    fi
+    printf '%s\n' "$r"
+  else
+    printf '%s\n' "$p"
+  fi
+}
+
+check_marker_block() {
+  # 0 = well-formed (or absent), 1 = malformed (unclosed/unbalanced/nested)
+  local target="$1"
+  [[ -f "$target" ]] || return 0
+  awk -v s="$MARKER_START" -v e="$MARKER_END" '
+    $0 == s { if (skip) bad=1; skip=1; opens++ ; next }
+    $0 == e { if (!skip) bad=1; skip=0; closes++; next }
+    END { if (skip || bad || opens != closes) exit 1; exit 0 }
+  ' "$target"
+}
+
 strip_marker_block() {
   local target="$1"
   [[ -f "$target" ]] || return 0
-  local tmp="${target}.linux-boost.tmp.$$"
-  awk -v s="$MARKER_START" -v e="$MARKER_END" '
+  if ! check_marker_block "$target"; then
+    log_err "Malformed linux-boost marker block in $target (missing or unbalanced end marker). Refusing to edit it; fix the markers manually."
+    return 1
+  fi
+  local tmp
+  tmp="$(mktemp "$(dirname "$target")/.linux-boost.rc.XXXXXX")" || return 1
+  if ! awk -v s="$MARKER_START" -v e="$MARKER_END" '
     $0 == s { skip=1; next }
     $0 == e { skip=0; next }
     !skip { print }
-  ' "$target" > "$tmp" && mv "$tmp" "$target"
+  ' "$target" > "$tmp"; then
+    rm -f "$tmp"
+    return 1
+  fi
+  chmod --reference="$target" "$tmp" 2>/dev/null || true
+  mv -f "$tmp" "$target"
 }
 
 upsert_marker_block() {
@@ -304,6 +358,7 @@ upsert_marker_block() {
     printf "  %s[dry-run]%s update marker block in %s\n" "$C_DIM" "$C_RESET" "$target"
     return 0
   fi
+  target="$(resolve_rc_target "$target")" || return 1
   touch "$target" || return 1
   strip_marker_block "$target" || return 1
   {
@@ -338,7 +393,7 @@ install_packages() {
       log_err "pacman not found on $DISTRO"
       return 1
     fi
-    run_priv pacman -Sy --needed --noconfirm "${pkgs[@]}"
+    run_priv pacman -S --needed --noconfirm "${pkgs[@]}"
   else
     log_err "Unsupported package manager for distro '$DISTRO'"
     return 1
@@ -352,8 +407,8 @@ install_packages() {
 tweak_clean_pkg_cache() {
   if [[ "$PKG_FAMILY" == "apt" ]]; then
     command -v apt-get >/dev/null 2>&1 || { log_err "apt-get not found"; return 1; }
+    # Only clears the download cache; removing unused packages is the opt-in clean_orphans item.
     run_priv apt-get clean || return 1
-    run_priv env DEBIAN_FRONTEND=noninteractive apt-get autoremove -y || return 1
   elif [[ "$PKG_FAMILY" == "pacman" ]]; then
     command -v pacman >/dev/null 2>&1 || { log_err "pacman not found"; return 1; }
     run_priv pacman -Sc --noconfirm || return 1
@@ -473,9 +528,14 @@ write_sysctl_kv() {
     return 0
   fi
   run_priv mkdir -p "$SYSCTL_DIR" || return 1
-  local tmp="/tmp/linux-boost-sysctl.$$"
+  local tmp
+  tmp="$(mktemp "${TMPDIR:-/tmp}/linux-boost-sysctl.XXXXXX")" || { log_err "mktemp failed"; return 1; }
   if [[ -f "$SYSCTL_FILE" ]]; then
-    awk -v k="$key" -F'[= ]+' '$1 != k { print }' "$SYSCTL_FILE" > "$tmp"
+    if ! awk -v k="$key" -F'[= ]+' '$1 != k { print }' "$SYSCTL_FILE" > "$tmp"; then
+      rm -f "$tmp"
+      log_err "Could not read existing $SYSCTL_FILE"
+      return 1
+    fi
   else
     echo "# Managed by linux-boost (remove safely with linux-boost --restore)" > "$tmp"
   fi
@@ -742,7 +802,10 @@ do_restore() {
   if [[ -f "$BASELINE_DIR/sysctl.state" ]]; then
     local existed
     existed="$(awk -F= '$1=="existed"{print $2}' "$BASELINE_DIR/sysctl.state")"
-    if [[ "$existed" == "1" && -f "$BASELINE_DIR/99-linux-boost.conf.orig" ]]; then
+    if [[ "$existed" == "1" && ! -f "$BASELINE_DIR/99-linux-boost.conf.orig" ]]; then
+      (( FAILED += 1 ))
+      log_err "Baseline says $SYSCTL_FILE existed, but $BASELINE_DIR/99-linux-boost.conf.orig is missing. Leaving $SYSCTL_FILE untouched."
+    elif [[ "$existed" == "1" ]]; then
       if run_priv cp "$BASELINE_DIR/99-linux-boost.conf.orig" "$SYSCTL_FILE"; then
         (( SUCCEEDED += 1 ))
         log_ok "Restored original $SYSCTL_FILE"
@@ -766,6 +829,20 @@ do_restore() {
     fi
     if command -v sysctl >/dev/null 2>&1; then
       run_priv sysctl --system >/dev/null 2>&1 || true
+      # Re-apply captured live values (removing the drop-in does not reset running kernel values)
+      if [[ -f "$BASELINE_DIR/sysctl.live" ]]; then
+        local lk lv
+        while IFS=$'\t' read -r lk lv; do
+          [[ -z "$lk" ]] && continue
+          if run_priv sysctl -w "${lk}=${lv}" >/dev/null 2>&1; then
+            (( SUCCEEDED += 1 ))
+            log_ok "Restored live $lk = $lv"
+          else
+            (( FAILED += 1 ))
+            log_err "Failed to restore live $lk"
+          fi
+        done < "$BASELINE_DIR/sysctl.live"
+      fi
     fi
   fi
 
@@ -790,6 +867,7 @@ do_restore() {
   # 3. Shell RC marker blocks
   local rc
   for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do
+    rc="$(resolve_rc_target "$rc")" || { (( FAILED += 1 )); continue; }
     if [[ -f "$rc" ]] && grep -Fq "$MARKER_START" "$rc"; then
       if [[ "$DRY_RUN" -eq 1 ]]; then
         printf "  %s[dry-run]%s strip linux-boost block from %s\n" "$C_DIM" "$C_RESET" "$rc"
@@ -846,6 +924,16 @@ do_restore() {
 
   printf "\n%sRestore summary:%s succeeded=%d skipped=%d failed=%d\n" \
     "$C_BOLD" "$C_RESET" "$SUCCEEDED" "$SKIPPED" "$FAILED"
+  if [[ "$FAILED" -eq 0 && "$DRY_RUN" -eq 0 ]]; then
+    # Archive the baseline so a later run captures a fresh one instead of stale first-run values
+    local archived="$STATE_DIR/baseline.restored-$(date -u +%Y%m%dT%H%M%SZ)"
+    if mv "$BASELINE_DIR" "$archived"; then
+      log_info "Baseline archived to $archived"
+    else
+      log_err "Could not archive baseline $BASELINE_DIR"
+      return 1
+    fi
+  fi
   [[ "$FAILED" -eq 0 ]]
 }
 
@@ -875,7 +963,7 @@ do_status() {
 }
 
 # ---------------------------------------------------------------------------
-# Interactive MakuTweaker-style menu
+# Interactive checkbox-style menu
 # ---------------------------------------------------------------------------
 print_menu() {
   printf "\n%s=== linux-boost v%s | Distro: %s (%s) ===%s\n" \
@@ -1024,7 +1112,16 @@ parse_args() {
   done
 }
 
+refuse_sudo_invocation() {
+  if [[ "${EUID:-$(id -u)}" -eq 0 && -n "${SUDO_USER:-}" && "${SUDO_USER}" != "root" && "${LINUX_BOOST_ALLOW_SUDO:-0}" != "1" ]]; then
+    log_err "Do not run linux-boost with sudo: under sudo \$HOME may be /root, so user tweaks and the baseline would target root."
+    log_err "Run it as your normal user (./linux-boost.sh); it calls sudo itself only for system-level steps."
+    exit 2
+  fi
+}
+
 main() {
+  refuse_sudo_invocation
   parse_args "$@"
   detect_distro
 

@@ -2,7 +2,7 @@
 
 Part of **[SuperTweaker](https://github.com/ASVBEL/SuperTweaker)**.
 
-MakuTweaker-style interactive system tweaker, junk cleaner, and software setup tool for **Windows 7 (32-bit x86 & 64-bit x64), Windows 8, Windows 8.1, Windows 10, and Windows 11 (x86 / x64 / ARM64)**.
+Interactive checkbox-style system tweaker, junk cleaner, and software setup tool for **Windows 7 (32-bit x86 & 64-bit x64), Windows 8, Windows 8.1, Windows 10, and Windows 11 (x86 / x64 / ARM64)**.
 
 - **PowerShell 2.0–7+ compatible** — runs on stock Windows 7 SP1 (PowerShell 2.0), Windows 8/8.1, Windows 10/11 (PowerShell 5.1), and PowerShell 7+.
 - **Smart OS & Architecture Gating** — detects your Windows version and CPU architecture (`x86`, `x64`, `ARM64`), marks unsupported tweaks as `[N/A]`, and picks OS- and arch-compatible installers automatically.
@@ -40,7 +40,20 @@ Double-click `run.bat` (or root `boost.bat`) or run from PowerShell:
 
 > **Windows 7 PowerShell 2.0 note:** uses only PS 2.0-compatible syntax and .NET APIs. For HTTPS downloads on Windows 7 SP1, ensure Microsoft's TLS 1.2 update (**KB3140245**) is installed.
 
+> **TLS 1.2 on Windows 7:** install **KB3140245** and enable TLS 1.2 as a default protocol (registry `DefaultSecureProtocols`). If PowerShell runs on **.NET 3.5**, TLS 1.2 also needs the matching .NET 3.5.1 update (for example KB3154518 / the .NET Framework updates listed by Microsoft); otherwise HTTPS downloads can fail with a connection error.
+
 ## Testing
 
 - On Windows (PowerShell 2.0 / 5.1 / 7+): `.\tests\Test-WinBoost.ps1`
 - Cross-platform static PS 2.0/5.1/7+ verifier: `python3 tests/test_win_boost.py`
+
+## Restore, uninstall & irreversible actions
+
+- `.\win-boost.ps1 -Restore` rolls back every registry value, power plan, and service state recorded in the baseline. After a successful restore the baseline is archived as `baseline.restored-<timestamp>.tsv`, so a later run records a fresh baseline instead of rolling back to stale first-run values.
+- `.\uninstall.ps1` (no flags) restores tweaks from the baseline and keeps `%USERPROFILE%\.win-boost`.
+- `.\uninstall.ps1 -Purge` first runs `win-boost.ps1 -Restore`, and deletes `%USERPROFILE%\.win-boost` **only if the restore succeeded**. Use `-SkipRestore` only if you deliberately want to keep the tweaks applied. The target must be a folder named `.win-boost` inside `%USERPROFILE%`.
+- **Not reversible by `-Restore`:** UWP app removal (`priv_uwp_bloat`), Windows Update cache cleanup (`clean_wu_cache`), temp/thumbnail cache cleanup, and emptying the Recycle Bin. Only a System Restore point (or reinstalling the app from the Microsoft Store) can undo these.
+- Empty parent registry keys created by a tweak may remain after restore; they are harmless.
+- Legacy installers for Windows 7/8/8.1 are downloaded into a unique temporary folder and are executed only if `Get-AuthenticodeSignature` reports `Valid` and the signer matches the expected publisher. Installed apps are logged to `%USERPROFILE%\.win-boost\installed-apps.log`; installed programs are not removed by `-Restore`.
+- The Visual C++ Redistributable for Windows 7/8/8.1 is pinned to **14.40.33816**, which supports Windows 7 SP1+; newer builds require Windows 10+.
+- Run the launcher from an elevated prompt for admin tweaks; otherwise admin items are skipped and reported.

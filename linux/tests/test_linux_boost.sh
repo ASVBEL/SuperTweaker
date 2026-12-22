@@ -156,8 +156,8 @@ for d in ubuntu debian mint arch; do
   assert_contains "$dry" "[dry-run]" "$d dry-run prints dry-run actions"
   assert_eq "0" "$(wc -l < "$MOCK_LOG" | tr -d ' ')" "$d dry-run invokes zero system commands"
   if [[ "$d" == "arch" ]]; then
-    assert_contains "$dry" "pacman -Sy --needed --noconfirm base-devel" "arch maps build toolchain to base-devel"
-    assert_contains "$dry" "pacman -Sy --needed --noconfirm ripgrep fd fzf" "arch maps fd-find to fd"
+    assert_contains "$dry" "pacman -S --needed --noconfirm base-devel" "arch maps build toolchain to base-devel"
+    assert_contains "$dry" "pacman -S --needed --noconfirm ripgrep fd fzf" "arch maps fd-find to fd"
   else
     assert_contains "$dry" "apt-get install -y build-essential" "$d maps build toolchain to build-essential"
     assert_contains "$dry" "apt-get install -y ripgrep fd-find fzf" "$d maps fd to fd-find"
@@ -228,19 +228,128 @@ touch "$MOCK_HOME/.local/bin/linux-boost"
 mkdir -p "$MOCK_HOME/.linux-boost"
 
 set +e
-bad_out="$(LINUX_BOOST_BIN_LINK="/tmp/outside-home" "$UNINSTALL" 2>&1)"
+bad_out="$(LINUX_BOOST_STATE_DIR="/tmp/outside-home/.linux-boost" "$UNINSTALL" --purge 2>&1)"
 bad_rc=$?
 set -e
-assert_eq "1" "$bad_rc" "uninstall refuses path outside HOME"
+assert_eq "1" "$bad_rc" "uninstall --purge refuses state path outside HOME"
 assert_contains "$bad_out" "outside expected prefix" "uninstall explains path refusal"
 
 "$UNINSTALL" >/dev/null
-assert_eq "0" "$([[ -e "$MOCK_HOME/.local/bin/linux-boost" ]] && echo 1 || echo 0)" "uninstall removes bin link"
+assert_eq "1" "$([[ -e "$MOCK_HOME/.local/bin/linux-boost" ]] && echo 1 || echo 0)" "uninstall leaves unrelated ~/.local/bin/linux-boost alone"
 assert_eq "1" "$([[ -d "$MOCK_HOME/.linux-boost" ]] && echo 1 || echo 0)" "uninstall preserves state without --purge"
 
 "$UNINSTALL" --purge >/dev/null
 assert_eq "0" "$([[ -d "$MOCK_HOME/.linux-boost" ]] && echo 1 || echo 0)" "uninstall --purge removes state dir"
 cleanup_sandbox
+
+echo "=== 7. Review regressions: pacman, sudo guard, mktemp, sysctl baseline ==="
+setup_sandbox "arch"
+dry="$("$SCRIPT" --dry-run --preset developer --yes)"
+assert_not_contains "$dry" "pacman -Sy" "Arch never uses partial-upgrade pacman -Sy"
+assert_not_contains "$(cat "$SCRIPT")" "pacman -Sy" "linux-boost.sh contains no pacman -Sy"
+cleanup_sandbox
+
+setup_sandbox "ubuntu"
+assert_not_contains "$(cat "$SCRIPT")" 'linux-boost-sysctl.$$' "sysctl temp file is not predictable (no $$)"
+assert_contains "$(cat "$SCRIPT")" 'mktemp "${TMPDIR:-/tmp}/linux-boost-sysctl.XXXXXX"' "sysctl temp file created with mktemp"
+
+assert_contains "$(cat "$SCRIPT")" 'refuse_sudo_invocation' "sudo guard function exists"
+assert_contains "$(cat "$SCRIPT")" '"${SUDO_USER}" != "root"' "sudo guard checks SUDO_USER"
+if command -v unshare >/dev/null 2>&1 && unshare -r true 2>/dev/null; then
+  set +e
+  r_out="$(unshare -r env SUDO_USER=box "$SCRIPT" --status 2>&1)"; r_rc=$?
+  set -e
+  assert_eq "2" "$r_rc" "running under sudo (root via SUDO_USER) is refused"
+  assert_contains "$r_out" "Do not run linux-boost with sudo" "sudo refusal explains how to run"
+  set +e
+  r_out2="$(unshare -r env SUDO_USER=box LINUX_BOOST_ALLOW_SUDO=1 "$SCRIPT" --status 2>&1)"; r_rc2=$?
+  set -e
+  assert_eq "0" "$r_rc2" "LINUX_BOOST_ALLOW_SUDO=1 overrides sudo refusal"
+  set +e
+  u_out="$(unshare -r env SUDO_USER=box "$UNINSTALL" --purge 2>&1)"; u_rc=$?
+  set -e
+  assert_eq "2" "$u_rc" "uninstall.sh under sudo is refused"
+else
+  echo "  [SKIP] unshare -r unavailable; sudo guard checked statically only"
+fi
+cleanup_sandbox
+
+setup_sandbox "ubuntu"
+"$SCRIPT" --items opt_fstrim --yes >/dev/null
+assert_eq "disabled" "$(cat "$MOCK_HOME/.linux-boost/baseline/fstrim.state")" "systemctl is-enabled disabled recorded exactly once"
+assert_eq "1" "$(wc -l < "$MOCK_HOME/.linux-boost/baseline/fstrim.state" | tr -d ' ')" "fstrim baseline is a single line"
+"$SCRIPT" --restore >/dev/null
+cleanup_sandbox
+
+setup_sandbox "ubuntu"
+echo "# original pre-existing sysctl" > "$MOCK_SYSCTL/99-linux-boost.conf"
+"$SCRIPT" --items opt_swappiness,opt_inotify --yes >/dev/null
+assert_eq "existed=1" "$(cat "$MOCK_HOME/.linux-boost/baseline/sysctl.state")" "pre-existing sysctl drop-in recorded as existed=1"
+assert_eq "1" "$([[ -f "$MOCK_HOME/.linux-boost/baseline/99-linux-boost.conf.orig" ]] && echo 1 || echo 0)" "original sysctl drop-in backed up to .orig"
+rm -f "$MOCK_HOME/.linux-boost/baseline/99-linux-boost.conf.orig"
+set +e
+miss_out="$("$SCRIPT" --restore 2>&1)"; miss_rc=$?
+set -e
+assert_eq "1" "$([[ -f "$MOCK_SYSCTL/99-linux-boost.conf" ]] && echo 1 || echo 0)" "restore keeps existing sysctl file when existed=1 but .orig missing"
+assert_contains "$miss_out" ".orig is missing" "restore reports missing .orig safely"
+assert_eq "1" "$miss_rc" "restore exits non-zero when .orig missing"
+cleanup_sandbox
+
+echo "=== 8. Review regressions: rc symlinks, malformed markers, uninstall restore ==="
+setup_sandbox "ubuntu"
+mkdir -p "$MOCK_HOME/dotfiles"
+echo "export DOTFILES_LINE=1" > "$MOCK_HOME/dotfiles/bashrc"
+rm -f "$MOCK_HOME/.bashrc"
+ln -s "$MOCK_HOME/dotfiles/bashrc" "$MOCK_HOME/.bashrc"
+"$SCRIPT" --items ux_shell_rc --yes >/dev/null
+assert_eq "1" "$([[ -L "$MOCK_HOME/.bashrc" ]] && echo 1 || echo 0)" "symlinked ~/.bashrc stays a symlink after apply"
+assert_contains "$(cat "$MOCK_HOME/dotfiles/bashrc")" "# >>> linux-boost >>>" "marker block written into symlink target"
+"$SCRIPT" --restore >/dev/null
+assert_eq "1" "$([[ -L "$MOCK_HOME/.bashrc" ]] && echo 1 || echo 0)" "symlinked ~/.bashrc stays a symlink after restore"
+assert_not_contains "$(cat "$MOCK_HOME/dotfiles/bashrc")" "# >>> linux-boost >>>" "marker block removed from symlink target on restore"
+assert_contains "$(cat "$MOCK_HOME/dotfiles/bashrc")" "export DOTFILES_LINE=1" "symlink target keeps user content"
+archived_count="$(find "$MOCK_HOME/.linux-boost" -maxdepth 1 -name 'baseline.restored-*' | wc -l | tr -d ' ')"
+assert_eq "1" "$archived_count" "successful restore archives baseline dir"
+cleanup_sandbox
+
+setup_sandbox "ubuntu"
+printf 'export USER_CUSTOM_LINE=1\n# >>> linux-boost >>>\nalias ll="ls -la"\nexport KEEP_ME_AFTER_MARKER=1\n' > "$MOCK_HOME/.bashrc"
+cp "$MOCK_HOME/.bashrc" "$SANDBOX/bashrc.before"
+set +e
+mal_out="$("$SCRIPT" --items ux_shell_rc --yes 2>&1)"; mal_rc=$?
+set -e
+assert_eq "$(cat "$SANDBOX/bashrc.before")" "$(cat "$MOCK_HOME/.bashrc")" "unclosed marker block leaves ~/.bashrc untouched on apply"
+assert_contains "$mal_out" "Malformed" "unclosed marker block reported as malformed"
+assert_eq "1" "$mal_rc" "apply exits non-zero on malformed marker block"
+cleanup_sandbox
+
+setup_sandbox "ubuntu"
+"$SCRIPT" --items ux_shell_rc,ux_git_defaults --yes >/dev/null
+assert_contains "$(cat "$MOCK_HOME/.bashrc")" "# >>> linux-boost >>>" "marker present before uninstall --purge"
+"$UNINSTALL" --purge >/dev/null
+assert_not_contains "$(cat "$MOCK_HOME/.bashrc")" "# >>> linux-boost >>>" "uninstall --purge restores tweaks before purging"
+assert_eq "0" "$([[ -d "$MOCK_HOME/.linux-boost/baseline" ]] && echo 1 || echo 0)" "uninstall --purge removes state after restore"
+cleanup_sandbox
+
+setup_sandbox "ubuntu"
+"$SCRIPT" --items ux_shell_rc --yes >/dev/null
+printf '\n# >>> linux-boost >>>\nbroken\n' >> "$MOCK_HOME/.bashrc"
+set +e
+pu_out="$("$UNINSTALL" --purge 2>&1)"; pu_rc=$?
+set -e
+assert_eq "1" "$pu_rc" "uninstall --purge aborts when restore fails"
+assert_eq "1" "$([[ -d "$MOCK_HOME/.linux-boost/baseline" ]] && echo 1 || echo 0)" "baseline kept when restore before purge fails"
+cleanup_sandbox
+
+echo "=== 9. boost.sh launcher ==="
+assert_contains "$(cat "$ROOT_DIR/../boost.sh")" "readlink -f" "boost.sh resolves symlinks"
+mkdir -p /tmp/st-launch-test
+ln -sf "$ROOT_DIR/../boost.sh" /tmp/st-launch-test/st-link
+set +e
+link_out="$(cd /tmp && /tmp/st-launch-test/st-link --status 2>&1)"; link_rc=$?
+set -e
+assert_eq "0" "$link_rc" "boost.sh works when invoked through a symlink from another directory"
+rm -rf /tmp/st-launch-test
 
 echo ""
 echo "=== TEST RESULT: PASS=$PASS FAIL=$FAIL ==="

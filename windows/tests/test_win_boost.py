@@ -177,8 +177,70 @@ def main() -> int:
         check(f'"{app_id}"' in wb, f"AppCatalog defines {app_id}")
     check("python-3.8.10.exe" in wb and "python-3.8.10-amd64.exe" in wb,
           "Python legacy catalog provides both x86 and x64 Win7 installers")
-    check("vc_redist.x86.exe" in wb and "vc_redist.x64.exe" in wb,
+    check(re.search(r"VC_redist\.x86\.exe", wb, re.I) is not None and re.search(r"VC_redist\.x64\.exe", wb, re.I) is not None,
           "VC++ Redistributable provides both x86 and x64 installers")
+
+    print("=== 5. Review regressions: PowerShell 2.0 syntax & launchers ===")
+    repo = os.path.dirname(ROOT)
+    ps1_files = []
+    for dirpath, _dirs, files in os.walk(repo):
+        for fn in files:
+            if fn.lower().endswith(".ps1"):
+                ps1_files.append(os.path.join(dirpath, fn))
+    check(len(ps1_files) >= 3, f"found .ps1 files to scan ({len(ps1_files)})")
+    for path in sorted(ps1_files):
+        name = os.path.relpath(path, repo)
+        with open(path, "r", encoding="utf-8") as f:
+            src = f.read()
+        code = re.sub(r"<#.*?#>", "", src, flags=re.S)
+        code = "\n".join(ln for ln in code.splitlines() if not ln.lstrip().startswith("#"))
+        check(re.search(r"=[ \t]*if[ \t]*\(", code) is None, f"{name}: no '= if (...)' assignment (PS 3.0+)")
+        check(re.search(r"-LiteralPath\b", src, re.I) is None, f"{name}: no -LiteralPath (PS 3.0+)")
+        unguarded = []
+        for ln in src.splitlines():
+            if "RegistryValueOptions" in ln and "Microsoft.Win32.RegistryValueOptions]" in ln.replace(" ", ""):
+                unguarded.append(ln)
+            if re.search(r"\[Microsoft\.Win32\.RegistryValueOptions\]", ln):
+                unguarded.append(ln)
+        check(not unguarded, f"{name}: no unguarded [Microsoft.Win32.RegistryValueOptions] (.NET 4.0+)")
+        if "RegistryValueOptions" in src:
+            check('"-as [type]"' in src or "-as [type]" in src, f"{name}: RegistryValueOptions guarded by type check")
+        check(all(ord(c) < 128 for c in src), f"{name}: ASCII only")
+
+    boost_bat = os.path.join(repo, "boost.bat")
+    for path in (boost_bat, RUN_BAT):
+        data = open(path, "rb").read()
+        name = os.path.relpath(path, repo)
+        lf_only = data.count(b"\n") - data.count(b"\r\n")
+        check(data.count(b"\r\n") > 0 and lf_only == 0, f"{name}: CRLF line endings")
+    bb = open(boost_bat, "rb").read().decode("utf-8")
+    check(re.search(r"&\s*exit\s+/b\s+%errorlevel%", bb, re.I) is None, "boost.bat: no '& exit /b %errorlevel%' premature expansion")
+    for ln in bb.replace("\r\n", "\n").split("\n"):
+        if "%errorlevel%" in ln.lower():
+            check(ln.strip().lower().startswith("exit /b"), f"boost.bat: %errorlevel% only on its own exit line ({ln.strip()})")
+    rb = open(RUN_BAT, "rb").read().decode("utf-8")
+    check("Sysnative\\WindowsPowerShell\\v1.0\\powershell.exe" in rb, "run.bat: launches 64-bit PowerShell via Sysnative from 32-bit cmd")
+    ga = os.path.join(repo, ".gitattributes")
+    gat = open(ga, "r", encoding="utf-8").read() if os.path.exists(ga) else ""
+    check("*.bat text eol=crlf" in gat and "*.sh text eol=lf" in gat, ".gitattributes pins *.bat CRLF and *.sh LF")
+
+    print("=== 6. Review regressions: installers, baseline, selection, uninstall ===")
+    check("Get-AuthenticodeSignature" in wb, "downloaded installers verified with Get-AuthenticodeSignature")
+    check(re.search(r'Status\s+-ne\s+"Valid"|Status\s+-eq\s+"Valid"', wb) is not None, "signature check requires Status Valid")
+    check("GetRandomFileName" in wb, "downloads use a unique random temp directory")
+    check("installed-apps.log" in wb, "installed apps logged to installed-apps.log")
+    check("aka.ms/vs/17/release/vc_redist" not in wb, "VC++ legacy URL is not the Win10/11-only latest permalink")
+    check("14.40.33816" in wb, "VC++ legacy installer pinned to Win 7 compatible 14.40.33816")
+    check("baseline.restored-" in wb, "-Restore archives baseline.tsv after successful restore")
+    sel = wb[wb.find("function Select-ItemsList"):] if "function Select-ItemsList" in wb else ""
+    sel = sel[:sel.find("\nfunction ", 10)] if sel else ""
+    check("Test-ItemSupported" in sel, "-Items selection (Select-ItemsList) filters through Test-ItemSupported")
+    check("Invoke-WinBoostRestore" in un and "-Restore" in un, "uninstall.ps1 runs win-boost.ps1 -Restore")
+    check("$SkipRestore" in un, "uninstall.ps1 supports -SkipRestore")
+    i_restore = un.find("Restoring tweaks before purge")
+    i_delete = un.find("[System.IO.Directory]::Delete")
+    check(0 <= i_restore < i_delete, "uninstall.ps1 -Purge restores before deleting state")
+    check('".win-boost"' in un, "uninstall.ps1 requires folder name .win-boost")
 
     print(f"\n=== TEST RESULT: PASS={PASS} FAIL={FAIL} ===")
     return 0 if FAIL == 0 else 1

@@ -2,7 +2,7 @@
 
 Part of **[SuperTweaker](https://github.com/ASVBEL/SuperTweaker)**.
 
-MakuTweaker-style interactive system tweaker, junk cleaner, and developer setup script for **Ubuntu**, **Debian**, **Linux Mint**, and **Arch Linux**.
+Interactive checkbox-style system tweaker, junk cleaner, and developer setup script for **Ubuntu**, **Debian**, **Linux Mint**, and **Arch Linux**.
 
 - Auto-detects your distro from `/etc/os-release` (`apt` vs `pacman`) or accepts `--distro`.
 - **Interactive toggle menu** with `[x]` / `[ ]` checkboxes — nothing runs without your explicit selection.
@@ -13,7 +13,7 @@ MakuTweaker-style interactive system tweaker, junk cleaner, and developer setup 
 ```bash
 git clone https://github.com/ASVBEL/SuperTweaker.git
 cd SuperTweaker/linux
-./linux-boost.sh                              # interactive MakuTweaker-style menu
+./linux-boost.sh                              # interactive checkbox-style menu
 ./linux-boost.sh --dry-run --preset developer # preview without changing anything
 ./linux-boost.sh --preset cleanup --yes       # run cleanup preset
 ./linux-boost.sh --restore                    # restore original baseline
@@ -29,7 +29,7 @@ cd SuperTweaker/linux
 
 Запуск без флагов открывает интерактивное меню с чекбоксами `[x]` / `[ ]`: можно включать и выключать отдельные пункты, целые категории (`c1`–`c4`) или пресеты (`p cleanup`, `p minimal`, `p developer`, `p full`, `p none`). Ничего не выполняется без твоего явного выбора.
 
-- **Очистка мусора и кэшей:** кэш пакетного менеджера (`apt-get clean` + `autoremove` / `pacman -Sc`), опциональная очистка осиротевших пакетов (выключена по умолчанию), очистка логов `journalctl --vacuum-time=7d`, кэш миниатюр (`~/.cache/thumbnails`), опциональная очистка корзины (выключена по умолчанию).
+- **Очистка мусора и кэшей:** кэш пакетного менеджера (`apt-get clean` / `pacman -Sc`; `autoremove` выполняется только в опциональной очистке осиротевших пакетов), опциональная очистка осиротевших пакетов (выключена по умолчанию), очистка логов `journalctl --vacuum-time=7d`, кэш миниатюр (`~/.cache/thumbnails`), опциональная очистка корзины (выключена по умолчанию).
 - **Библиотеки и инструменты разработчика:** `git`, `curl`, `wget`, `unzip`, `jq`, `build-essential` / `base-devel`, `ripgrep`, `fd-find` / `fd`, `fzf`, `htop`, `tmux`, `python3`, `nodejs`.
 - **Оптимизация системы:** `vm.swappiness=10` и `fs.inotify.max_user_watches=524288` в отдельном файле `/etc/sysctl.d/99-linux-boost.conf`, включение `fstrim.timer` для SSD.
 - **Оболочка и рабочий стол:** алиасы и история в `~/.bashrc` / `~/.zshrc` строго внутри маркерного блока (`# >>> linux-boost >>>` ... `# <<< linux-boost <<<`), аккуратные настройки `git` и опциональные твики GNOME/Cinnamon через `gsettings`.
@@ -63,7 +63,11 @@ Destructive/opt-in items (`clean_orphans`, `clean_trash`) stay **OFF by default*
 - **Baseline created once:** re-running `linux-boost` never overwrites `~/.linux-boost/baseline/`, so `--restore` always returns to your true pre-tweaker state.
 - **Scoped edits:** sysctl changes live only in `/etc/sysctl.d/99-linux-boost.conf`; shell rc edits live only inside `# >>> linux-boost >>>` ... `# <<< linux-boost <<<` so your own lines are never touched.
 - **Accurate counters:** every run prints `succeeded / skipped / failed` and exits non-zero if any selected step fails.
-- **Safe uninstall:** `./uninstall.sh` validates target paths before removing anything; pass `--purge` to also remove `~/.linux-boost`.
+- **Restore archives the baseline:** after a successful `--restore`, `~/.linux-boost/baseline/` is renamed to `baseline.restored-<timestamp>/`, so later runs record a fresh baseline.
+- **Live sysctl values:** the running values of `vm.swappiness` and `fs.inotify.max_user_watches` are saved and re-applied with `sysctl -w` on restore.
+- **Dotfiles-safe:** symlinked `~/.bashrc` / `~/.zshrc` (stow, chezmoi) stay symlinks; a malformed marker block (start without end) is refused instead of deleting the rest of the file.
+- **No `sudo ./linux-boost.sh`:** running through `sudo` is refused because `$HOME` may become `/root`; run it as your normal user, it calls `sudo` itself only for system steps.
+- **Safe uninstall:** `./uninstall.sh` (no flags) restores tweaks and keeps `~/.linux-boost`. `./uninstall.sh --purge` restores first and removes `~/.linux-boost` only if the restore succeeded (`--skip-restore` forces removal). It validates that the target is `~/.linux-boost` before removing anything.
 
 ## Testing
 

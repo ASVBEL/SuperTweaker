@@ -1,0 +1,3509 @@
+[
+  {
+    "id": "mac_finder_show_all_extensions",
+    "category": "finder",
+    "name": {
+      "ru": "Показывать все расширения файлов",
+      "en": "Show all filename extensions"
+    },
+    "description": {
+      "ru": "Отображает расширения всех файлов в Finder и диалогах macOS.",
+      "en": "Displays filename extensions for all files in Finder."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain AppleShowAllExtensions -bool true",
+    "restore": "defaults write NSGlobalDomain AppleShowAllExtensions -bool false",
+    "status": "defaults read NSGlobalDomain AppleShowAllExtensions",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "safe",
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_finder_show_hidden_files",
+    "category": "finder",
+    "name": {
+      "ru": "Показывать скрытые файлы в Finder",
+      "en": "Show hidden files in Finder"
+    },
+    "description": {
+      "ru": "Включает отображение скрытых файлов (dotfiles) в окнах Finder.",
+      "en": "Shows hidden files and directories (dotfiles) in Finder."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.finder AppleShowAllFiles -bool true",
+    "restore": "defaults write com.apple.finder AppleShowAllFiles -bool false",
+    "status": "defaults read com.apple.finder AppleShowAllFiles",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_finder_show_path_bar",
+    "category": "finder",
+    "name": {
+      "ru": "Показывать строку пути в Finder",
+      "en": "Show Finder path bar"
+    },
+    "description": {
+      "ru": "Отображает интерактивную строку пути к текущей папке внизу окна Finder.",
+      "en": "Displays the interactive folder path bar at the bottom of Finder windows."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.finder ShowPathbar -bool true",
+    "restore": "defaults write com.apple.finder ShowPathbar -bool false",
+    "status": "defaults read com.apple.finder ShowPathbar",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "safe",
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_finder_show_status_bar",
+    "category": "finder",
+    "name": {
+      "ru": "Показывать строку состояния в Finder",
+      "en": "Show Finder status bar"
+    },
+    "description": {
+      "ru": "Показывает количество объектов и свободное место на диске внизу окна Finder.",
+      "en": "Shows item count and available disk space in the Finder status bar."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.finder ShowStatusBar -bool true",
+    "restore": "defaults write com.apple.finder ShowStatusBar -bool false",
+    "status": "defaults read com.apple.finder ShowStatusBar",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "safe"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_finder_posix_path_title",
+    "category": "finder",
+    "name": {
+      "ru": "Показывать полный POSIX-путь в заголовке окна Finder",
+      "en": "Show full POSIX path in Finder title bar"
+    },
+    "description": {
+      "ru": "Отображает полный путь каталога (/Users/...) в заголовке окна Finder.",
+      "en": "Displays the full POSIX path in the Finder window title bar."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.finder _FXShowPosixPathInTitle -bool true",
+    "restore": "defaults write com.apple.finder _FXShowPosixPathInTitle -bool false",
+    "status": "defaults read com.apple.finder _FXShowPosixPathInTitle",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_finder_folders_on_top",
+    "category": "finder",
+    "name": {
+      "ru": "Показывать папки выше файлов в Finder",
+      "en": "Keep folders on top in Finder windows"
+    },
+    "description": {
+      "ru": "Сортирует папки перед обычными файлами при сортировке по имени в Finder.",
+      "en": "Keeps folders sorted ahead of files when sorting by name in Finder."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.finder _FXSortFoldersFirst -bool true",
+    "restore": "defaults write com.apple.finder _FXSortFoldersFirst -bool false",
+    "status": "defaults read com.apple.finder _FXSortFoldersFirst",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "safe"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_finder_folders_on_top_desktop",
+    "category": "finder",
+    "name": {
+      "ru": "Показывать папки выше файлов на Рабочем столе",
+      "en": "Keep folders on top on Desktop"
+    },
+    "description": {
+      "ru": "Размещает папки перед файлами на Рабочем столе macOS.",
+      "en": "Keeps folders sorted ahead of files on the macOS Desktop."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.finder _FXSortFoldersFirstOnDesktop -bool true",
+    "restore": "defaults write com.apple.finder _FXSortFoldersFirstOnDesktop -bool false",
+    "status": "defaults read com.apple.finder _FXSortFoldersFirstOnDesktop",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_finder_search_current_folder",
+    "category": "finder",
+    "name": {
+      "ru": "Поиск в Finder по текущей папке по умолчанию",
+      "en": "Search current folder by default in Finder"
+    },
+    "description": {
+      "ru": "Настраивает поиск Finder искать сначала в открытой папке вместо «Этот Mac».",
+      "en": "Sets Finder's default search scope to the current folder instead of This Mac."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.finder FXDefaultSearchScope -string \"SCcf\"",
+    "restore": "defaults delete com.apple.finder FXDefaultSearchScope",
+    "status": "defaults read com.apple.finder FXDefaultSearchScope",
+    "status_expected": "SCcf",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "safe"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_finder_disable_ext_change_warn",
+    "category": "finder",
+    "name": {
+      "ru": "Отключить предупреждение при смене расширения файла",
+      "en": "Disable warning when changing a file extension"
+    },
+    "description": {
+      "ru": "Убирает диалог подтверждения при переименовании расширения файла в Finder.",
+      "en": "Suppresses the confirmation dialog when renaming a file extension in Finder."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false",
+    "restore": "defaults write com.apple.finder FXEnableExtensionChangeWarning -bool true",
+    "status": "defaults read com.apple.finder FXEnableExtensionChangeWarning",
+    "status_expected": "0",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_finder_default_list_view",
+    "category": "finder",
+    "name": {
+      "ru": "Использовать вид «Список» по умолчанию в Finder",
+      "en": "Use List View by default in Finder"
+    },
+    "description": {
+      "ru": "Устанавливает табличный вид «Список» (Nlsv) по умолчанию для всех окон Finder.",
+      "en": "Sets List View (Nlsv) as the preferred default view style in Finder."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.finder FXPreferredViewStyle -string \"Nlsv\"",
+    "restore": "defaults delete com.apple.finder FXPreferredViewStyle",
+    "status": "defaults read com.apple.finder FXPreferredViewStyle",
+    "status_expected": "Nlsv",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_finder_allow_quit",
+    "category": "finder",
+    "name": {
+      "ru": "Разрешить закрытие Finder через ⌘Q",
+      "en": "Allow quitting Finder via Command+Q"
+    },
+    "description": {
+      "ru": "Добавляет пункт «Завершить Finder» в меню приложения (полезно для чистки рабочего стола).",
+      "en": "Enables the Quit Finder menu item (Command+Q)."
+    },
+    "risk": "advanced",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.finder QuitMenuItem -bool true",
+    "restore": "defaults write com.apple.finder QuitMenuItem -bool false",
+    "status": "defaults read com.apple.finder QuitMenuItem",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_finder_disable_dsstore_network",
+    "category": "finder",
+    "name": {
+      "ru": "Не создавать .DS_Store на сетевых дисках",
+      "en": "Avoid creating .DS_Store files on network volumes"
+    },
+    "description": {
+      "ru": "Запрещает macOS записывать служебные файлы .DS_Store в сетевых папках SMB/NFS.",
+      "en": "Prevents Finder from writing .DS_Store metadata files on network shares."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true",
+    "restore": "defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool false",
+    "status": "defaults read com.apple.desktopservices DSDontWriteNetworkStores",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "safe"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_finder_disable_dsstore_usb",
+    "category": "finder",
+    "name": {
+      "ru": "Не создавать .DS_Store на USB-флешках",
+      "en": "Avoid creating .DS_Store files on USB volumes"
+    },
+    "description": {
+      "ru": "Запрещает создание скрытых файлов .DS_Store на съёмных USB-накопителях.",
+      "en": "Prevents Finder from creating .DS_Store files on removable USB drives."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true",
+    "restore": "defaults write com.apple.desktopservices DSDontWriteUSBStores -bool false",
+    "status": "defaults read com.apple.desktopservices DSDontWriteUSBStores",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "safe"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_finder_show_external_drives_desktop",
+    "category": "finder",
+    "name": {
+      "ru": "Показывать внешние диски на Рабочем столе",
+      "en": "Show external hard drives on Desktop"
+    },
+    "description": {
+      "ru": "Отображает значки подключённых внешних SSD/HDD на Рабочем столе.",
+      "en": "Displays icons for connected external hard drives on the Desktop."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.finder ShowExternalHardDrivesOnDesktop -bool true",
+    "restore": "defaults write com.apple.finder ShowExternalHardDrivesOnDesktop -bool false",
+    "status": "defaults read com.apple.finder ShowExternalHardDrivesOnDesktop",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_finder_show_removable_media_desktop",
+    "category": "finder",
+    "name": {
+      "ru": "Показывать съёмные носители на Рабочем столе",
+      "en": "Show removable media on Desktop"
+    },
+    "description": {
+      "ru": "Отображает подключённые флешки, SD-карты и образы DMG на Рабочем столе.",
+      "en": "Displays icons for removable media (USB sticks, SD cards, DMGs) on the Desktop."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool true",
+    "restore": "defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool false",
+    "status": "defaults read com.apple.finder ShowRemovableMediaOnDesktop",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dock_autohide",
+    "category": "dock",
+    "name": {
+      "ru": "Включить автоматическое скрытие Dock",
+      "en": "Automatically hide and show the Dock"
+    },
+    "description": {
+      "ru": "Скрывает панель Dock для освобождения полезного пространства экрана.",
+      "en": "Enables Dock auto-hide to maximize usable screen space."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "dock",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.dock autohide -bool true",
+    "restore": "defaults write com.apple.dock autohide -bool false",
+    "status": "defaults read com.apple.dock autohide",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dock_autohide_delay_zero",
+    "category": "dock",
+    "name": {
+      "ru": "Убрать задержку появления скрытого Dock",
+      "en": "Remove auto-hiding Dock show delay"
+    },
+    "description": {
+      "ru": "Устанавливает задержку появления Dock при наведении курсора в 0 секунд.",
+      "en": "Sets the auto-hiding Dock reveal delay to 0 seconds for instant response."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "dock",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.dock autohide-delay -float 0",
+    "restore": "defaults delete com.apple.dock autohide-delay",
+    "status": "defaults read com.apple.dock autohide-delay",
+    "status_expected": "0",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "gaming",
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dock_autohide_time_fast",
+    "category": "dock",
+    "name": {
+      "ru": "Ускорить анимацию выезда Dock (0.15 сек)",
+      "en": "Speed up Dock hide/show animation (0.15s)"
+    },
+    "description": {
+      "ru": "Сокращает длительность анимации появления и скрытия Dock до 0.15 секунды.",
+      "en": "Shortens the Dock show/hide animation duration to 0.15 seconds."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "dock",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.dock autohide-time-modifier -float 0.15",
+    "restore": "defaults delete com.apple.dock autohide-time-modifier",
+    "status": "defaults read com.apple.dock autohide-time-modifier",
+    "status_expected": "0.15",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "gaming",
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dock_hide_recents",
+    "category": "dock",
+    "name": {
+      "ru": "Не показывать недавние приложения в Dock",
+      "en": "Hide recent applications in Dock"
+    },
+    "description": {
+      "ru": "Убирает секцию недавно открытых незакреплённых приложений из панели Dock.",
+      "en": "Removes the Recent Applications section from the Dock."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "dock",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.dock show-recents -bool false",
+    "restore": "defaults write com.apple.dock show-recents -bool true",
+    "status": "defaults read com.apple.dock show-recents",
+    "status_expected": "0",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "safe",
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dock_minimize_scale",
+    "category": "dock",
+    "name": {
+      "ru": "Эффект сворачивания окон «Уменьшение» (scale)",
+      "en": "Use Scale effect when minimizing windows"
+    },
+    "description": {
+      "ru": "Переключает анимацию сворачивания окон с «Джинна» на более быстрое «Уменьшение».",
+      "en": "Changes the window minimize animation from Genie to the faster Scale effect."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "dock",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.dock mineffect -string \"scale\"",
+    "restore": "defaults write com.apple.dock mineffect -string \"genie\"",
+    "status": "defaults read com.apple.dock mineffect",
+    "status_expected": "scale",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dock_minimize_into_app",
+    "category": "dock",
+    "name": {
+      "ru": "Сворачивать окна в значок приложения в Dock",
+      "en": "Minimize windows into their application icon"
+    },
+    "description": {
+      "ru": "Сворачивает окна прямо в иконку приложения, не захламляя правую часть Dock.",
+      "en": "Minimizes windows directly into their application icon instead of separate Dock thumbnails."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "dock",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.dock minimize-to-application -bool true",
+    "restore": "defaults write com.apple.dock minimize-to-application -bool false",
+    "status": "defaults read com.apple.dock minimize-to-application",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dock_translucent_hidden_apps",
+    "category": "dock",
+    "name": {
+      "ru": "Полупрозрачные значки скрытых приложений (⌘H)",
+      "en": "Make Dock icons of hidden apps translucent"
+    },
+    "description": {
+      "ru": "Делает значки скрытых через ⌘H приложений полупрозрачными в Dock.",
+      "en": "Renders Dock icons of hidden (Command+H) applications translucent."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "dock",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.dock showhidden -bool true",
+    "restore": "defaults write com.apple.dock showhidden -bool false",
+    "status": "defaults read com.apple.dock showhidden",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dock_disable_launch_bounce",
+    "category": "dock",
+    "name": {
+      "ru": "Отключить подпрыгивание иконок при запуске приложений",
+      "en": "Disable bouncing Dock icons on app launch"
+    },
+    "description": {
+      "ru": "Отключает анимацию подпрыгивания иконок в Dock во время открытия программ.",
+      "en": "Disables the Dock icon bounce animation when launching applications."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "dock",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.dock launchanim -bool false",
+    "restore": "defaults write com.apple.dock launchanim -bool true",
+    "status": "defaults read com.apple.dock launchanim",
+    "status_expected": "0",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "gaming",
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dock_only_active_apps",
+    "category": "dock",
+    "name": {
+      "ru": "Показывать в Dock только запущенные приложения",
+      "en": "Show only active applications in the Dock"
+    },
+    "description": {
+      "ru": "Превращает Dock в минималистичный переключатель, отображая только открытые программы.",
+      "en": "Displays only currently running applications in the Dock (static-only mode)."
+    },
+    "risk": "advanced",
+    "requires_admin": false,
+    "requires_restart": "dock",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.dock static-only -bool true",
+    "restore": "defaults write com.apple.dock static-only -bool false",
+    "status": "defaults read com.apple.dock static-only",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dock_scroll_to_open",
+    "category": "dock",
+    "name": {
+      "ru": "Включить жест прокрутки вверх на иконке Dock (Exposé)",
+      "en": "Enable scroll-up gesture on Dock icons for App Exposé"
+    },
+    "description": {
+      "ru": "Позволяет прокрутить вверх по иконке в Dock, чтобы увидеть все окна приложения.",
+      "en": "Enables scrolling up on a Dock icon to open App Exposé for that app."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "dock",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.dock scroll-to-open -bool true",
+    "restore": "defaults write com.apple.dock scroll-to-open -bool false",
+    "status": "defaults read com.apple.dock scroll-to-open",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dock_icon_size_48",
+    "category": "dock",
+    "name": {
+      "ru": "Компактный размер значков Dock (48 px)",
+      "en": "Set compact Dock icon size (48 px)"
+    },
+    "description": {
+      "ru": "Устанавливает аккуратный размер иконок в Dock равным 48 пикселей.",
+      "en": "Sets the Dock tile icon size to 48 pixels."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "dock",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.dock tilesize -int 48",
+    "restore": "defaults delete com.apple.dock tilesize",
+    "status": "defaults read com.apple.dock tilesize",
+    "status_expected": "48",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dock_disable_mru_spaces",
+    "category": "dock",
+    "name": {
+      "ru": "Не менять порядок Spaces автоматически",
+      "en": "Disable automatic rearrangement of Spaces"
+    },
+    "description": {
+      "ru": "Фиксирует порядок рабочих столов (Spaces) в Mission Control.",
+      "en": "Prevents macOS from automatically reordering Spaces based on most recent use."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "dock",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.dock mru-spaces -bool false",
+    "restore": "defaults write com.apple.dock mru-spaces -bool true",
+    "status": "defaults read com.apple.dock mru-spaces",
+    "status_expected": "0",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dock_expose_group_apps",
+    "category": "dock",
+    "name": {
+      "ru": "Группировать окна по приложениям в Mission Control",
+      "en": "Group windows by application in Mission Control"
+    },
+    "description": {
+      "ru": "Включает группировку окон одного приложения в обзоре Mission Control.",
+      "en": "Groups windows by application in Mission Control."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "dock",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.dock expose-group-apps -bool true",
+    "restore": "defaults write com.apple.dock expose-group-apps -bool false",
+    "status": "defaults read com.apple.dock expose-group-apps",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dock_spring_loading",
+    "category": "dock",
+    "name": {
+      "ru": "Включить spring-loading для всех значков Dock",
+      "en": "Enable spring loading for all Dock items"
+    },
+    "description": {
+      "ru": "Позволяет перетащить файл на любую иконку в Dock, чтобы приложение автоматически открылось.",
+      "en": "Enables spring-loaded opening when dragging files over any Dock icon."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "dock",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.dock enable-spring-load-actions-on-all-items -bool true",
+    "restore": "defaults write com.apple.dock enable-spring-load-actions-on-all-items -bool false",
+    "status": "defaults read com.apple.dock enable-spring-load-actions-on-all-items",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_ui_fast_window_resize",
+    "category": "animations_ui",
+    "name": {
+      "ru": "Мгновенное изменение размеров и листов окон (Cocoa)",
+      "en": "Instant Cocoa window resize and sheet animations"
+    },
+    "description": {
+      "ru": "Ускоряет анимацию диалоговых листов и изменения размера окон Cocoa до 1 мс.",
+      "en": "Reduces Cocoa window resize and sheet animation duration to 0.001 seconds."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain NSWindowResizeTime -float 0.001",
+    "restore": "defaults delete NSGlobalDomain NSWindowResizeTime",
+    "status": "defaults read NSGlobalDomain NSWindowResizeTime",
+    "status_expected": "0.001",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "gaming",
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_ui_disable_window_open_anim",
+    "category": "animations_ui",
+    "name": {
+      "ru": "Отключить анимацию открытия и закрытия окон",
+      "en": "Disable window opening and closing animations"
+    },
+    "description": {
+      "ru": "Убирает анимацию появления новых окон Cocoa для более резкого отклика интерфейса.",
+      "en": "Disables automatic Cocoa window opening and closing animations."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain NSAutomaticWindowAnimationsEnabled -bool false",
+    "restore": "defaults write NSGlobalDomain NSAutomaticWindowAnimationsEnabled -bool true",
+    "status": "defaults read NSGlobalDomain NSAutomaticWindowAnimationsEnabled",
+    "status_expected": "0",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "gaming",
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_ui_disable_quicklook_anim",
+    "category": "animations_ui",
+    "name": {
+      "ru": "Отключить анимацию открытия Quick Look (Пробел)",
+      "en": "Disable Quick Look panel open/close animation"
+    },
+    "description": {
+      "ru": "Делает мгновенным просмотр файлов по нажатию Пробела в Finder.",
+      "en": "Sets Quick Look panel animation duration to 0 for instant file previews."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain QLPanelAnimationDuration -float 0",
+    "restore": "defaults delete NSGlobalDomain QLPanelAnimationDuration",
+    "status": "defaults read NSGlobalDomain QLPanelAnimationDuration",
+    "status_expected": "0",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_ui_expand_save_panel",
+    "category": "animations_ui",
+    "name": {
+      "ru": "Всегда раскрывать диалог сохранения файлов",
+      "en": "Expand Save panel by default"
+    },
+    "description": {
+      "ru": "Автоматически открывает расширенный вид диалога «Сохранить как» с деревом папок.",
+      "en": "Opens the expanded macOS Save dialog by default."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true",
+    "restore": "defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool false",
+    "status": "defaults read NSGlobalDomain NSNavPanelExpandedStateForSaveMode",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "safe"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_ui_expand_print_panel",
+    "category": "animations_ui",
+    "name": {
+      "ru": "Всегда раскрывать диалог печати",
+      "en": "Expand Print panel by default"
+    },
+    "description": {
+      "ru": "Автоматически показывает полные параметры печати вместо свёрнутого окна.",
+      "en": "Opens the expanded macOS Print dialog by default."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain PMPrintingExpandedStateForPrint -bool true",
+    "restore": "defaults write NSGlobalDomain PMPrintingExpandedStateForPrint -bool false",
+    "status": "defaults read NSGlobalDomain PMPrintingExpandedStateForPrint",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "safe"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_ui_save_to_disk_not_icloud",
+    "category": "animations_ui",
+    "name": {
+      "ru": "Сохранять новые документы локально, а не в iCloud",
+      "en": "Save new documents to local disk instead of iCloud by default"
+    },
+    "description": {
+      "ru": "Выбирает локальный диск по умолчанию в диалоге сохранения вместо iCloud Drive.",
+      "en": "Defaults new document saves to local disk instead of iCloud Drive."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false",
+    "restore": "defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool true",
+    "status": "defaults read NSGlobalDomain NSDocumentSaveNewDocumentsToCloud",
+    "status_expected": "0",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_ui_always_show_scrollbars",
+    "category": "animations_ui",
+    "name": {
+      "ru": "Всегда показывать полосы прокрутки",
+      "en": "Always show scrollbars"
+    },
+    "description": {
+      "ru": "Делает полосы прокрутки постоянно видимыми во всех приложениях macOS.",
+      "en": "Keeps scrollbars always visible across macOS applications."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain AppleShowScrollBars -string \"Always\"",
+    "restore": "defaults write NSGlobalDomain AppleShowScrollBars -string \"Automatic\"",
+    "status": "defaults read NSGlobalDomain AppleShowScrollBars",
+    "status_expected": "Always",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_ui_jump_to_clicked_scroll",
+    "category": "animations_ui",
+    "name": {
+      "ru": "Переход в точку клика на полосе прокрутки",
+      "en": "Jump to clicked spot on scrollbar"
+    },
+    "description": {
+      "ru": "Перемещает документ сразу к месту клика по скроллбару вместо постраничного сдвига.",
+      "en": "Scrolls directly to the clicked position on the scrollbar track."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain AppleScrollerPagingBehavior -bool true",
+    "restore": "defaults write NSGlobalDomain AppleScrollerPagingBehavior -bool false",
+    "status": "defaults read NSGlobalDomain AppleScrollerPagingBehavior",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_ui_drag_window_cmd_ctrl",
+    "category": "animations_ui",
+    "name": {
+      "ru": "Перетаскивание окна за любое место с Ctrl+⌘",
+      "en": "Drag windows from anywhere with Control+Command"
+    },
+    "description": {
+      "ru": "Позволяет перемещать окна, удерживая Ctrl+⌘ и потянув за любую область окна.",
+      "en": "Enables dragging windows from anywhere inside the window while holding Control+Command."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain NSWindowShouldDragOnGesture -bool true",
+    "restore": "defaults write NSGlobalDomain NSWindowShouldDragOnGesture -bool false",
+    "status": "defaults read NSGlobalDomain NSWindowShouldDragOnGesture",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_ui_disable_finder_animations",
+    "category": "animations_ui",
+    "name": {
+      "ru": "Отключить все анимации в Finder",
+      "en": "Disable all Finder window and Info animations"
+    },
+    "description": {
+      "ru": "Убирает анимации открытия папок и окон «Свойства» в Finder.",
+      "en": "Disables all animations inside Finder for faster file navigation."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.finder DisableAllAnimations -bool true",
+    "restore": "defaults write com.apple.finder DisableAllAnimations -bool false",
+    "status": "defaults read com.apple.finder DisableAllAnimations",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "gaming",
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_ui_menubar_clock_seconds",
+    "category": "animations_ui",
+    "name": {
+      "ru": "Показывать секунды на часах в строке меню",
+      "en": "Show seconds in menu bar clock"
+    },
+    "description": {
+      "ru": "Включает отображение секунд в системных часах верхней строки меню macOS.",
+      "en": "Displays seconds in the macOS menu bar clock."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "systemuiserver",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.menuextra.clock ShowSeconds -bool true",
+    "restore": "defaults write com.apple.menuextra.clock ShowSeconds -bool false",
+    "status": "defaults read com.apple.menuextra.clock ShowSeconds",
+    "status_expected": "1",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_ui_disable_wallpaper_click_desktop",
+    "category": "animations_ui",
+    "name": {
+      "ru": "Отключить сворачивание окон при клике по обоям (Sonoma/Sequoia)",
+      "en": "Disable Click Wallpaper to Reveal Desktop"
+    },
+    "description": {
+      "ru": "Запрещает случайное раздвигание всех окон при клике по пустому месту рабочего стола.",
+      "en": "Disables revealing the Desktop when clicking the wallpaper on macOS Sonoma/Sequoia."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false",
+    "restore": "defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool true",
+    "status": "defaults read com.apple.WindowManager EnableStandardClickToShowDesktop",
+    "status_expected": "0",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_shot_disable_shadow",
+    "category": "screenshots",
+    "name": {
+      "ru": "Убрать тень вокруг скриншотов окон",
+      "en": "Disable drop shadow on window screenshots"
+    },
+    "description": {
+      "ru": "Сохраняет скриншоты отдельных окон без широкой полупрозрачной тени по краям.",
+      "en": "Removes the drop shadow border from macOS window screenshots."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "systemuiserver",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.screencapture disable-shadow -bool true",
+    "restore": "defaults write com.apple.screencapture disable-shadow -bool false",
+    "status": "defaults read com.apple.screencapture disable-shadow",
+    "status_expected": "1",
+    "ui_category": "tools",
+    "presets": [
+      "safe",
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_shot_format_png",
+    "category": "screenshots",
+    "name": {
+      "ru": "Сохранять скриншоты в формате PNG без потерь",
+      "en": "Save screenshots in lossless PNG format"
+    },
+    "description": {
+      "ru": "Явно задаёт формат PNG для всех системных снимков экрана macOS.",
+      "en": "Sets the default macOS screenshot image format to lossless PNG."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "systemuiserver",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.screencapture type -string \"png\"",
+    "restore": "defaults delete com.apple.screencapture type",
+    "status": "defaults read com.apple.screencapture type",
+    "status_expected": "png",
+    "ui_category": "tools",
+    "presets": [],
+    "conflicts_with": [
+      "mac_shot_format_jpg"
+    ],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_shot_format_jpg",
+    "category": "screenshots",
+    "name": {
+      "ru": "Сохранять скриншоты в компактном формате JPG",
+      "en": "Save screenshots in compact JPG format"
+    },
+    "description": {
+      "ru": "Уменьшает размер файлов скриншотов за счёт сохранения в формате JPEG.",
+      "en": "Sets the default macOS screenshot image format to JPG for smaller file sizes."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "systemuiserver",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.screencapture type -string \"jpg\"",
+    "restore": "defaults write com.apple.screencapture type -string \"png\"",
+    "status": "defaults read com.apple.screencapture type",
+    "status_expected": "jpg",
+    "ui_category": "tools",
+    "presets": [],
+    "conflicts_with": [
+      "mac_shot_format_png"
+    ],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_shot_disable_thumbnail",
+    "category": "screenshots",
+    "name": {
+      "ru": "Отключить плавающую миниатюру после скриншота",
+      "en": "Disable floating screenshot preview thumbnail"
+    },
+    "description": {
+      "ru": "Сохраняет скриншоты сразу на диск без 5-секундной задержки плавающей миниатюры в углу.",
+      "en": "Disables the floating preview thumbnail so screenshots save immediately."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "systemuiserver",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.screencapture show-thumbnail -bool false",
+    "restore": "defaults write com.apple.screencapture show-thumbnail -bool true",
+    "status": "defaults read com.apple.screencapture show-thumbnail",
+    "status_expected": "0",
+    "ui_category": "tools",
+    "presets": [
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_shot_save_to_screenshots_dir",
+    "category": "screenshots",
+    "name": {
+      "ru": "Сохранять скриншоты в ~/Pictures/Screenshots",
+      "en": "Save screenshots to ~/Pictures/Screenshots"
+    },
+    "description": {
+      "ru": "Создаёт папку ~/Pictures/Screenshots и направляет туда все новые снимки экрана вместо Рабочего стола.",
+      "en": "Redirects macOS screenshots from Desktop to ~/Pictures/Screenshots."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "systemuiserver",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "mkdir -p \"$HOME/Pictures/Screenshots\" && defaults write com.apple.screencapture location -string \"$HOME/Pictures/Screenshots\"",
+    "restore": "defaults delete com.apple.screencapture location",
+    "status": "defaults read com.apple.screencapture location",
+    "status_expected": "Pictures/Screenshots",
+    "ui_category": "tools",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_shot_disable_date_in_name",
+    "category": "screenshots",
+    "name": {
+      "ru": "Убрать дату и время из имени файла скриншота",
+      "en": "Omit date and time from screenshot filenames"
+    },
+    "description": {
+      "ru": "Упрощает имена файлов скриншотов, убирая длинную метку даты и времени.",
+      "en": "Removes the date and timestamp from generated screenshot filenames."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "systemuiserver",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.screencapture include-date -bool false",
+    "restore": "defaults write com.apple.screencapture include-date -bool true",
+    "status": "defaults read com.apple.screencapture include-date",
+    "status_expected": "0",
+    "ui_category": "tools",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_shot_prefix_custom",
+    "category": "screenshots",
+    "name": {
+      "ru": "Короткий префикс имени скриншотов ('Screenshot')",
+      "en": "Set clean screenshot filename prefix ('Screenshot')"
+    },
+    "description": {
+      "ru": "Устанавливает короткий англоязычный префикс 'Screenshot' вместо локализованного длинного имени.",
+      "en": "Sets the screenshot filename prefix to 'Screenshot'."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "systemuiserver",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.screencapture name -string \"Screenshot\"",
+    "restore": "defaults delete com.apple.screencapture name",
+    "status": "defaults read com.apple.screencapture name",
+    "status_expected": "Screenshot",
+    "ui_category": "tools",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_kb_disable_press_and_hold",
+    "category": "trackpad_keyboard",
+    "name": {
+      "ru": "Включить автоповтор клавиш вместо меню акцентов",
+      "en": "Disable press-and-hold accent menu in favor of key repeat"
+    },
+    "description": {
+      "ru": "Позволяет удерживать клавиши (удобно для Vim, IDE и навигации) вместо всплывающего меню диакритики.",
+      "en": "Disables the macOS press-and-hold accent popup so held keys repeat continuously."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false",
+    "restore": "defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool true",
+    "status": "defaults read NSGlobalDomain ApplePressAndHoldEnabled",
+    "status_expected": "0",
+    "ui_category": "system",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_kb_fast_key_repeat",
+    "category": "trackpad_keyboard",
+    "name": {
+      "ru": "Высокая скорость автоповтора клавиш (KeyRepeat=2)",
+      "en": "Set fast keyboard repeat rate (KeyRepeat=2)"
+    },
+    "description": {
+      "ru": "Ускоряет повторение символов при удержании клавиши (значение 2 — быстрее системного ползунка).",
+      "en": "Sets a blazingly fast keyboard repeat rate (KeyRepeat=2)."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain KeyRepeat -int 2",
+    "restore": "defaults delete NSGlobalDomain KeyRepeat",
+    "status": "defaults read NSGlobalDomain KeyRepeat",
+    "status_expected": "2",
+    "ui_category": "system",
+    "presets": [
+      "gaming",
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_kb_short_initial_repeat",
+    "category": "trackpad_keyboard",
+    "name": {
+      "ru": "Короткая задержка перед автоповтором клавиш (15)",
+      "en": "Set short initial key repeat delay (15)"
+    },
+    "description": {
+      "ru": "Сокращает паузу перед началом автоповторения удерживаемой клавиши.",
+      "en": "Reduces the initial delay before key repeat starts (InitialKeyRepeat=15)."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain InitialKeyRepeat -int 15",
+    "restore": "defaults delete NSGlobalDomain InitialKeyRepeat",
+    "status": "defaults read NSGlobalDomain InitialKeyRepeat",
+    "status_expected": "15",
+    "ui_category": "system",
+    "presets": [
+      "gaming",
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_kb_full_keyboard_access",
+    "category": "trackpad_keyboard",
+    "name": {
+      "ru": "Навигация Tab по всем элементам диалогов",
+      "en": "Enable Full Keyboard Access (Tab through all controls)"
+    },
+    "description": {
+      "ru": "Позволяет переключаться клавишей Tab между всеми кнопками и элементами в окнах macOS.",
+      "en": "Enables Full Keyboard Access so Tab cycles through all buttons and UI controls."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain AppleKeyboardUIMode -int 2",
+    "restore": "defaults write NSGlobalDomain AppleKeyboardUIMode -int 0",
+    "status": "defaults read NSGlobalDomain AppleKeyboardUIMode",
+    "status_expected": "2",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_kb_disable_autocorrect",
+    "category": "trackpad_keyboard",
+    "name": {
+      "ru": "Отключить автоисправление орфографии",
+      "en": "Disable automatic spelling correction"
+    },
+    "description": {
+      "ru": "Отключает автоматическую подмену слов macOS при вводе текста и кода.",
+      "en": "Disables macOS automatic spelling correction system-wide."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false",
+    "restore": "defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool true",
+    "status": "defaults read NSGlobalDomain NSAutomaticSpellingCorrectionEnabled",
+    "status_expected": "0",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_kb_disable_auto_capitalize",
+    "category": "trackpad_keyboard",
+    "name": {
+      "ru": "Отключить автоматические заглавные буквы",
+      "en": "Disable automatic capitalization"
+    },
+    "description": {
+      "ru": "Отключает автоматическое преобразование первой буквы предложения в заглавную.",
+      "en": "Disables automatic capitalization of words system-wide."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false",
+    "restore": "defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool true",
+    "status": "defaults read NSGlobalDomain NSAutomaticCapitalizationEnabled",
+    "status_expected": "0",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_kb_disable_smart_quotes",
+    "category": "trackpad_keyboard",
+    "name": {
+      "ru": "Отключить «умные» кавычки (для кода)",
+      "en": "Disable smart quotes substitution"
+    },
+    "description": {
+      "ru": "Отключает замену прямых кавычек на типографские — критично при копировании и наборе кода.",
+      "en": "Disables smart quotes substitution so straight ASCII quotes are preserved."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false",
+    "restore": "defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool true",
+    "status": "defaults read NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled",
+    "status_expected": "0",
+    "ui_category": "system",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_kb_disable_smart_dashes",
+    "category": "trackpad_keyboard",
+    "name": {
+      "ru": "Отключить «умные» тире (сохранять -- для CLI)",
+      "en": "Disable smart dashes substitution"
+    },
+    "description": {
+      "ru": "Запрещает превращать двойной дефис (--) в длинное тире (—) при наборе CLI-команд.",
+      "en": "Disables smart dashes so double hyphens (--) are not converted into em-dashes."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false",
+    "restore": "defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool true",
+    "status": "defaults read NSGlobalDomain NSAutomaticDashSubstitutionEnabled",
+    "status_expected": "0",
+    "ui_category": "system",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_kb_disable_period_substitution",
+    "category": "trackpad_keyboard",
+    "name": {
+      "ru": "Отключить вставку точки двойным пробелом",
+      "en": "Disable double-space period substitution"
+    },
+    "description": {
+      "ru": "Отключает автоматическую замену двух пробелов на точку с пробелом.",
+      "en": "Disables inserting a period when pressing the spacebar twice."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false",
+    "restore": "defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool true",
+    "status": "defaults read NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled",
+    "status_expected": "0",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_tp_tap_to_click",
+    "category": "trackpad_keyboard",
+    "name": {
+      "ru": "Включить клик касанием на трекпаде",
+      "en": "Enable trackpad tap-to-click"
+    },
+    "description": {
+      "ru": "Включает имитацию нажатия лёгким касанием трекпада MacBook / Magic Trackpad.",
+      "en": "Enables tap-to-click on the built-in and Magic Trackpad."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true",
+    "restore": "defaults write com.apple.AppleMultitouchTrackpad Clicking -bool false",
+    "status": "defaults read com.apple.AppleMultitouchTrackpad Clicking",
+    "status_expected": "1",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_tp_three_finger_drag",
+    "category": "trackpad_keyboard",
+    "name": {
+      "ru": "Включить перетаскивание тремя пальцами на трекпаде",
+      "en": "Enable three-finger drag on trackpad"
+    },
+    "description": {
+      "ru": "Позволяет перемещать окна и выделять текст тремя пальцами без физического нажатия трекпада.",
+      "en": "Enables three-finger window and text dragging on the trackpad."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerDrag -bool true",
+    "restore": "defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerDrag -bool false",
+    "status": "defaults read com.apple.AppleMultitouchTrackpad TrackpadThreeFingerDrag",
+    "status_expected": "1",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_tp_disable_natural_scroll",
+    "category": "trackpad_keyboard",
+    "name": {
+      "ru": "Классическое направление прокрутки (отключить Natural Scroll)",
+      "en": "Disable Natural Scrolling (classic wheel direction)"
+    },
+    "description": {
+      "ru": "Переключает направление прокрутки на классическое (удобно при использовании обычной мыши).",
+      "en": "Switches scrolling direction to classic (non-natural) scrolling."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false",
+    "restore": "defaults write NSGlobalDomain com.apple.swipescrolldirection -bool true",
+    "status": "defaults read NSGlobalDomain com.apple.swipescrolldirection",
+    "status_expected": "0",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_sec_enable_firewall",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Включить встроенный брандмауэр macOS (Application Firewall)",
+      "en": "Enable macOS Application Firewall"
+    },
+    "description": {
+      "ru": "Активирует системный брандмауэр macOS для фильтрации входящих сетевых соединений.",
+      "en": "Enables the built-in macOS Application Firewall (socketfilterfw)."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on",
+    "restore": "/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate off",
+    "status": "/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate",
+    "status_expected": "enabled",
+    "ui_category": "privacy",
+    "presets": [
+      "safe",
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_sec_firewall_stealth_mode",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Включить режим невидимости брандмауэра (Stealth Mode)",
+      "en": "Enable Firewall Stealth Mode"
+    },
+    "description": {
+      "ru": "Запрещает Mac отвечать на ICMP ping и зондирующие запросы закрытых портов в сети.",
+      "en": "Enables Stealth Mode so your Mac ignores ping and port-probe requests."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on",
+    "restore": "/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off",
+    "status": "/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode",
+    "status_expected": "enabled",
+    "ui_category": "privacy",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_sec_require_password_immediately",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Запрашивать пароль сразу после сна или заставки",
+      "en": "Require password immediately after sleep or screen saver"
+    },
+    "description": {
+      "ru": "Устанавливает нулевую задержку (0 сек) перед блокировкой экрана паролем.",
+      "en": "Configures macOS to require a password immediately (0s delay) upon wake."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.screensaver askForPassword -int 1 && defaults write com.apple.screensaver askForPasswordDelay -int 0",
+    "restore": "defaults write com.apple.screensaver askForPasswordDelay -int 5",
+    "status": "defaults read com.apple.screensaver askForPasswordDelay",
+    "status_expected": "0",
+    "ui_category": "privacy",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_sec_disable_crash_reporter_dialog",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Отключить всплывающее окно Crash Reporter",
+      "en": "Disable Crash Reporter popup dialog"
+    },
+    "description": {
+      "ru": "Отключает модальные окна отчёта о сбое приложений (логи продолжают писаться в Console).",
+      "en": "Suppresses the modal Crash Reporter dialog when an app crashes."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.CrashReporter DialogType -string \"none\"",
+    "restore": "defaults write com.apple.CrashReporter DialogType -string \"crashreport\"",
+    "status": "defaults read com.apple.CrashReporter DialogType",
+    "status_expected": "none",
+    "ui_category": "privacy",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_sec_disable_siri_analytics",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Отключить отправку аудиоданных Siri в Apple",
+      "en": "Opt out of Siri audio data sharing"
+    },
+    "description": {
+      "ru": "Отказывается от отправки записей и аналитики Siri для улучшения диктовки.",
+      "en": "Opts out of sharing Siri and Dictation audio recordings with Apple."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.assistant.support \"Siri Data Sharing Opt-In Status\" -int 2",
+    "restore": "defaults write com.apple.assistant.support \"Siri Data Sharing Opt-In Status\" -int 1",
+    "status": "defaults read com.apple.assistant.support \"Siri Data Sharing Opt-In Status\"",
+    "status_expected": "2",
+    "ui_category": "privacy",
+    "presets": [
+      "safe",
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_sec_disable_ad_tracking",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Отключить персонализированную рекламу Apple",
+      "en": "Disable Apple Personalized Advertising"
+    },
+    "description": {
+      "ru": "Отключает таргетинг персонализированной рекламы Apple в App Store и сервисах.",
+      "en": "Disables Apple Personalized Advertising tracking."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.AdLib allowApplePersonalizedAdvertising -bool false",
+    "restore": "defaults write com.apple.AdLib allowApplePersonalizedAdvertising -bool true",
+    "status": "defaults read com.apple.AdLib allowApplePersonalizedAdvertising",
+    "status_expected": "0",
+    "ui_category": "privacy",
+    "presets": [
+      "safe",
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_sec_disable_remote_apple_events",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Отключить удалённые события Apple Events",
+      "en": "Disable Remote Apple Events"
+    },
+    "description": {
+      "ru": "Отключает приём удалённых команд AppleScript по сети для повышения безопасности.",
+      "en": "Disables Remote Apple Events to harden network security."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "systemsetup -setremoteappleevents off",
+    "restore": "systemsetup -setremoteappleevents on",
+    "status": "systemsetup -getremoteappleevents",
+    "status_expected": "Off",
+    "ui_category": "privacy",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_sec_disable_guest_login",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Отключить гостевую учётную запись на экране входа",
+      "en": "Disable Guest account login"
+    },
+    "description": {
+      "ru": "Убирает возможность гостевого входа на экране блокировки и авторизации macOS.",
+      "en": "Disables the Guest user login option on the macOS login window."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write /Library/Preferences/com.apple.loginwindow GuestEnabled -bool false",
+    "restore": "defaults write /Library/Preferences/com.apple.loginwindow GuestEnabled -bool true",
+    "status": "defaults read /Library/Preferences/com.apple.loginwindow GuestEnabled",
+    "status_expected": "0",
+    "ui_category": "privacy",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_sec_disable_bonjour_multicast",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Отключить multicast-рекламу Bonjour в сети",
+      "en": "Disable Bonjour multicast advertisements"
+    },
+    "description": {
+      "ru": "Отключает широковещательные объявления Bonjour (полезно в публичных Wi-Fi сетях).",
+      "en": "Disables Bonjour multicast advertisements via mDNSResponder."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "reboot",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write /Library/Preferences/com.apple.mDNSResponder.plist NoMulticastAdvertisements -bool true",
+    "restore": "defaults write /Library/Preferences/com.apple.mDNSResponder.plist NoMulticastAdvertisements -bool false",
+    "status": "defaults read /Library/Preferences/com.apple.mDNSResponder.plist NoMulticastAdvertisements",
+    "status_expected": "1",
+    "ui_category": "privacy",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_sec_disable_quarantine_dialog",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Отключить диалог «Вы уверены, что хотите открыть?» (LSQuarantine)",
+      "en": "Disable 'Are you sure you want to open' quarantine prompt"
+    },
+    "description": {
+      "ru": "Отключает повторное предупреждение LaunchServices для скачанных приложений (снижает защиту).",
+      "en": "Disables the downloaded-app LaunchServices quarantine confirmation dialog (reduces security)."
+    },
+    "risk": "experimental",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.LaunchServices LSQuarantine -bool false",
+    "restore": "defaults write com.apple.LaunchServices LSQuarantine -bool true",
+    "status": "defaults read com.apple.LaunchServices LSQuarantine",
+    "status_expected": "0",
+    "ui_category": "privacy",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_power_disable_powernap",
+    "category": "power",
+    "name": {
+      "ru": "Отключить Power Nap (фоновые пробуждения во сне)",
+      "en": "Disable Power Nap background wakeups"
+    },
+    "description": {
+      "ru": "Предотвращает фоновую активность сети, iCloud и почты во время сна Mac.",
+      "en": "Disables macOS Power Nap to prevent background wakeups and battery drain during sleep."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "pmset -a powernap 0",
+    "restore": "pmset -a powernap 1",
+    "status": "pmset -g custom | grep -m1 powernap",
+    "status_expected": "0",
+    "ui_category": "power",
+    "presets": [
+      "gaming"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_power_disable_wake_on_lan",
+    "category": "power",
+    "name": {
+      "ru": "Отключить пробуждение по сети (Wake for Network Access)",
+      "en": "Disable Wake on Network Access (womp)"
+    },
+    "description": {
+      "ru": "Запрещает сетевым пакетам выводить Mac из режима сна.",
+      "en": "Disables Wake on Magic Packet / network access across all power sources."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "pmset -a womp 0",
+    "restore": "pmset -a womp 1",
+    "status": "pmset -g custom | grep -m1 womp",
+    "status_expected": "0",
+    "ui_category": "power",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_power_disable_tcpkeepalive_battery",
+    "category": "power",
+    "name": {
+      "ru": "Отключить TCP Keep-Alive во сне от батареи",
+      "en": "Disable TCP keep-alive during sleep on battery"
+    },
+    "description": {
+      "ru": "Заметно снижает ночной разряд батареи MacBook, отключая поддержание TCP-сессий во сне.",
+      "en": "Disables TCP keep-alive during sleep on battery power to reduce overnight battery drain."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "pmset -b tcpkeepalive 0",
+    "restore": "pmset -b tcpkeepalive 1",
+    "status": "pmset -g custom | grep -m1 tcpkeepalive",
+    "status_expected": "0",
+    "ui_category": "power",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_power_display_sleep_15m_ac",
+    "category": "power",
+    "name": {
+      "ru": "Выключение экрана через 15 минут от сети",
+      "en": "Set display sleep to 15 minutes on AC power"
+    },
+    "description": {
+      "ru": "Устанавливает таймер гашения дисплея в 15 минут при подключённом зарядном устройстве.",
+      "en": "Sets display sleep timeout to 15 minutes when plugged into AC power."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "pmset -c displaysleep 15",
+    "restore": "pmset -c displaysleep 10",
+    "status": "pmset -g custom | grep -m1 displaysleep",
+    "status_expected": "15",
+    "ui_category": "power",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_power_display_sleep_5m_battery",
+    "category": "power",
+    "name": {
+      "ru": "Выключение экрана через 5 минут от батареи",
+      "en": "Set display sleep to 5 minutes on battery"
+    },
+    "description": {
+      "ru": "Экономит заряд MacBook, выключая экран через 5 минут простоя от аккумулятора.",
+      "en": "Sets display sleep timeout to 5 minutes when running on battery."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "pmset -b displaysleep 5",
+    "restore": "pmset -b displaysleep 2",
+    "status": "pmset -g custom | grep -m1 displaysleep",
+    "status_expected": "5",
+    "ui_category": "power",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_power_prevent_disk_sleep_ac",
+    "category": "power",
+    "name": {
+      "ru": "Не усыплять диски при питании от сети",
+      "en": "Prevent hard disks from sleeping on AC power"
+    },
+    "description": {
+      "ru": "Убирает задержки раскрутки внешних HDD/NAS при подключённом питании от сети.",
+      "en": "Disables disk sleep on AC power to eliminate external drive spin-up delays."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "pmset -c disksleep 0",
+    "restore": "pmset -c disksleep 10",
+    "status": "pmset -g custom | grep -m1 disksleep",
+    "status_expected": "0",
+    "ui_category": "power",
+    "presets": [
+      "gaming"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_power_disable_lidwake",
+    "category": "power",
+    "name": {
+      "ru": "Не пробуждать MacBook при открытии крышки (lidwake=0)",
+      "en": "Disable wake on MacBook lid open"
+    },
+    "description": {
+      "ru": "Требует нажатия клавиши или кнопки питания для пробуждения вместо автозапуска при открытии крышки.",
+      "en": "Prevents MacBook from automatically waking when the lid is opened."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "pmset -a lidwake 0",
+    "restore": "pmset -a lidwake 1",
+    "status": "pmset -g custom | grep -m1 lidwake",
+    "status_expected": "0",
+    "ui_category": "power",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_power_standby_delay_high_24h",
+    "category": "power",
+    "name": {
+      "ru": "Задержка глубокого сна Standby 24 часа при высоком заряде",
+      "en": "Set high-battery standby delay to 24 hours"
+    },
+    "description": {
+      "ru": "Ускоряет мгновенное пробуждение MacBook, откладывая переход в глубокий сон на 24 часа.",
+      "en": "Sets standbydelayhigh to 86400 seconds (24h) for instant wake when battery is >50%."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "pmset -a standbydelayhigh 86400",
+    "restore": "pmset -a standbydelayhigh 10800",
+    "status": "pmset -g custom | grep -m1 standbydelayhigh",
+    "status_expected": "86400",
+    "ui_category": "power",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_power_disable_proximity_wake",
+    "category": "power",
+    "name": {
+      "ru": "Отключить пробуждение при приближении устройств Apple",
+      "en": "Disable Proximity Wake (iPhone/Apple Watch)"
+    },
+    "description": {
+      "ru": "Отключает пробуждение Mac при приближении iPhone или Apple Watch по Bluetooth.",
+      "en": "Disables waking the Mac when nearby Apple devices approach."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "pmset -a proximitywake 0",
+    "restore": "pmset -a proximitywake 1",
+    "status": "pmset -g custom | grep -m1 proximitywake",
+    "status_expected": "0",
+    "ui_category": "power",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_net_airdrop_over_ethernet",
+    "category": "network",
+    "name": {
+      "ru": "Включить AirDrop по Ethernet и на старых Mac",
+      "en": "Enable AirDrop over Ethernet and unsupported Macs"
+    },
+    "description": {
+      "ru": "Разрешает работу AirDrop через все сетевые интерфейсы, включая проводной Ethernet.",
+      "en": "Enables AirDrop discovery across all network interfaces including Ethernet."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.NetworkBrowser BrowseAllInterfaces -bool true",
+    "restore": "defaults write com.apple.NetworkBrowser BrowseAllInterfaces -bool false",
+    "status": "defaults read com.apple.NetworkBrowser BrowseAllInterfaces",
+    "status_expected": "1",
+    "ui_category": "network",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_net_disable_captive_portal_assistant",
+    "category": "network",
+    "name": {
+      "ru": "Отключить автоокно Captive Portal в публичных Wi-Fi",
+      "en": "Disable automatic Captive Portal assistant popup"
+    },
+    "description": {
+      "ru": "Отключает всплывающее системное мини-окно входа в Wi-Fi отелей и аэропортов (вход через браузер).",
+      "en": "Disables the macOS Captive Network Assistant popup on public Wi-Fi hotspots."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write /Library/Preferences/SystemConfiguration/com.apple.captive.control Active -bool false",
+    "restore": "defaults write /Library/Preferences/SystemConfiguration/com.apple.captive.control Active -bool true",
+    "status": "defaults read /Library/Preferences/SystemConfiguration/com.apple.captive.control Active",
+    "status_expected": "0",
+    "ui_category": "network",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_net_disable_tcp_delayed_ack",
+    "category": "network",
+    "name": {
+      "ru": "Отключить TCP Delayed ACK (снижение сетевой задержки)",
+      "en": "Disable TCP Delayed ACK for lower latency"
+    },
+    "description": {
+      "ru": "Отправляет TCP-подтверждения без искусственной задержки (полезно для SSH и игр).",
+      "en": "Sets net.inet.tcp.delayed_ack=0 to reduce small-packet TCP latency."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "sysctl -w net.inet.tcp.delayed_ack=0",
+    "restore": "sysctl -w net.inet.tcp.delayed_ack=3",
+    "status": "sysctl -n net.inet.tcp.delayed_ack",
+    "status_expected": "0",
+    "ui_category": "network",
+    "presets": [
+      "gaming"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_net_tcp_ecn_enable",
+    "category": "network",
+    "name": {
+      "ru": "Включить TCP ECN для исходящих соединений",
+      "en": "Enable TCP ECN on outbound connections"
+    },
+    "description": {
+      "ru": "Активирует Explicit Congestion Notification (ECN) для снижения потерь пакетов.",
+      "en": "Enables TCP Explicit Congestion Notification (ECN) for outbound connections."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "sysctl -w net.inet.tcp.ecn_initiate_out=1",
+    "restore": "sysctl -w net.inet.tcp.ecn_initiate_out=2",
+    "status": "sysctl -n net.inet.tcp.ecn_initiate_out",
+    "status_expected": "1",
+    "ui_category": "network",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_net_disable_ipv6_redirects",
+    "category": "network",
+    "name": {
+      "ru": "Отключить ICMPv6 Redirects",
+      "en": "Ignore ICMPv6 redirects"
+    },
+    "description": {
+      "ru": "Запрещает изменение маршрутизации IPv6 по входящим ICMPv6 Redirect пакетам.",
+      "en": "Disables accepting ICMPv6 redirect packets for network hardening."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "sysctl -w net.inet6.ip6.redirect=0",
+    "restore": "sysctl -w net.inet6.ip6.redirect=1",
+    "status": "sysctl -n net.inet6.ip6.redirect",
+    "status_expected": "0",
+    "ui_category": "network",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_net_drop_icmp_redirects",
+    "category": "network",
+    "name": {
+      "ru": "Отбрасывать входящие IPv4 ICMP Redirects",
+      "en": "Drop incoming IPv4 ICMP redirects"
+    },
+    "description": {
+      "ru": "Включает отбрасывание входящих ICMP Redirect пакетов ядром macOS.",
+      "en": "Drops incoming IPv4 ICMP redirect packets at the kernel level."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "sysctl -w net.inet.icmp.drop_redirect=1",
+    "restore": "sysctl -w net.inet.icmp.drop_redirect=0",
+    "status": "sysctl -n net.inet.icmp.drop_redirect",
+    "status_expected": "1",
+    "ui_category": "network",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_net_flush_dns_cache",
+    "category": "network",
+    "name": {
+      "ru": "Сбросить системный DNS-кэш macOS",
+      "en": "Flush macOS DNS cache"
+    },
+    "description": {
+      "ru": "Мгновенно очищает кэш DNS и перезапускает mDNSResponder.",
+      "en": "Flushes the macOS DNS resolver cache and signals mDNSResponder."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": false,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "dscacheutil -flushcache && killall -HUP mDNSResponder",
+    "restore": "echo \"One-shot action: DNS cache rebuilds automatically on subsequent queries.\"",
+    "status": null,
+    "status_expected": null,
+    "ui_category": "network",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "action"
+  },
+  {
+    "id": "mac_spot_disable_safari_suggestions",
+    "category": "spotlight",
+    "name": {
+      "ru": "Отключить предложения Spotlight в адресной строке Safari",
+      "en": "Disable Spotlight Suggestions in Safari"
+    },
+    "description": {
+      "ru": "Запрещает отправку вводимых в Safari запросов в облачный поиск Apple Spotlight.",
+      "en": "Disables sending Safari search bar input to Apple Spotlight Suggestions."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.Safari UniversalSearchEnabled -bool false",
+    "restore": "defaults write com.apple.Safari UniversalSearchEnabled -bool true",
+    "status": "defaults read com.apple.Safari UniversalSearchEnabled",
+    "status_expected": "0",
+    "ui_category": "privacy",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_spot_disable_lookup_suggestions",
+    "category": "spotlight",
+    "name": {
+      "ru": "Отключить облачные подсказки «Найти» (Look Up)",
+      "en": "Disable cloud Look Up suggestions"
+    },
+    "description": {
+      "ru": "Отключает отправку выделенных слов на серверы Apple при использовании функции Look Up.",
+      "en": "Disables cloud-powered Siri/Spotlight suggestions in macOS Look Up."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.lookup.shared LookupSuggestionsDisabled -bool true",
+    "restore": "defaults write com.apple.lookup.shared LookupSuggestionsDisabled -bool false",
+    "status": "defaults read com.apple.lookup.shared LookupSuggestionsDisabled",
+    "status_expected": "1",
+    "ui_category": "privacy",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_spot_disable_siri_suggestions",
+    "category": "spotlight",
+    "name": {
+      "ru": "Отключить предложения Siri в поиске Spotlight",
+      "en": "Disable Siri Suggestions in Spotlight"
+    },
+    "description": {
+      "ru": "Оставляет в Spotlight только локальный поиск по файлам, приложениям и калькулятору.",
+      "en": "Disables online Siri Suggestions in Spotlight Search."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "systemuiserver",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.Spotlight SuggestionsEnabled -bool false",
+    "restore": "defaults write com.apple.Spotlight SuggestionsEnabled -bool true",
+    "status": "defaults read com.apple.Spotlight SuggestionsEnabled",
+    "status_expected": "0",
+    "ui_category": "privacy",
+    "presets": [
+      "safe",
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_spot_hide_menubar_icon",
+    "category": "spotlight",
+    "name": {
+      "ru": "Скрыть значок лупы Spotlight в строке меню",
+      "en": "Hide Spotlight icon in menu bar"
+    },
+    "description": {
+      "ru": "Убирает иконку Spotlight из верхней панели (вызов через ⌘+Пробел сохраняется).",
+      "en": "Hides the Spotlight magnifying glass icon from the menu bar (Command+Space still works)."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "systemuiserver",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.Spotlight MenuItemHidden -int 1",
+    "restore": "defaults write com.apple.Spotlight MenuItemHidden -int 0",
+    "status": "defaults read com.apple.Spotlight MenuItemHidden",
+    "status_expected": "1",
+    "ui_category": "privacy",
+    "presets": [
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_spot_disable_indexing_root",
+    "category": "spotlight",
+    "name": {
+      "ru": "Отключить индексацию Spotlight для системного тома (/)",
+      "en": "Disable Spotlight indexing on root volume (/)"
+    },
+    "description": {
+      "ru": "Полностью останавливает индексацию mds/mds_stores на системном диске (полезно при замене на Raycast/Alfred).",
+      "en": "Disables Spotlight filesystem indexing on the root volume via mdutil."
+    },
+    "risk": "experimental",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "mdutil -i off /",
+    "restore": "mdutil -i on /",
+    "status": "mdutil -s /",
+    "status_expected": "Indexing disabled.",
+    "ui_category": "privacy",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_spot_rebuild_index",
+    "category": "spotlight",
+    "name": {
+      "ru": "Перестроить повреждённый индекс Spotlight (/)",
+      "en": "Rebuild Spotlight search index on root volume (/)"
+    },
+    "description": {
+      "ru": "Стирает и запускает полную переиндексацию Spotlight (исправляет сломанный поиск).",
+      "en": "Erases and rebuilds the Spotlight index on the root volume to fix broken search results."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": false,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "mdutil -E /",
+    "restore": "echo \"One-shot action: Spotlight index rebuild runs asynchronously in background.\"",
+    "status": null,
+    "status_expected": null,
+    "ui_category": "privacy",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "action"
+  },
+  {
+    "id": "mac_safari_show_full_url",
+    "category": "safari_apps",
+    "name": {
+      "ru": "Показывать полный URL-адрес в Safari",
+      "en": "Show full website URL in Safari address bar"
+    },
+    "description": {
+      "ru": "Отображает полный адрес страницы вместе с путём и параметрами вместо одного домена.",
+      "en": "Displays the complete URL in Safari's Smart Search field instead of only the domain."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.Safari ShowFullURLInSmartSearchField -bool true",
+    "restore": "defaults write com.apple.Safari ShowFullURLInSmartSearchField -bool false",
+    "status": "defaults read com.apple.Safari ShowFullURLInSmartSearchField",
+    "status_expected": "1",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_safari_enable_develop_menu",
+    "category": "safari_apps",
+    "name": {
+      "ru": "Включить меню «Разработка» и Web Inspector в Safari",
+      "en": "Enable Safari Develop menu and Web Inspector"
+    },
+    "description": {
+      "ru": "Открывает инструменты разработчика, консоль и инспектор элементов в Safari.",
+      "en": "Enables the Develop menu and Web Inspector developer tools in Safari."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.Safari IncludeDevelopMenu -bool true",
+    "restore": "defaults write com.apple.Safari IncludeDevelopMenu -bool false",
+    "status": "defaults read com.apple.Safari IncludeDevelopMenu",
+    "status_expected": "1",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_safari_disable_auto_open_safe",
+    "category": "safari_apps",
+    "name": {
+      "ru": "Запретить Safari автоматически открывать скачанные файлы",
+      "en": "Disable Safari auto-opening 'safe' downloads"
+    },
+    "description": {
+      "ru": "Повышает безопасность, отключая автоматическую распаковку и запуск скачанных архивов и PDF.",
+      "en": "Prevents Safari from automatically opening downloaded archives, images, and PDFs."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.Safari AutoOpenSafeDownloads -bool false",
+    "restore": "defaults write com.apple.Safari AutoOpenSafeDownloads -bool true",
+    "status": "defaults read com.apple.Safari AutoOpenSafeDownloads",
+    "status_expected": "0",
+    "ui_category": "tools",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_safari_show_status_bar",
+    "category": "safari_apps",
+    "name": {
+      "ru": "Показывать адрес ссылки при наведении в Safari",
+      "en": "Show link URL status bar overlay in Safari"
+    },
+    "description": {
+      "ru": "Включает всплывающую строку состояния внизу Safari с адресом ссылки при наведении курсора.",
+      "en": "Enables the bottom status bar overlay in Safari to preview hovered link URLs."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.Safari ShowOverlayStatusBar -bool true",
+    "restore": "defaults write com.apple.Safari ShowOverlayStatusBar -bool false",
+    "status": "defaults read com.apple.Safari ShowOverlayStatusBar",
+    "status_expected": "1",
+    "ui_category": "tools",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_safari_disable_preload_top_hit",
+    "category": "safari_apps",
+    "name": {
+      "ru": "Отключить фоновую предзагрузку лучшего совпадения в Safari",
+      "en": "Disable Preload Top Hit in Safari"
+    },
+    "description": {
+      "ru": "Запрещает Safari заранее загружать сайты в фоне при вводе текста в адресную строку.",
+      "en": "Stops Safari from preloading the top search hit in the background for better privacy."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.Safari PreloadTopHit -bool false",
+    "restore": "defaults write com.apple.Safari PreloadTopHit -bool true",
+    "status": "defaults read com.apple.Safari PreloadTopHit",
+    "status_expected": "0",
+    "ui_category": "tools",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_textedit_plain_text_default",
+    "category": "safari_apps",
+    "name": {
+      "ru": "Открывать новые документы TextEdit в обычном тексте (Plain Text)",
+      "en": "Use Plain Text mode by default in TextEdit"
+    },
+    "description": {
+      "ru": "Переключает встроенный редактор TextEdit с RTF на чистый текст без форматирования.",
+      "en": "Sets TextEdit to create Plain Text (.txt) documents instead of Rich Text (.rtf) by default."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.TextEdit RichText -int 0",
+    "restore": "defaults write com.apple.TextEdit RichText -int 1",
+    "status": "defaults read com.apple.TextEdit RichText",
+    "status_expected": "0",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_textedit_utf8_encoding",
+    "category": "safari_apps",
+    "name": {
+      "ru": "Использовать кодировку UTF-8 по умолчанию в TextEdit",
+      "en": "Use UTF-8 encoding for plain text files in TextEdit"
+    },
+    "description": {
+      "ru": "Задаёт UTF-8 для корректного открытия и сохранения кириллицы в TextEdit.",
+      "en": "Sets UTF-8 as the default plain text open encoding in TextEdit."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.TextEdit PlainTextEncoding -int 4",
+    "restore": "defaults delete com.apple.TextEdit PlainTextEncoding",
+    "status": "defaults read com.apple.TextEdit PlainTextEncoding",
+    "status_expected": "4",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_activity_monitor_all_processes",
+    "category": "safari_apps",
+    "name": {
+      "ru": "Показывать все процессы в «Мониторинге системы»",
+      "en": "Show all processes in Activity Monitor"
+    },
+    "description": {
+      "ru": "Настраивает Activity Monitor отображать все системные и пользовательские процессы.",
+      "en": "Configures Activity Monitor to display All Processes instead of My Processes."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.ActivityMonitor ShowCategory -int 100",
+    "restore": "defaults write com.apple.ActivityMonitor ShowCategory -int 101",
+    "status": "defaults read com.apple.ActivityMonitor ShowCategory",
+    "status_expected": "100",
+    "ui_category": "tools",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_activity_monitor_sort_cpu",
+    "category": "safari_apps",
+    "name": {
+      "ru": "Сортировать «Мониторинг системы» по нагрузке CPU",
+      "en": "Sort Activity Monitor results by CPU usage"
+    },
+    "description": {
+      "ru": "Автоматически сортирует список процессов по столбцу CPUUsage.",
+      "en": "Sorts Activity Monitor processes by CPU usage by default."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.ActivityMonitor SortColumn -string \"CPUUsage\"",
+    "restore": "defaults delete com.apple.ActivityMonitor SortColumn",
+    "status": "defaults read com.apple.ActivityMonitor SortColumn",
+    "status_expected": "CPUUsage",
+    "ui_category": "tools",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dev_terminal_utf8_only",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Использовать только UTF-8 в Terminal.app",
+      "en": "Use UTF-8 encoding exclusively in Terminal.app"
+    },
+    "description": {
+      "ru": "Ограничивает список кодировок стандартного терминала macOS только UTF-8.",
+      "en": "Restricts macOS Terminal.app string encodings to UTF-8 only."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.terminal StringEncodings -array 4",
+    "restore": "defaults delete com.apple.terminal StringEncodings",
+    "status": "defaults read com.apple.terminal StringEncodings",
+    "status_expected": "4",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dev_terminal_secure_keyboard",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Включить безопасный ввод с клавиатуры в Terminal.app",
+      "en": "Enable Secure Keyboard Entry in Terminal.app"
+    },
+    "description": {
+      "ru": "Защищает вводимые в Terminal.app пароли и команды от перехвата другими приложениями.",
+      "en": "Enables Secure Keyboard Entry in Terminal.app to protect against keyloggers."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.terminal SecureKeyboardEntry -bool true",
+    "restore": "defaults write com.apple.terminal SecureKeyboardEntry -bool false",
+    "status": "defaults read com.apple.terminal SecureKeyboardEntry",
+    "status_expected": "1",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dev_terminal_disable_line_marks",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Убрать квадратные метки строк в Terminal.app",
+      "en": "Disable prompt line marks in Terminal.app"
+    },
+    "description": {
+      "ru": "Скрывает серые квадратные скобки [ ] слева от команд в стандартном терминале.",
+      "en": "Hides the trailing/leading square bracket line marks in Terminal.app."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.terminal ShowLineMarks -int 0",
+    "restore": "defaults write com.apple.terminal ShowLineMarks -int 1",
+    "status": "defaults read com.apple.terminal ShowLineMarks",
+    "status_expected": "0",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dev_xcode_show_build_duration",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Показывать время сборки в заголовке Xcode",
+      "en": "Show build duration in Xcode activity viewer"
+    },
+    "description": {
+      "ru": "Отображает точное время компиляции проекта в верхней панели Xcode.",
+      "en": "Displays exact project build duration in the Xcode toolbar."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.dt.Xcode ShowBuildOperationDuration -bool true",
+    "restore": "defaults write com.apple.dt.Xcode ShowBuildOperationDuration -bool false",
+    "status": "defaults read com.apple.dt.Xcode ShowBuildOperationDuration",
+    "status_expected": "1",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dev_xcode_parallel_compile",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Разрешить параллельную сборку (8 потоков) в Xcode",
+      "en": "Set Xcode concurrent compile tasks to 8"
+    },
+    "description": {
+      "ru": "Увеличивает число параллельных задач компиляции в Xcode для многоядерных Apple Silicon.",
+      "en": "Configures Xcode to run up to 8 concurrent compile tasks."
+    },
+    "risk": "advanced",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.dt.Xcode IDEBuildOperationMaxNumberOfConcurrentCompileTasks -int 8",
+    "restore": "defaults delete com.apple.dt.Xcode IDEBuildOperationMaxNumberOfConcurrentCompileTasks",
+    "status": "defaults read com.apple.dt.Xcode IDEBuildOperationMaxNumberOfConcurrentCompileTasks",
+    "status_expected": "8",
+    "ui_category": "tools",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dev_show_user_library",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Сделать видимой папку ~/Library в Finder",
+      "en": "Unhide ~/Library folder in Finder"
+    },
+    "description": {
+      "ru": "Снимает флаг скрытости с домашней папки ~/Library для быстрого доступа к конфигам.",
+      "en": "Removes the hidden flag from the user's ~/Library directory."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "chflags nohidden \"$HOME/Library\"",
+    "restore": "chflags hidden \"$HOME/Library\"",
+    "status": "ls -ldO \"$HOME/Library\"",
+    "status_expected": "Library",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dev_show_volumes_folder",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Сделать видимой папку /Volumes в корне диска",
+      "en": "Unhide /Volumes folder"
+    },
+    "description": {
+      "ru": "Показывает системный каталог смонтированных дисков /Volumes в Finder.",
+      "en": "Removes the hidden flag from /Volumes so mounted drives are visible at root."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "chflags nohidden /Volumes",
+    "restore": "chflags hidden /Volumes",
+    "status": "ls -ldO /Volumes",
+    "status_expected": "/Volumes",
+    "ui_category": "tools",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dev_git_default_branch_main",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Ветка Git по умолчанию — main",
+      "en": "Set Git default initial branch to main"
+    },
+    "description": {
+      "ru": "Настраивает глобальный Git на macOS использовать ветку main при git init.",
+      "en": "Configures Git globally on macOS to use 'main' as the default initial branch."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "git config --global init.defaultBranch main",
+    "restore": "git config --global --unset init.defaultBranch",
+    "status": "git config --global --get init.defaultBranch",
+    "status_expected": "main",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_dev_git_pull_rebase",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Использовать rebase при git pull",
+      "en": "Enable git pull --rebase by default"
+    },
+    "description": {
+      "ru": "Поддерживает чистую линейную историю коммитов при выполнении git pull.",
+      "en": "Configures Git globally to use rebase instead of merge on git pull."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "git config --global pull.rebase true",
+    "restore": "git config --global --unset pull.rebase",
+    "status": "git config --global --get pull.rebase",
+    "status_expected": "true",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_clean_timemachine_no_new_disk_prompt",
+    "category": "cleanup_maintenance",
+    "name": {
+      "ru": "Не предлагать новые диски для резервных копий Time Machine",
+      "en": "Prevent Time Machine from prompting to use new hard drives"
+    },
+    "description": {
+      "ru": "Отключает всплывающий запрос Time Machine при подключении каждой новой флешки или SSD.",
+      "en": "Stops Time Machine from asking to use every newly plugged-in external drive for backups."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.TimeMachine DoNotOfferNewDisksForBackup -bool true",
+    "restore": "defaults write com.apple.TimeMachine DoNotOfferNewDisksForBackup -bool false",
+    "status": "defaults read com.apple.TimeMachine DoNotOfferNewDisksForBackup",
+    "status_expected": "1",
+    "ui_category": "cleanup",
+    "presets": [
+      "safe"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_clean_auto_empty_trash_30d",
+    "category": "cleanup_maintenance",
+    "name": {
+      "ru": "Автоматически удалять файлы из Корзины старше 30 дней",
+      "en": "Automatically remove Trash items older than 30 days"
+    },
+    "description": {
+      "ru": "Включает автоматическую очистку старых удалённых файлов в Корзине Finder.",
+      "en": "Enables Finder automatic removal of Trash items after 30 days."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "finder",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write com.apple.finder FXRemoveOldTrashItems -bool true",
+    "restore": "defaults write com.apple.finder FXRemoveOldTrashItems -bool false",
+    "status": "defaults read com.apple.finder FXRemoveOldTrashItems",
+    "status_expected": "1",
+    "ui_category": "cleanup",
+    "presets": [
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_clean_disable_app_nap_global",
+    "category": "cleanup_maintenance",
+    "name": {
+      "ru": "Отключить засыпание фоновых приложений (App Nap)",
+      "en": "Disable App Nap globally"
+    },
+    "description": {
+      "ru": "Запрещает macOS замедлять фоновые приложения и сборки в свёрнутых окнах.",
+      "en": "Disables macOS App Nap throttling for background applications."
+    },
+    "risk": "advanced",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "defaults write NSGlobalDomain NSAppSleepDisabled -bool true",
+    "restore": "defaults write NSGlobalDomain NSAppSleepDisabled -bool false",
+    "status": "defaults read NSGlobalDomain NSAppSleepDisabled",
+    "status_expected": "1",
+    "ui_category": "cleanup",
+    "presets": [
+      "gaming"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_clean_disable_startup_chime",
+    "category": "cleanup_maintenance",
+    "name": {
+      "ru": "Отключить звуковой сигнал при включении Mac",
+      "en": "Mute Mac startup chime"
+    },
+    "description": {
+      "ru": "Отключает громкий системный звук приветствия при загрузке Mac через NVRAM.",
+      "en": "Mutes the Mac boot chime via NVRAM StartupMute."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "nvram StartupMute=%01",
+    "restore": "nvram StartupMute=%00",
+    "status": "nvram StartupMute",
+    "status_expected": "%01",
+    "ui_category": "cleanup",
+    "presets": [
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "mac_clean_homebrew_cleanup",
+    "category": "cleanup_maintenance",
+    "name": {
+      "ru": "Очистить кэш и старые версии формул Homebrew",
+      "en": "Clean Homebrew download cache and old versions"
+    },
+    "description": {
+      "ru": "Удаляет устаревшие версии пакетов и скачанные архивы Homebrew, освобождая место на SSD.",
+      "en": "Prunes outdated Homebrew formula versions and cached downloads."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": false,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "brew cleanup --prune=all",
+    "restore": "echo \"One-shot cleanup: Homebrew re-downloads bottles automatically if needed.\"",
+    "status": null,
+    "status_expected": null,
+    "ui_category": "cleanup",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "action"
+  },
+  {
+    "id": "mac_clean_user_caches_logs",
+    "category": "cleanup_maintenance",
+    "name": {
+      "ru": "Очистить пользовательские логи (~/Library/Logs)",
+      "en": "Clear user application logs (~/Library/Logs)"
+    },
+    "description": {
+      "ru": "Удаляет старые журналы приложений текущего пользователя из ~/Library/Logs.",
+      "en": "Removes accumulated user application log files from ~/Library/Logs."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": false,
+    "applies_to": [
+      "macos13",
+      "macos14",
+      "macos15"
+    ],
+    "apply": "rm -rf \"$HOME/Library/Logs/\"*",
+    "restore": "echo \"One-shot cleanup: deleted user log files cannot be restored.\"",
+    "status": null,
+    "status_expected": null,
+    "ui_category": "cleanup",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "action"
+  }
+]

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-os="linux">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SuperTweaker v2.0</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mac-traffic-lights" aria-hidden="true">
+        <span class="tl-dot tl-red"></span>
+        <span class="tl-dot tl-yellow"></span>
+        <span class="tl-dot tl-green"></span>
+      </div>
+      <div class="brand-icon">S</div>
+      <span class="brand-title">SuperTweaker</span>
+      <span class="version-pill">v2.0</span>
+      <span class="os-pill" id="osPill">…</span>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="text" autocomplete="off" />
+      <span id="searchKbd" class="search-kbd">Ctrl+K</span>
+      <button id="searchClear" class="search-clear" title="Clear">×</button>
+    </div>
+    <div class="topbar-actions">
+      <div class="seg-btn" role="group" aria-label="OS Profile">
+        <button id="osWin" data-set-os="windows">Win</button>
+        <button id="osMac" data-set-os="macos">macOS</button>
+        <button id="osLin" data-set-os="linux">Linux</button>
+      </div>
+      <div class="seg-btn" role="group" aria-label="Language">
+        <button id="langRu" class="active">RU</button>
+        <button id="langEn">EN</button>
+      </div>
+      <button id="themeToggle" class="icon-btn" title="Toggle Theme">☾</button>
+      <div class="helper-badge" id="helperBadge">🛡 Helper</div>
+      <div class="win-controls" aria-hidden="true">
+        <span class="win-ctrl-btn">─</span>
+        <span class="win-ctrl-btn">□</span>
+        <span class="win-ctrl-btn">×</span>
+      </div>
+      <span class="linux-close-btn" aria-hidden="true">×</span>
+    </div>
+  </header>
+
+  <div class="body-grid">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-wrap">
+      <div id="rebootBanner" class="reboot-banner">
+        <span id="rebootBannerText"></span>
+        <div id="rebootActions" class="row-actions wrap">
+          <button class="btn btn-primary" id="rebootNowBtn"></button>
+          <button class="btn" id="rebootLaterBtn"></button>
+        </div>
+      </div>
+      <div class="content-scroll" id="content"></div>
+      <div id="applyBar" class="apply-bar">
+        <div class="apply-bar-info">
+          <span class="badge badge-pending" id="applyCountBadge"></span>
+          <span id="applySummaryText"></span>
+        </div>
+        <div class="row-actions">
+          <button class="btn" id="previewQueueBtn"></button>
+          <button class="btn" id="discardQueueBtn"></button>
+          <button class="btn btn-primary" id="commitQueueBtn"></button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="statusbar">
+    <div class="status-left">
+      <span class="status-dot applied"><i></i><span id="statusReady"></span></span>
+      <span id="statusStats"></span>
+    </div>
+    <div class="status-right">
+      <span id="statusBackup"></span>
+      <button class="link-btn" id="openLogBtn"></button>
+    </div>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="icon-btn" id="modalCloseBtn">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+<div class="toast-stack" id="toastStack"></div>
+<script src="/app.js"></script>
+</body>
+</html>

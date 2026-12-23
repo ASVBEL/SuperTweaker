@@ -1,5 +1,5 @@
 {
-  "searchPlaceholder": "Поиск по 345 твикам, реестру, службам...",
+  "searchPlaceholder": "Поиск по {n} твикам, реестру, службам...",
   "groupTweaks": "Категории твиков",
   "navPresets": "Пресеты",
   "navBackup": "Бэкапы и откат",

@@ -1,5 +1,5 @@
 {
-  "searchPlaceholder": "Search 345 tweaks, registry keys, services...",
+  "searchPlaceholder": "Search {n} tweaks, registry keys, services...",
   "groupTweaks": "Tweak Categories",
   "navPresets": "Presets",
   "navBackup": "Backup & Restore",

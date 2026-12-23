@@ -218,7 +218,7 @@ function deselectConflicts(id) {
     const other = tweakById(otherId);
     if (!other) return;
     if (state.instantMode) return;
-    if (other.applied || state.pending.get(otherId) === true) state.pending.set(otherId, false);
+    if (other.applied) state.pending.set(otherId, false);
     else state.pending.delete(otherId);
   });
 }
@@ -226,7 +226,7 @@ function deselectConflicts(id) {
 function queueChange(tw, nextVal) {
   if (!tw || tw.compatible === false) return;
   if ((tw.risk === "expert" || tw.risk === "experimental") && nextVal && !state.dryRun) {
-    openModal(lt(tw.title), "<div class='tweak-desc'>" + escapeHtml(lt(tw.details) || lt(tw.description)) + "</div><div class='tweak-details-note' style='color:var(--exp-text)'>" + escapeHtml(t("experimentalWarn")) + "</div>",
+    openModal(lt(tw.title), "<div class='tweak-desc'>" + escapeHtml(lt(tw.details) || lt(tw.description)) + "</div><div class='tweak-details-note warn-text'>" + escapeHtml(t("experimentalWarn")) + "</div>",
       "<button class='btn' id='mCancel'>" + escapeHtml(t("cancel")) + "</button><button class='btn btn-danger' id='mConfirm'>" + escapeHtml(t("confirm")) + "</button>");
     document.getElementById("mCancel").onclick = closeModal;
     document.getElementById("mConfirm").onclick = () => { closeModal(); queueChangeConfirmed(tw, nextVal); };
@@ -261,7 +261,7 @@ function dryRunScript(applyList, restoreList) {
   return lines.join("\n");
 }
 
-function openApplyModal(applyList, restoreList, reason) {
+function openApplyModal(applyList, restoreList, reason, previewOnly) {
   const userApply = applyList.filter((id) => { const tw = tweakById(id); return tw && !tw.requires_admin; });
   const adminApply = applyList.filter((id) => { const tw = tweakById(id); return tw && tw.requires_admin; });
   const rows = [];
@@ -282,14 +282,16 @@ function openApplyModal(applyList, restoreList, reason) {
     if (!tw) return;
     rows.push("<div class='op-row'><span class='op-kind'>restore</span><span class='op-target'>" + escapeHtml(lt(tw.title)) + "</span></div><div class='code-box'>" + escapeHtml(tw.restore.command) + "</div>");
   });
-  openModal(t("commitQueue"), rows.join(""),
-    "<button class='btn' id='mCopyDry'>" + escapeHtml(t("copyDryRun")) + "</button><button class='btn' id='mCancel'>" + escapeHtml(t("cancel")) + "</button><button class='btn btn-primary' id='mConfirm'>" + escapeHtml(t("commitQueue")) + "</button>");
+  openModal(previewOnly ? t("previewQueue") : t("commitQueue"), rows.join(""),
+    "<button class='btn' id='mCopyDry'>" + escapeHtml(t("copyDryRun")) + "</button><button class='btn' id='mCancel'>" + escapeHtml(previewOnly ? t("close") : t("cancel")) + "</button>" +
+    (previewOnly ? "" : "<button class='btn btn-primary' id='mConfirm'>" + escapeHtml(t("commitQueue")) + "</button>"));
   document.getElementById("mCancel").onclick = closeModal;
   document.getElementById("mCopyDry").onclick = async () => {
     try { await navigator.clipboard.writeText(dryRunScript(applyList, restoreList)); showToast(t("copiedDryRun")); }
     catch (err) { showToast(t("toastError")); }
   };
-  document.getElementById("mConfirm").onclick = () => { closeModal(); applyIds(applyList, restoreList, reason); };
+  const confirmBtn = document.getElementById("mConfirm");
+  if (confirmBtn) confirmBtn.onclick = () => { closeModal(); applyIds(applyList, restoreList, reason); };
 }
 
 async function applyIds(applyList, restoreList, reason) {
@@ -503,7 +505,7 @@ function renderTweakCard(tw, showCatBadge) {
     </div>
     <div class="tweak-details">
       <div class="tweak-details-note">${escapeHtml(lt(tw.details) || lt(tw.description))}</div>
-      ${(tw.risk === "expert" || tw.risk === "experimental") ? `<div class="tweak-details-note" style="color:var(--exp-text)">${escapeHtml(t("experimentalWarn"))}</div>` : ""}
+      ${(tw.risk === "expert" || tw.risk === "experimental") ? `<div class="tweak-details-note warn-text">${escapeHtml(t("experimentalWarn"))}</div>` : ""}
       <div class="op-table">
         ${ops.map((o) => `<div class="op-row"><span class="op-kind">${escapeHtml(o.kind)}</span><span class="op-target">${escapeHtml(o.target)}</span><span class="op-diff">${escapeHtml(o.before || "")} → <span class="after">${escapeHtml(o.after || "")}</span></span></div>
         <div class="op-row"><span class="op-kind">CMD</span><span class="op-target">${escapeHtml(o.apply || tw.apply.command)}</span></div>`).join("")}
@@ -531,7 +533,7 @@ function renderTweaksView(title, subtitle, baseList, showCatBadge) {
   </select></div></div>
   ${subIds.length > 1 ? `<div class="toolbar"><div class="chips"><button class="chip ${state.subchip === "all" ? "active" : ""}" data-subchip="all">${escapeHtml(t("filterAll"))}</button>${subIds.map((id) => `<button class="chip ${state.subchip === id ? "active" : ""}" data-subchip="${escapeHtml(id)}">${escapeHtml(subLabel(id))}</button>`).join("")}</div></div>` : ""}`;
   if (!filtered.length) {
-    html += `<div class="empty-state"><div style="font-size:24px;">⌕</div><h3>${escapeHtml(t("emptyTitle"))}</h3><p style="margin-bottom:14px;">${escapeHtml(t("emptyDesc"))}</p><button class="btn btn-primary" id="resetFiltersBtn">${escapeHtml(t("resetFilters"))}</button></div>`;
+    html += `<div class="empty-state"><div class="empty-icon">⌕</div><h3>${escapeHtml(t("emptyTitle"))}</h3><p class="empty-desc">${escapeHtml(t("emptyDesc"))}</p><button class="btn btn-primary" id="resetFiltersBtn">${escapeHtml(t("resetFilters"))}</button></div>`;
   } else {
     html += `<div class="tweak-list">${filtered.map((tw) => renderTweakCard(tw, showCatBadge)).join("")}</div>`;
   }
@@ -550,7 +552,7 @@ function renderPresetsView() {
       <div class="preset-name">${escapeHtml(lt(p.title))}</div>
       <div class="preset-meta"><span>${items.length} ${escapeHtml(t("tweaksCount"))}</span><span>• ${appliedCount}/${items.length} ${escapeHtml(t("appliedOf"))}</span></div>
     </div></div><span class="badge badge-${riskClass(risk)}">${escapeHtml(riskLabel(risk))}</span></div>
-    <div class="tweak-desc" style="margin:0;">${escapeHtml(lt(p.description))}</div>
+    <div class="tweak-desc preset-desc">${escapeHtml(lt(p.description))}</div>
     <div class="preset-meta">${needs ? `<span class="badge badge-reboot">↻ ${escapeHtml(t("needsRebootTag"))}</span>` : `<span class="badge badge-safe">✓ OK</span>`}</div>
     <div class="preset-actions"><button class="btn" data-preset-preview="${escapeHtml(p.id)}">${escapeHtml(t("previewPreset"))}</button><button class="btn btn-primary" data-preset-apply="${escapeHtml(p.id)}">${escapeHtml(t("applyPreset"))}</button></div></div>`;
   }).join("")}</div>`;
@@ -558,7 +560,7 @@ function renderPresetsView() {
 
 function renderBackupView() {
   return `<div class="page-header"><div><div class="page-title">${escapeHtml(t("backupTitle"))}</div><div class="page-subtitle">${escapeHtml(t("backupSub"))}</div></div></div>
-  <div class="backup-actions-bar"><div style="display:flex;flex-wrap:wrap;gap:8px;">
+  <div class="backup-actions-bar"><div class="row-actions wrap">
     <button class="btn btn-primary" id="createBackupBtn">+ ${escapeHtml(t("createBackup"))}</button>
     <button class="btn" id="exportProfileBtn">↗ ${escapeHtml(t("exportProfile"))}</button>
     <button class="btn" id="importProfileBtn">↙ ${escapeHtml(t("importProfile"))}</button>
@@ -566,7 +568,7 @@ function renderBackupView() {
   <div class="backup-list">${state.snapshots.map((s) => `<div class="backup-row"><div>
     <div class="backup-title">${escapeHtml(state.lang === "ru" ? s.name_ru : s.name_en)}${s.protected ? ` <span class="badge badge-safe">Baseline</span>` : ""}</div>
     <div class="backup-meta">${escapeHtml(new Date(s.created_at).toLocaleString())} • ${(s.tweak_ids || []).length} ${escapeHtml(t("tweaksCount"))}</div>
-  </div><div style="display:flex;gap:8px;">
+  </div><div class="row-actions">
     <button class="btn" data-snap-diff="${escapeHtml(s.id)}">${escapeHtml(t("viewDiff"))}</button>
     <button class="btn btn-primary" data-snap-restore="${escapeHtml(s.id)}">${escapeHtml(t("restoreBtn"))}</button>
     ${!s.protected ? `<button class="btn" data-snap-del="${escapeHtml(s.id)}">${escapeHtml(t("deleteBtn"))}</button>` : ""}
@@ -600,17 +602,17 @@ function renderSettingsView() {
     <div class="sysinfo-card"><b>${escapeHtml(t("sysinfoTitle"))}</b>${escapeHtml((info.details && (info.details.os_release || info.details.kernel || info.details.macos)) || info.admin_hint || "")}</div>
   </div>
   <div class="settings-card">
-    <div class="settings-row"><div><div class="tweak-title">${escapeHtml(t("settingInstantTitle"))}</div><div class="tweak-desc" style="margin:2px 0 0;">${escapeHtml(t("settingInstantDesc"))}</div></div>
+    <div class="settings-row"><div><div class="tweak-title">${escapeHtml(t("settingInstantTitle"))}</div><div class="tweak-desc settings-desc">${escapeHtml(t("settingInstantDesc"))}</div></div>
       <label class="switch"><input type="checkbox" id="instantModeSwitch" ${state.instantMode ? "checked" : ""} /><span class="slider"></span></label></div>
-    <div class="settings-row"><div><div class="tweak-title">${escapeHtml(t("settingAutoBackupTitle"))}</div><div class="tweak-desc" style="margin:2px 0 0;">${escapeHtml(t("settingAutoBackupDesc"))}</div></div>
+    <div class="settings-row"><div><div class="tweak-title">${escapeHtml(t("settingAutoBackupTitle"))}</div><div class="tweak-desc settings-desc">${escapeHtml(t("settingAutoBackupDesc"))}</div></div>
       <label class="switch"><input type="checkbox" id="autoBackupSwitch" ${state.autoBackup ? "checked" : ""} /><span class="slider"></span></label></div>
-    <div class="settings-row"><div><div class="tweak-title">${escapeHtml(t("settingDryRunTitle"))}</div><div class="tweak-desc" style="margin:2px 0 0;">${escapeHtml(t("settingDryRunDesc"))}</div></div>
+    <div class="settings-row"><div><div class="tweak-title">${escapeHtml(t("settingDryRunTitle"))}</div><div class="tweak-desc settings-desc">${escapeHtml(t("settingDryRunDesc"))}</div></div>
       <label class="switch"><input type="checkbox" id="dryRunSwitch" ${state.dryRun ? "checked" : ""} /><span class="slider"></span></label></div>
-    <div class="settings-row"><div><div class="tweak-title">${escapeHtml(t("settingThemeTitle"))}</div><div class="tweak-desc" style="margin:2px 0 0;">${escapeHtml(t("settingThemeDesc"))}</div></div>
+    <div class="settings-row"><div><div class="tweak-title">${escapeHtml(t("settingThemeTitle"))}</div><div class="tweak-desc settings-desc">${escapeHtml(t("settingThemeDesc"))}</div></div>
       <select class="select-input" id="themeSelect"><option value="dark">${escapeHtml(t("themeDark"))}</option><option value="light">${escapeHtml(t("themeLight"))}</option><option value="system">${escapeHtml(t("themeSystem"))}</option></select></div>
-    <div class="settings-row"><div><div class="tweak-title">${escapeHtml(t("settingOSStyleTitle"))}</div><div class="tweak-desc" style="margin:2px 0 0;">${escapeHtml(t("settingOSStyleDesc"))}</div></div>
+    <div class="settings-row"><div><div class="tweak-title">${escapeHtml(t("settingOSStyleTitle"))}</div><div class="tweak-desc settings-desc">${escapeHtml(t("settingOSStyleDesc"))}</div></div>
       <select class="select-input" id="osStyleSelect"><option value="auto">${escapeHtml(t("osStyleAuto"))}</option><option value="windows">Windows Fluent</option><option value="macos">macOS</option><option value="linux">Linux / Libadwaita</option></select></div>
-    <div class="settings-row"><div><div class="tweak-title">${escapeHtml(t("settingOSTitle"))}</div><div class="tweak-desc" style="margin:2px 0 0;">${escapeHtml(t("settingOSDesc"))}</div></div>
+    <div class="settings-row"><div><div class="tweak-title">${escapeHtml(t("settingOSTitle"))}</div><div class="tweak-desc settings-desc">${escapeHtml(t("settingOSDesc"))}</div></div>
       <select class="select-input os-select" id="osSelect"><option value="windows">Windows</option><option value="linux">Linux</option><option value="macos">macOS</option></select></div>
   </div>`;
 }
@@ -641,8 +643,8 @@ function openPresetPreviewModal(presetId) {
   const p = state.presets.find((x) => x.id === presetId);
   const items = state.tweaks.filter((tw) => (p.ids || []).includes(tw.id));
   const body = items.map((tw) => `<label class="check-item"><input type="checkbox" data-preset-item="${escapeHtml(tw.id)}" checked /><div>
-    <div style="font-weight:600;">${escapeHtml(lt(tw.title))} <span class="badge badge-${riskClass(tw.risk)}">${escapeHtml(riskLabel(tw.risk))}</span></div>
-    <div style="font-size:12px;color:var(--text-secondary);">${escapeHtml(lt(tw.description))}</div></div></label>`).join("");
+    <div class="check-title">${escapeHtml(lt(tw.title))} <span class="badge badge-${riskClass(tw.risk)}">${escapeHtml(riskLabel(tw.risk))}</span></div>
+    <div class="check-desc">${escapeHtml(lt(tw.description))}</div></div></label>`).join("");
   openModal(lt(p.title) + " — " + t("previewPreset"), body, `<button class="btn" id="mCancel">${escapeHtml(t("cancel"))}</button><button class="btn btn-primary" id="mQueuePreset">${escapeHtml(t("addSelectedToQueue"))}</button>`);
   document.getElementById("mCancel").onclick = closeModal;
   document.getElementById("mQueuePreset").onclick = () => {
@@ -665,7 +667,7 @@ function openQueueDiffModal() {
   for (const [id, val] of state.pending.entries()) {
     if (val) applyList.push(id); else restoreList.push(id);
   }
-  openApplyModal(applyList, restoreList, "batch");
+  openApplyModal(applyList, restoreList, "batch", true);
 }
 
 function renderContent() {
@@ -722,7 +724,7 @@ function renderContent() {
   };
   const impBtn = document.getElementById("importProfileBtn");
   if (impBtn) impBtn.onclick = () => {
-    openModal(t("importProfile"), `<textarea id="importBox" class="code-box" style="width:100%;min-height:160px;"></textarea>`, `<button class="btn" id="mCancel">${escapeHtml(t("cancel"))}</button><button class="btn btn-primary" id="mConfirm">${escapeHtml(t("confirm"))}</button>`);
+    openModal(t("importProfile"), `<textarea id="importBox" class="code-box import-box"></textarea>`, `<button class="btn" id="mCancel">${escapeHtml(t("cancel"))}</button><button class="btn btn-primary" id="mConfirm">${escapeHtml(t("confirm"))}</button>`);
     document.getElementById("mCancel").onclick = closeModal;
     document.getElementById("mConfirm").onclick = () => {
       let payload;
@@ -780,7 +782,7 @@ function renderContent() {
   const osStyleSelect = document.getElementById("osStyleSelect");
   if (osStyleSelect) { osStyleSelect.value = state.osStyle; osStyleSelect.onchange = () => { state.osStyle = osStyleSelect.value; localStorage.setItem("st-os", state.osStyle); applyOSStyle(); renderAll(); }; }
   const osSelect = document.getElementById("osSelect");
-  if (osSelect) { osSelect.value = state.os; osSelect.onchange = async () => { state.os = osSelect.value; state.view = "presets"; await refreshData(); renderAll(); }; }
+  if (osSelect) { osSelect.value = state.os; osSelect.onchange = async () => { state.os = osSelect.value; await refreshData(); renderAll(); }; }
 }
 
 function applyTheme() {
@@ -800,7 +802,7 @@ function setTheme(theme) {
 
 function renderChrome() {
   const si = document.getElementById("searchInput");
-  si.placeholder = t("searchPlaceholder");
+  si.placeholder = t("searchPlaceholder").replace("{n}", String(state.tweaks.length || 0));
   document.getElementById("searchKbd").style.display = state.search ? "none" : "block";
   document.getElementById("searchClear").style.display = state.search ? "block" : "none";
   document.getElementById("langRu").classList.toggle("active", state.lang === "ru");

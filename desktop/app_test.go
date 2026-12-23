@@ -409,6 +409,9 @@ func TestSearchFilterDryRunBackupAPI(t *testing.T) {
 			t.Fatalf("UI missing %s", needle)
 		}
 	}
+	if strings.Contains(string(html), "style=") {
+		t.Fatal("index.html still uses inline styles blocked by CSP")
+	}
 	res, err = http.Get(ts.URL + "/app.css")
 	if err != nil {
 		t.Fatal(err)
@@ -426,10 +429,13 @@ func TestSearchFilterDryRunBackupAPI(t *testing.T) {
 	}
 	js, _ := io.ReadAll(res.Body)
 	res.Body.Close()
-	for _, needle := range []string{"function escapeHtml(", "restartExplorer", "restartDock", "restartFinder", "restartLogoff", "restartSystemUIServer", "requires_restart", "experimental", "oneshotTag", "copyDryRun", "exclusiveGroups", "data-os", "helperBadge", "restartTargets"} {
+	for _, needle := range []string{"function escapeHtml(", "restartExplorer", "restartDock", "restartFinder", "restartLogoff", "restartSystemUIServer", "requires_restart", "experimental", "oneshotTag", "copyDryRun", "exclusiveGroups", "data-os", "helperBadge", "restartTargets", "if (other.applied) state.pending.set(otherId, false)"} {
 		if !strings.Contains(string(js), needle) {
 			t.Fatalf("UI missing %s", needle)
 		}
+	}
+	if strings.Contains(string(js), "style=") {
+		t.Fatal("UI still uses inline styles blocked by CSP")
 	}
 }
 

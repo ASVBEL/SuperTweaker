@@ -1,0 +1,7 @@
+desktop/supertweaker
+desktop/supertweaker.exe
+desktop/dist/
+*.test
+.DS_Store
+desktop/state/
+

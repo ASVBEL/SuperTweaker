@@ -1,0 +1,90 @@
+{
+  "safe": {
+    "title": {
+      "en": "Safe",
+      "ru": "Безопасный"
+    },
+    "description": {
+      "en": "Low-risk personalization and privacy tweaks.",
+      "ru": "Низкорисковые настройки персонализации и конфиденциальности."
+    },
+    "risk_max": "safe"
+  },
+  "gaming": {
+    "title": {
+      "en": "Gaming",
+      "ru": "Игры"
+    },
+    "description": {
+      "en": "Performance, Game Mode, and power tweaks.",
+      "ru": "Производительность, игровой режим и питание."
+    },
+    "categories": [
+      "gaming",
+      "power",
+      "system"
+    ],
+    "risk_max": "advanced"
+  },
+  "developer": {
+    "title": {
+      "en": "Developer",
+      "ru": "Разработчик"
+    },
+    "description": {
+      "en": "File visibility, shells, and developer tools.",
+      "ru": "Видимость файлов, оболочки и инструменты разработчика."
+    },
+    "categories": [
+      "ui-explorer",
+      "tools",
+      "system"
+    ],
+    "risk_max": "advanced"
+  },
+  "privacy": {
+    "title": {
+      "en": "Privacy",
+      "ru": "Конфиденциальность"
+    },
+    "description": {
+      "en": "Telemetry, tracking, and privacy hardening.",
+      "ru": "Телеметрия, отслеживание и усиление конфиденциальности."
+    },
+    "categories": [
+      "privacy"
+    ],
+    "risk_max": "advanced"
+  },
+  "minimal": {
+    "title": {
+      "en": "Minimal",
+      "ru": "Минимальный"
+    },
+    "description": {
+      "en": "Quiet UI: fewer animations, suggestions, and distractions.",
+      "ru": "Тихий интерфейс: меньше анимаций, рекомендаций и отвлечений."
+    },
+    "categories": [
+      "ui-explorer",
+      "privacy"
+    ],
+    "risk_max": "safe"
+  },
+  "dev": {
+    "title": {
+      "en": "Developer",
+      "ru": "Разработчик"
+    },
+    "description": {
+      "en": "File visibility, shells, and developer tools.",
+      "ru": "Видимость файлов, оболочки и инструменты разработчика."
+    },
+    "categories": [
+      "ui-explorer",
+      "tools",
+      "system"
+    ],
+    "risk_max": "advanced"
+  }
+}

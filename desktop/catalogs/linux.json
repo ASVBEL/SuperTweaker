@@ -1,0 +1,3465 @@
+[
+  {
+    "id": "linux_gnome_dark_mode",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Включить тёмную тему GNOME",
+      "en": "Enable GNOME Dark Mode"
+    },
+    "description": {
+      "ru": "Переключает системную цветовую схему GNOME на тёмный режим (prefer-dark).",
+      "en": "Sets the GNOME system color scheme preference to dark mode."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'",
+    "restore": "gsettings reset org.gnome.desktop.interface color-scheme",
+    "status": "gsettings get org.gnome.desktop.interface color-scheme",
+    "status_expected": "'prefer-dark'",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_show_battery_pct",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Показывать процент заряда батареи",
+      "en": "Show battery percentage in top bar"
+    },
+    "description": {
+      "ru": "Отображает точный процент заряда батареи рядом со значком в верхней панели GNOME.",
+      "en": "Displays the exact battery percentage next to the battery icon in the GNOME top bar."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.interface show-battery-percentage true",
+    "restore": "gsettings reset org.gnome.desktop.interface show-battery-percentage",
+    "status": "gsettings get org.gnome.desktop.interface show-battery-percentage",
+    "status_expected": "true",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "safe"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_clock_show_seconds",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Показывать секунды в часах GNOME",
+      "en": "Show seconds in GNOME top bar clock"
+    },
+    "description": {
+      "ru": "Добавляет отображение секунд на часах в верхней панели GNOME.",
+      "en": "Displays seconds in the GNOME top bar clock."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.interface clock-show-seconds true",
+    "restore": "gsettings reset org.gnome.desktop.interface clock-show-seconds",
+    "status": "gsettings get org.gnome.desktop.interface clock-show-seconds",
+    "status_expected": "true",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_clock_show_weekday",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Показывать день недели в часах GNOME",
+      "en": "Show weekday in GNOME top bar clock"
+    },
+    "description": {
+      "ru": "Добавляет день недели рядом с датой и временем в верхней панели GNOME.",
+      "en": "Displays the day of the week in the GNOME top bar clock."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.interface clock-show-weekday true",
+    "restore": "gsettings reset org.gnome.desktop.interface clock-show-weekday",
+    "status": "gsettings get org.gnome.desktop.interface clock-show-weekday",
+    "status_expected": "true",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_clock_show_date",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Показывать дату в часах GNOME",
+      "en": "Show date in GNOME top bar clock"
+    },
+    "description": {
+      "ru": "Включает отображение текущей даты в часах верхней панели GNOME.",
+      "en": "Displays the current date in the GNOME top bar clock."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.interface clock-show-date true",
+    "restore": "gsettings reset org.gnome.desktop.interface clock-show-date",
+    "status": "gsettings get org.gnome.desktop.interface clock-show-date",
+    "status_expected": "true",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_clock_24h",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "24-часовой формат времени в GNOME",
+      "en": "Use 24-hour clock format in GNOME"
+    },
+    "description": {
+      "ru": "Переключает часы GNOME на 24-часовой формат.",
+      "en": "Switches the GNOME clock to 24-hour format."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.interface clock-format '24h'",
+    "restore": "gsettings reset org.gnome.desktop.interface clock-format",
+    "status": "gsettings get org.gnome.desktop.interface clock-format",
+    "status_expected": "'24h'",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_disable_animations",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Отключить анимации интерфейса GNOME",
+      "en": "Disable GNOME desktop animations"
+    },
+    "description": {
+      "ru": "Отключает плавные переходы и анимации окон GNOME для максимальной отзывчивости.",
+      "en": "Disables GNOME window and shell animations for snappier responsiveness."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.interface enable-animations false",
+    "restore": "gsettings reset org.gnome.desktop.interface enable-animations",
+    "status": "gsettings get org.gnome.desktop.interface enable-animations",
+    "status_expected": "false",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "gaming",
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_disable_hot_corners",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Отключить активный левый верхний угол (Hot Corner)",
+      "en": "Disable GNOME Activities hot corner"
+    },
+    "description": {
+      "ru": "Отключает случайное открытие «Обзора» при наведении курсора в левый верхний угол.",
+      "en": "Disables triggering the Activities overview when moving the cursor to the top-left corner."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.interface enable-hot-corners false",
+    "restore": "gsettings reset org.gnome.desktop.interface enable-hot-corners",
+    "status": "gsettings get org.gnome.desktop.interface enable-hot-corners",
+    "status_expected": "false",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_window_buttons_all",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Показать кнопки свернуть/развернуть/закрыть в окнах",
+      "en": "Show minimize, maximize, and close window buttons"
+    },
+    "description": {
+      "ru": "Добавляет кнопки «Свернуть» и «Развернуть» в заголовки окон GNOME.",
+      "en": "Adds minimize and maximize buttons alongside close in GNOME window title bars."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.wm.preferences button-layout 'appmenu:minimize,maximize,close'",
+    "restore": "gsettings reset org.gnome.desktop.wm.preferences button-layout",
+    "status": "gsettings get org.gnome.desktop.wm.preferences button-layout",
+    "status_expected": "'appmenu:minimize,maximize,close'",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_center_new_windows",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Открывать новые окна по центру экрана",
+      "en": "Center newly opened windows in GNOME"
+    },
+    "description": {
+      "ru": "Настраивает оконный менеджер Mutter открывать новые окна в центре монитора.",
+      "en": "Configures the Mutter window manager to place newly opened windows in the center."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.mutter center-new-windows true",
+    "restore": "gsettings reset org.gnome.mutter center-new-windows",
+    "status": "gsettings get org.gnome.mutter center-new-windows",
+    "status_expected": "true",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_touchpad_tap_to_click",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Включить клик касанием на тачпаде",
+      "en": "Enable touchpad tap-to-click"
+    },
+    "description": {
+      "ru": "Включает нажатие левой кнопки мыши лёгким касанием тачпада.",
+      "en": "Enables tap-to-click gesture on the laptop touchpad."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.peripherals.touchpad tap-to-click true",
+    "restore": "gsettings reset org.gnome.desktop.peripherals.touchpad tap-to-click",
+    "status": "gsettings get org.gnome.desktop.peripherals.touchpad tap-to-click",
+    "status_expected": "true",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_touchpad_natural_scroll",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Включить естественную прокрутку тачпада",
+      "en": "Enable natural scrolling on touchpad"
+    },
+    "description": {
+      "ru": "Включает направление прокрутки тачпада как на смартфонах и macOS.",
+      "en": "Enables natural (content-follows-fingers) scrolling on the touchpad."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.peripherals.touchpad natural-scroll true",
+    "restore": "gsettings reset org.gnome.desktop.peripherals.touchpad natural-scroll",
+    "status": "gsettings get org.gnome.desktop.peripherals.touchpad natural-scroll",
+    "status_expected": "true",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_mouse_flat_accel",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Отключить ускорение мыши (профиль flat)",
+      "en": "Disable mouse acceleration (flat profile)"
+    },
+    "description": {
+      "ru": "Переключает профиль ускорения мыши GNOME в линейный режим flat (1:1).",
+      "en": "Switches the GNOME mouse acceleration profile to flat (no acceleration)."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.peripherals.mouse accel-profile 'flat'",
+    "restore": "gsettings reset org.gnome.desktop.peripherals.mouse accel-profile",
+    "status": "gsettings get org.gnome.desktop.peripherals.mouse accel-profile",
+    "status_expected": "'flat'",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "gaming"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_nautilus_folders_first",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Показывать папки перед файлами в диалогах GTK",
+      "en": "Sort directories before files in GTK file dialogs"
+    },
+    "description": {
+      "ru": "Сортирует папки выше обычных файлов в окнах открытия и сохранения GTK.",
+      "en": "Sorts folders ahead of regular files in GTK File Chooser dialogs."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gtk.Settings.FileChooser sort-directories-first true",
+    "restore": "gsettings reset org.gtk.Settings.FileChooser sort-directories-first",
+    "status": "gsettings get org.gtk.Settings.FileChooser sort-directories-first",
+    "status_expected": "true",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "safe"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_nautilus_show_hidden",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Показывать скрытые файлы в диалогах GTK",
+      "en": "Show hidden files in GTK file dialogs"
+    },
+    "description": {
+      "ru": "Включает отображение скрытых файлов (начинающихся с точки) в диалогах выбора файлов.",
+      "en": "Shows dotfiles and hidden directories in GTK File Chooser dialogs."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gtk.Settings.FileChooser show-hidden true",
+    "restore": "gsettings reset org.gtk.Settings.FileChooser show-hidden",
+    "status": "gsettings get org.gtk.Settings.FileChooser show-hidden",
+    "status_expected": "true",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_night_light_enable",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Включить ночной свет (фильтр синего)",
+      "en": "Enable GNOME Night Light"
+    },
+    "description": {
+      "ru": "Включает автоматическое потепление цветовой температуры экрана в вечернее время.",
+      "en": "Enables GNOME Night Light to reduce blue light emission at night."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.settings-daemon.plugins.color night-light-enabled true",
+    "restore": "gsettings reset org.gnome.settings-daemon.plugins.color night-light-enabled",
+    "status": "gsettings get org.gnome.settings-daemon.plugins.color night-light-enabled",
+    "status_expected": "true",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_disable_event_sounds",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Отключить системные звуки событий GNOME",
+      "en": "Disable GNOME desktop event sounds"
+    },
+    "description": {
+      "ru": "Отключает звуковые эффекты уведомлений и системных событий интерфейса.",
+      "en": "Mutes GNOME UI event sound effects."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.sound event-sounds false",
+    "restore": "gsettings reset org.gnome.desktop.sound event-sounds",
+    "status": "gsettings get org.gnome.desktop.sound event-sounds",
+    "status_expected": "false",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_gnome_alt_tab_current_workspace",
+    "category": "gnome_ui",
+    "name": {
+      "ru": "Alt+Tab только для текущего рабочего стола",
+      "en": "Limit Alt+Tab switcher to current workspace"
+    },
+    "description": {
+      "ru": "Показывает в переключателе приложений Alt+Tab только окна активного рабочего пространства.",
+      "en": "Restricts the GNOME Alt+Tab app switcher to windows on the current workspace."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.shell.app-switcher current-workspace-only true",
+    "restore": "gsettings reset org.gnome.shell.app-switcher current-workspace-only",
+    "status": "gsettings get org.gnome.shell.app-switcher current-workspace-only",
+    "status_expected": "true",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_kde_double_click_open",
+    "category": "kde_ui",
+    "name": {
+      "ru": "Открывать файлы двойным кликом в KDE Plasma",
+      "en": "Use double-click to open files in KDE Plasma"
+    },
+    "description": {
+      "ru": "Переключает поведение рабочего стола и Dolphin с одиночного на привычный двойной клик.",
+      "en": "Sets KDE Plasma to open files and folders with a double-click instead of single-click."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "kde"
+    ],
+    "apply": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file kdeglobals --group KDE --key SingleClick \"false\"; else kwriteconfig5 --file kdeglobals --group KDE --key SingleClick \"false\"; fi",
+    "restore": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file kdeglobals --group KDE --key SingleClick --delete; else kwriteconfig5 --file kdeglobals --group KDE --key SingleClick --delete; fi",
+    "status": "if command -v kreadconfig6 >/dev/null 2>&1; then kreadconfig6 --file kdeglobals --group KDE --key SingleClick; else kreadconfig5 --file kdeglobals --group KDE --key SingleClick; fi",
+    "status_expected": "false",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_kde_disable_baloo",
+    "category": "kde_ui",
+    "name": {
+      "ru": "Отключить индексатор файлов KDE Baloo",
+      "en": "Disable KDE Baloo file indexer"
+    },
+    "description": {
+      "ru": "Отключает фоновую индексацию файлов Baloo для снижения нагрузки на CPU и SSD.",
+      "en": "Disables KDE Baloo background file indexing to reduce CPU and disk I/O."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "kde"
+    ],
+    "apply": "if command -v balooctl6 >/dev/null 2>&1; then balooctl6 disable; else balooctl disable; fi",
+    "restore": "if command -v balooctl6 >/dev/null 2>&1; then balooctl6 enable; else balooctl enable; fi",
+    "status": "if command -v balooctl6 >/dev/null 2>&1; then balooctl6 status; else balooctl status; fi",
+    "status_expected": "Baloo is currently disabled",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_kde_animation_speed_instant",
+    "category": "kde_ui",
+    "name": {
+      "ru": "Отключить анимации KDE Plasma",
+      "en": "Disable KDE Plasma UI animations"
+    },
+    "description": {
+      "ru": "Устанавливает множитель длительности анимаций Plasma в 0 для мгновенного отклика.",
+      "en": "Sets KDE Plasma AnimationDurationFactor to 0 for instant UI transitions."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "kde"
+    ],
+    "apply": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor \"0\"; else kwriteconfig5 --file kdeglobals --group KDE --key AnimationDurationFactor \"0\"; fi",
+    "restore": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor --delete; else kwriteconfig5 --file kdeglobals --group KDE --key AnimationDurationFactor --delete; fi",
+    "status": "if command -v kreadconfig6 >/dev/null 2>&1; then kreadconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor; else kreadconfig5 --file kdeglobals --group KDE --key AnimationDurationFactor; fi",
+    "status_expected": "0",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "gaming",
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_kde_dolphin_show_hidden",
+    "category": "kde_ui",
+    "name": {
+      "ru": "Показывать скрытые файлы в Dolphin",
+      "en": "Show hidden files in Dolphin"
+    },
+    "description": {
+      "ru": "Включает отображение скрытых файлов по умолчанию в файловом менеджере Dolphin.",
+      "en": "Enables displaying hidden files by default in Dolphin file manager."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "kde"
+    ],
+    "apply": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file dolphinrc --group General --key ShowHiddenFiles \"true\"; else kwriteconfig5 --file dolphinrc --group General --key ShowHiddenFiles \"true\"; fi",
+    "restore": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file dolphinrc --group General --key ShowHiddenFiles --delete; else kwriteconfig5 --file dolphinrc --group General --key ShowHiddenFiles --delete; fi",
+    "status": "if command -v kreadconfig6 >/dev/null 2>&1; then kreadconfig6 --file dolphinrc --group General --key ShowHiddenFiles; else kreadconfig5 --file dolphinrc --group General --key ShowHiddenFiles; fi",
+    "status_expected": "true",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_kde_dolphin_full_path",
+    "category": "kde_ui",
+    "name": {
+      "ru": "Показывать полный путь в адресной строке Dolphin",
+      "en": "Show full path in Dolphin location bar"
+    },
+    "description": {
+      "ru": "Отображает полный путь каталога в строке адреса Dolphin.",
+      "en": "Displays the full filesystem path in the Dolphin location bar."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "kde"
+    ],
+    "apply": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file dolphinrc --group General --key ShowFullPath \"true\"; else kwriteconfig5 --file dolphinrc --group General --key ShowFullPath \"true\"; fi",
+    "restore": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file dolphinrc --group General --key ShowFullPath --delete; else kwriteconfig5 --file dolphinrc --group General --key ShowFullPath --delete; fi",
+    "status": "if command -v kreadconfig6 >/dev/null 2>&1; then kreadconfig6 --file dolphinrc --group General --key ShowFullPath; else kreadconfig5 --file dolphinrc --group General --key ShowFullPath; fi",
+    "status_expected": "true",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_kde_dolphin_editable_url",
+    "category": "kde_ui",
+    "name": {
+      "ru": "Редактируемая адресная строка в Dolphin",
+      "en": "Use editable URL bar in Dolphin"
+    },
+    "description": {
+      "ru": "Всегда показывает текстовую строку пути вместо «хлебных крошек» в Dolphin.",
+      "en": "Makes the Dolphin location bar editable text by default."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "kde"
+    ],
+    "apply": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file dolphinrc --group General --key EditableUrl \"true\"; else kwriteconfig5 --file dolphinrc --group General --key EditableUrl \"true\"; fi",
+    "restore": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file dolphinrc --group General --key EditableUrl --delete; else kwriteconfig5 --file dolphinrc --group General --key EditableUrl --delete; fi",
+    "status": "if command -v kreadconfig6 >/dev/null 2>&1; then kreadconfig6 --file dolphinrc --group General --key EditableUrl; else kreadconfig5 --file dolphinrc --group General --key EditableUrl; fi",
+    "status_expected": "true",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_kde_kwin_disable_shake_cursor",
+    "category": "kde_ui",
+    "name": {
+      "ru": "Отключить увеличение курсора при встряхивании (KWin)",
+      "en": "Disable Shake Cursor to Find effect in KWin"
+    },
+    "description": {
+      "ru": "Отключает эффект KWin увеличения указателя мыши при быстром встряхивании.",
+      "en": "Disables the KWin Shake Cursor to Find accessibility effect."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "kde"
+    ],
+    "apply": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file kwinrc --group Plugins --key shakecursorEnabled \"false\"; else kwriteconfig5 --file kwinrc --group Plugins --key shakecursorEnabled \"false\"; fi",
+    "restore": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file kwinrc --group Plugins --key shakecursorEnabled --delete; else kwriteconfig5 --file kwinrc --group Plugins --key shakecursorEnabled --delete; fi",
+    "status": "if command -v kreadconfig6 >/dev/null 2>&1; then kreadconfig6 --file kwinrc --group Plugins --key shakecursorEnabled; else kreadconfig5 --file kwinrc --group Plugins --key shakecursorEnabled; fi",
+    "status_expected": "false",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_kde_kwin_disable_blur",
+    "category": "kde_ui",
+    "name": {
+      "ru": "Отключить размытие фона окон KWin (Blur)",
+      "en": "Disable KWin background blur effect"
+    },
+    "description": {
+      "ru": "Отключает шейдер размытия прозрачных окон в KWin для экономии GPU и батареи.",
+      "en": "Disables the KWin translucency blur shader to save GPU and battery power."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "kde"
+    ],
+    "apply": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled \"false\"; else kwriteconfig5 --file kwinrc --group Plugins --key blurEnabled \"false\"; fi",
+    "restore": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled --delete; else kwriteconfig5 --file kwinrc --group Plugins --key blurEnabled --delete; fi",
+    "status": "if command -v kreadconfig6 >/dev/null 2>&1; then kreadconfig6 --file kwinrc --group Plugins --key blurEnabled; else kreadconfig5 --file kwinrc --group Plugins --key blurEnabled; fi",
+    "status_expected": "false",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_kde_kwin_focus_follows_mouse",
+    "category": "kde_ui",
+    "name": {
+      "ru": "Фокус окна следует за курсором мыши (KWin)",
+      "en": "Enable Focus Follows Mouse in KWin"
+    },
+    "description": {
+      "ru": "Активирует окно автоматически при наведении на него указателя мыши.",
+      "en": "Sets KWin window focus policy to FocusFollowsMouse."
+    },
+    "risk": "advanced",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "kde"
+    ],
+    "apply": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file kwinrc --group Windows --key FocusPolicy \"FocusFollowsMouse\"; else kwriteconfig5 --file kwinrc --group Windows --key FocusPolicy \"FocusFollowsMouse\"; fi",
+    "restore": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file kwinrc --group Windows --key FocusPolicy --delete; else kwriteconfig5 --file kwinrc --group Windows --key FocusPolicy --delete; fi",
+    "status": "if command -v kreadconfig6 >/dev/null 2>&1; then kreadconfig6 --file kwinrc --group Windows --key FocusPolicy; else kreadconfig5 --file kwinrc --group Windows --key FocusPolicy; fi",
+    "status_expected": "FocusFollowsMouse",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_kde_klipper_max_history_50",
+    "category": "kde_ui",
+    "name": {
+      "ru": "Увеличить историю буфера обмена Klipper до 50 записей",
+      "en": "Set Klipper clipboard history to 50 items"
+    },
+    "description": {
+      "ru": "Устанавливает лимит истории менеджера буфера обмена KDE Klipper в 50 элементов.",
+      "en": "Increases KDE Klipper clipboard history capacity to 50 entries."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "kde"
+    ],
+    "apply": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file klipperrc --group General --key MaxClipItems \"50\"; else kwriteconfig5 --file klipperrc --group General --key MaxClipItems \"50\"; fi",
+    "restore": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file klipperrc --group General --key MaxClipItems --delete; else kwriteconfig5 --file klipperrc --group General --key MaxClipItems --delete; fi",
+    "status": "if command -v kreadconfig6 >/dev/null 2>&1; then kreadconfig6 --file klipperrc --group General --key MaxClipItems; else kreadconfig5 --file klipperrc --group General --key MaxClipItems; fi",
+    "status_expected": "50",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_kde_disable_splash",
+    "category": "kde_ui",
+    "name": {
+      "ru": "Отключить заставку при входе в KDE Plasma",
+      "en": "Disable KDE Plasma login splash screen"
+    },
+    "description": {
+      "ru": "Ускоряет вход на рабочий стол Plasma за счёт отключения анимации заставки KSplash.",
+      "en": "Disables the KSplash login animation for faster KDE Plasma desktop startup."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "kde"
+    ],
+    "apply": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file ksplashrc --group KSplash --key Engine \"none\"; else kwriteconfig5 --file ksplashrc --group KSplash --key Engine \"none\"; fi",
+    "restore": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file ksplashrc --group KSplash --key Engine --delete; else kwriteconfig5 --file ksplashrc --group KSplash --key Engine --delete; fi",
+    "status": "if command -v kreadconfig6 >/dev/null 2>&1; then kreadconfig6 --file ksplashrc --group KSplash --key Engine; else kreadconfig5 --file ksplashrc --group KSplash --key Engine; fi",
+    "status_expected": "none",
+    "ui_category": "ui-explorer",
+    "presets": [
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_kde_numlock_on_startup",
+    "category": "kde_ui",
+    "name": {
+      "ru": "Включать NumLock при запуске KDE Plasma",
+      "en": "Turn on NumLock at KDE Plasma startup"
+    },
+    "description": {
+      "ru": "Автоматически активирует NumLock после входа в сессию KDE.",
+      "en": "Automatically enables NumLock when logging into KDE Plasma."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "kde"
+    ],
+    "apply": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file kcminputrc --group Keyboard --key NumLock \"0\"; else kwriteconfig5 --file kcminputrc --group Keyboard --key NumLock \"0\"; fi",
+    "restore": "if command -v kwriteconfig6 >/dev/null 2>&1; then kwriteconfig6 --file kcminputrc --group Keyboard --key NumLock --delete; else kwriteconfig5 --file kcminputrc --group Keyboard --key NumLock --delete; fi",
+    "status": "if command -v kreadconfig6 >/dev/null 2>&1; then kreadconfig6 --file kcminputrc --group Keyboard --key NumLock; else kreadconfig5 --file kcminputrc --group Keyboard --key NumLock; fi",
+    "status_expected": "0",
+    "ui_category": "ui-explorer",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_systemd_fast_stop_timeout",
+    "category": "systemd_services",
+    "name": {
+      "ru": "Ускорить завершение зависших служб (15 сек)",
+      "en": "Reduce systemd DefaultTimeoutStopSec to 15s"
+    },
+    "description": {
+      "ru": "Уменьшает ожидание остановки служб при выключении с 90 до 15 секунд через drop-in конфиг.",
+      "en": "Lowers systemd service stop timeout from 90s to 15s for faster shutdowns."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/systemd/system.conf.d && printf '%b' '[Manager]\\nDefaultTimeoutStopSec=15s\\n' > /etc/systemd/system.conf.d/99-supertweaker-stop-timeout.conf && systemctl daemon-reexec",
+    "restore": "rm -f /etc/systemd/system.conf.d/99-supertweaker-stop-timeout.conf && systemctl daemon-reexec",
+    "status": "systemctl show --property=DefaultTimeoutStopUSec",
+    "status_expected": "15s",
+    "ui_category": "services",
+    "presets": [
+      "safe",
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_systemd_journal_max_use_200m",
+    "category": "systemd_services",
+    "name": {
+      "ru": "Ограничить размер логов systemd-journald до 200 МБ",
+      "en": "Cap systemd journal disk usage at 200 MB"
+    },
+    "description": {
+      "ru": "Задаёт лимит SystemMaxUse=200M в изолированном drop-in файле journald.",
+      "en": "Sets SystemMaxUse=200M via an isolated journald drop-in configuration."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/systemd/journald.conf.d && printf '%b' '[Journal]\\nSystemMaxUse=200M\\n' > /etc/systemd/journald.conf.d/99-supertweaker-journal-size.conf && systemctl restart systemd-journald",
+    "restore": "rm -f /etc/systemd/journald.conf.d/99-supertweaker-journal-size.conf && systemctl restart systemd-journald",
+    "status": "grep -h '^SystemMaxUse=' /etc/systemd/journald.conf.d/99-supertweaker-journal-size.conf",
+    "status_expected": "SystemMaxUse=200M",
+    "ui_category": "services",
+    "presets": [
+      "safe",
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_systemd_journal_max_age_14d",
+    "category": "systemd_services",
+    "name": {
+      "ru": "Хранить системные логи journald не более 14 дней",
+      "en": "Limit systemd journal retention to 14 days"
+    },
+    "description": {
+      "ru": "Устанавливает MaxRetentionSec=14day для автоматической ротации старых журналов.",
+      "en": "Configures journald to automatically expire log entries older than 14 days."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/systemd/journald.conf.d && printf '%b' '[Journal]\\nMaxRetentionSec=14day\\n' > /etc/systemd/journald.conf.d/99-supertweaker-journal-age.conf && systemctl restart systemd-journald",
+    "restore": "rm -f /etc/systemd/journald.conf.d/99-supertweaker-journal-age.conf && systemctl restart systemd-journald",
+    "status": "grep -h '^MaxRetentionSec=' /etc/systemd/journald.conf.d/99-supertweaker-journal-age.conf",
+    "status_expected": "MaxRetentionSec=14day",
+    "ui_category": "services",
+    "presets": [
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_systemd_enable_fstrim_timer",
+    "category": "systemd_services",
+    "name": {
+      "ru": "Включить еженедельный TRIM для SSD (fstrim.timer)",
+      "en": "Enable weekly SSD TRIM timer (fstrim.timer)"
+    },
+    "description": {
+      "ru": "Активирует системный таймер fstrim.timer для поддержания скорости и ресурса SSD.",
+      "en": "Enables the systemd fstrim.timer unit for periodic SSD block discarding."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "systemctl enable --now fstrim.timer",
+    "restore": "systemctl disable --now fstrim.timer",
+    "status": "systemctl is-enabled fstrim.timer",
+    "status_expected": "enabled",
+    "ui_category": "services",
+    "presets": [
+      "safe"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_systemd_disable_networkd_wait_online",
+    "category": "systemd_services",
+    "name": {
+      "ru": "Отключить задержку загрузки systemd-networkd-wait-online",
+      "en": "Disable systemd-networkd-wait-online boot delay"
+    },
+    "description": {
+      "ru": "Убирает ожидание готовности всех сетевых интерфейсов при старте системы.",
+      "en": "Disables systemd-networkd-wait-online.service to speed up system boot."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "systemctl disable systemd-networkd-wait-online.service",
+    "restore": "systemctl enable systemd-networkd-wait-online.service",
+    "status": "systemctl is-enabled systemd-networkd-wait-online.service",
+    "status_expected": "disabled",
+    "ui_category": "services",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_systemd_disable_nm_wait_online",
+    "category": "systemd_services",
+    "name": {
+      "ru": "Отключить задержку загрузки NetworkManager-wait-online",
+      "en": "Disable NetworkManager-wait-online boot delay"
+    },
+    "description": {
+      "ru": "Ускоряет загрузку рабочего стола, отключая ожидание сети службой NetworkManager-wait-online.",
+      "en": "Disables NetworkManager-wait-online.service to reduce boot time."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "systemctl disable NetworkManager-wait-online.service",
+    "restore": "systemctl enable NetworkManager-wait-online.service",
+    "status": "systemctl is-enabled NetworkManager-wait-online.service",
+    "status_expected": "disabled",
+    "ui_category": "services",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_systemd_disable_cups_browsed",
+    "category": "systemd_services",
+    "name": {
+      "ru": "Отключить автопоиск сетевых принтеров (cups-browsed)",
+      "en": "Disable cups-browsed network printer discovery"
+    },
+    "description": {
+      "ru": "Отключает фоновую службу cups-browsed, снижая поверхность атак и потребление ресурсов.",
+      "en": "Disables the cups-browsed daemon to harden security and save background resources."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "systemctl disable --now cups-browsed.service",
+    "restore": "systemctl enable --now cups-browsed.service",
+    "status": "systemctl is-enabled cups-browsed.service",
+    "status_expected": "disabled",
+    "ui_category": "services",
+    "presets": [
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_systemd_disable_bluetooth",
+    "category": "systemd_services",
+    "name": {
+      "ru": "Отключить службу Bluetooth (экономия батареи)",
+      "en": "Disable Bluetooth daemon"
+    },
+    "description": {
+      "ru": "Останавливает и отключает автозапуск bluetooth.service на системах без Bluetooth-устройств.",
+      "en": "Stops and disables bluetooth.service to save battery and memory when unused."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "systemctl disable --now bluetooth.service",
+    "restore": "systemctl enable --now bluetooth.service",
+    "status": "systemctl is-enabled bluetooth.service",
+    "status_expected": "disabled",
+    "ui_category": "services",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_systemd_disable_avahi",
+    "category": "systemd_services",
+    "name": {
+      "ru": "Отключить службу mDNS (avahi-daemon)",
+      "en": "Disable Avahi mDNS discovery daemon"
+    },
+    "description": {
+      "ru": "Отключает службу локального обнаружения устройств Avahi/Bonjour.",
+      "en": "Disables avahi-daemon for reduced local network exposure and memory usage."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "systemctl disable --now avahi-daemon.service avahi-daemon.socket",
+    "restore": "systemctl enable --now avahi-daemon.socket avahi-daemon.service",
+    "status": "systemctl is-enabled avahi-daemon.service",
+    "status_expected": "disabled",
+    "ui_category": "services",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_systemd_disable_apport",
+    "category": "systemd_services",
+    "name": {
+      "ru": "Отключить сборщик отчётов о сбоях Apport",
+      "en": "Disable Apport crash reporting service"
+    },
+    "description": {
+      "ru": "Отключает службу автоматического формирования отчётов о сбоях Apport в Ubuntu/Debian.",
+      "en": "Disables the Apport crash report daemon on Ubuntu/Debian-based systems."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint"
+    ],
+    "apply": "systemctl disable --now apport.service",
+    "restore": "systemctl enable --now apport.service",
+    "status": "systemctl is-enabled apport.service",
+    "status_expected": "disabled",
+    "ui_category": "services",
+    "presets": [
+      "safe",
+      "privacy",
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_systemd_disable_whoopsie",
+    "category": "systemd_services",
+    "name": {
+      "ru": "Отключить отправку телеметрии сбоев Whoopsie",
+      "en": "Disable Ubuntu Whoopsie error uploader"
+    },
+    "description": {
+      "ru": "Отключает фоновую службу отправки отчётов об ошибках в Canonical (Whoopsie).",
+      "en": "Disables the Whoopsie error submission daemon on Ubuntu/Mint."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "mint"
+    ],
+    "apply": "systemctl disable --now whoopsie.service",
+    "restore": "systemctl enable --now whoopsie.service",
+    "status": "systemctl is-enabled whoopsie.service",
+    "status_expected": "disabled",
+    "ui_category": "services",
+    "presets": [
+      "safe",
+      "privacy",
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_sysctl_swappiness_10",
+    "category": "sysctl_kernel",
+    "name": {
+      "ru": "Снизить vm.swappiness до 10",
+      "en": "Set vm.swappiness to 10"
+    },
+    "description": {
+      "ru": "Уменьшает агрессивность выгрузки страниц памяти в swap, повышая отзывчивость системы.",
+      "en": "Reduces kernel tendency to swap memory pages to disk for better desktop responsiveness."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'vm.swappiness' '10' | tee /etc/sysctl.d/99-supertweaker-swappiness.conf >/dev/null && sysctl -w vm.swappiness=10",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-swappiness.conf && sysctl --system",
+    "status": "sysctl -n vm.swappiness",
+    "status_expected": "10",
+    "ui_category": "system",
+    "presets": [
+      "safe",
+      "gaming"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_sysctl_vfs_cache_pressure_50",
+    "category": "sysctl_kernel",
+    "name": {
+      "ru": "Снизить vm.vfs_cache_pressure до 50",
+      "en": "Set vm.vfs_cache_pressure to 50"
+    },
+    "description": {
+      "ru": "Дольше удерживает кэш inode и dentry в ОЗУ, ускоряя работу с файловой системой.",
+      "en": "Retains filesystem inode and dentry caches longer in RAM for faster file lookups."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'vm.vfs_cache_pressure' '50' | tee /etc/sysctl.d/99-supertweaker-vfs-cache-pressure.conf >/dev/null && sysctl -w vm.vfs_cache_pressure=50",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-vfs-cache-pressure.conf && sysctl --system",
+    "status": "sysctl -n vm.vfs_cache_pressure",
+    "status_expected": "50",
+    "ui_category": "system",
+    "presets": [
+      "safe"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_sysctl_dirty_ratio_10",
+    "category": "sysctl_kernel",
+    "name": {
+      "ru": "Ограничить vm.dirty_ratio до 10%",
+      "en": "Set vm.dirty_ratio to 10%"
+    },
+    "description": {
+      "ru": "Предотвращает длительные подвисания при сбросе больших буферов записи на диск.",
+      "en": "Caps dirty memory pages at 10% to avoid I/O stalls during heavy writes."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'vm.dirty_ratio' '10' | tee /etc/sysctl.d/99-supertweaker-dirty-ratio.conf >/dev/null && sysctl -w vm.dirty_ratio=10",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-dirty-ratio.conf && sysctl --system",
+    "status": "sysctl -n vm.dirty_ratio",
+    "status_expected": "10",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_sysctl_dirty_bg_ratio_5",
+    "category": "sysctl_kernel",
+    "name": {
+      "ru": "Начинать фоновый сброс диска при 5% (dirty_background_ratio)",
+      "en": "Set vm.dirty_background_ratio to 5%"
+    },
+    "description": {
+      "ru": "Запускает плавную фоновую запись «грязных» страниц на диск раньше, снижая лаги.",
+      "en": "Starts background writeback earlier at 5% dirty RAM for smoother disk I/O."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'vm.dirty_background_ratio' '5' | tee /etc/sysctl.d/99-supertweaker-dirty-bg-ratio.conf >/dev/null && sysctl -w vm.dirty_background_ratio=5",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-dirty-bg-ratio.conf && sysctl --system",
+    "status": "sysctl -n vm.dirty_background_ratio",
+    "status_expected": "5",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_sysctl_inotify_max_watches",
+    "category": "sysctl_kernel",
+    "name": {
+      "ru": "Увеличить лимит inotify watchers до 524288",
+      "en": "Increase fs.inotify.max_user_watches to 524288"
+    },
+    "description": {
+      "ru": "Решает ошибки ENOSPC в VS Code, Webpack, Vite и IDE при отслеживании больших проектов.",
+      "en": "Raises inotify file watcher limit to 524288 for IDEs, Vite, Webpack, and dev tools."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'fs.inotify.max_user_watches' '524288' | tee /etc/sysctl.d/99-supertweaker-inotify-watches.conf >/dev/null && sysctl -w fs.inotify.max_user_watches=524288",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-inotify-watches.conf && sysctl --system",
+    "status": "sysctl -n fs.inotify.max_user_watches",
+    "status_expected": "524288",
+    "ui_category": "system",
+    "presets": [
+      "safe",
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_sysctl_inotify_max_instances",
+    "category": "sysctl_kernel",
+    "name": {
+      "ru": "Увеличить лимит inotify instances до 1024",
+      "en": "Increase fs.inotify.max_user_instances to 1024"
+    },
+    "description": {
+      "ru": "Увеличивает максимальное число экземпляров inotify на пользователя для контейнеров и IDE.",
+      "en": "Increases per-user inotify instance limit to 1024 for development and containers."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'fs.inotify.max_user_instances' '1024' | tee /etc/sysctl.d/99-supertweaker-inotify-instances.conf >/dev/null && sysctl -w fs.inotify.max_user_instances=1024",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-inotify-instances.conf && sysctl --system",
+    "status": "sysctl -n fs.inotify.max_user_instances",
+    "status_expected": "1024",
+    "ui_category": "system",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_sysctl_max_map_count_gaming",
+    "category": "sysctl_kernel",
+    "name": {
+      "ru": "Увеличить vm.max_map_count до 1048576 (игры/Proton)",
+      "en": "Set vm.max_map_count to 1048576 (Steam/Proton)"
+    },
+    "description": {
+      "ru": "Предотвращает вылеты требовательных игр в Steam Proton/Wine и баз данных (Elasticsearch).",
+      "en": "Increases memory map areas to 1048576 as recommended by SteamOS/Proton for modern games."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'vm.max_map_count' '1048576' | tee /etc/sysctl.d/99-supertweaker-max-map-count.conf >/dev/null && sysctl -w vm.max_map_count=1048576",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-max-map-count.conf && sysctl --system",
+    "status": "sysctl -n vm.max_map_count",
+    "status_expected": "1048576",
+    "ui_category": "system",
+    "presets": [
+      "gaming"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_sysctl_nmi_watchdog_off",
+    "category": "sysctl_kernel",
+    "name": {
+      "ru": "Отключить аппаратный NMI Watchdog",
+      "en": "Disable kernel NMI watchdog"
+    },
+    "description": {
+      "ru": "Освобождает аппаратный счётчик производительности и немного снижает энергопотребление.",
+      "en": "Disables the kernel NMI watchdog to reduce periodic interrupts and save battery."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'kernel.nmi_watchdog' '0' | tee /etc/sysctl.d/99-supertweaker-nmi-watchdog.conf >/dev/null && sysctl -w kernel.nmi_watchdog=0",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-nmi-watchdog.conf && sysctl --system",
+    "status": "sysctl -n kernel.nmi_watchdog",
+    "status_expected": "0",
+    "ui_category": "system",
+    "presets": [
+      "gaming"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_sysctl_sysrq_enable_safe",
+    "category": "sysctl_kernel",
+    "name": {
+      "ru": "Включить безопасные клавиши Magic SysRq (176)",
+      "en": "Enable safe Magic SysRq keys (176)"
+    },
+    "description": {
+      "ru": "Разрешает безопасную экстренную синхронизацию дисков и перезагрузку (REISUB) при зависании.",
+      "en": "Enables safe Magic SysRq functions (sync, remount read-only, reboot) via bitmask 176."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'kernel.sysrq' '176' | tee /etc/sysctl.d/99-supertweaker-sysrq-safe.conf >/dev/null && sysctl -w kernel.sysrq=176",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-sysrq-safe.conf && sysctl --system",
+    "status": "sysctl -n kernel.sysrq",
+    "status_expected": "176",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_sysctl_dmesg_restrict",
+    "category": "sysctl_kernel",
+    "name": {
+      "ru": "Ограничить доступ к логу ядра dmesg (dmesg_restrict=1)",
+      "en": "Restrict kernel dmesg access to privileged users"
+    },
+    "description": {
+      "ru": "Запрещает обычным пользователям читать буфер ядра dmesg (защита от утечки адресов).",
+      "en": "Prevents unprivileged users from reading the kernel dmesg log buffer."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'kernel.dmesg_restrict' '1' | tee /etc/sysctl.d/99-supertweaker-dmesg-restrict.conf >/dev/null && sysctl -w kernel.dmesg_restrict=1",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-dmesg-restrict.conf && sysctl --system",
+    "status": "sysctl -n kernel.dmesg_restrict",
+    "status_expected": "1",
+    "ui_category": "system",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_sysctl_kptr_restrict",
+    "category": "sysctl_kernel",
+    "name": {
+      "ru": "Скрыть указатели ядра в /proc (kptr_restrict=1)",
+      "en": "Hide kernel pointers in /proc (kptr_restrict=1)"
+    },
+    "description": {
+      "ru": "Скрывает адреса символов ядра от непривилегированных процессов для усложнения эксплойтов.",
+      "en": "Masks exposed kernel pointers in /proc from unprivileged users."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'kernel.kptr_restrict' '1' | tee /etc/sysctl.d/99-supertweaker-kptr-restrict.conf >/dev/null && sysctl -w kernel.kptr_restrict=1",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-kptr-restrict.conf && sysctl --system",
+    "status": "sysctl -n kernel.kptr_restrict",
+    "status_expected": "1",
+    "ui_category": "system",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_sysctl_yama_ptrace_scope",
+    "category": "sysctl_kernel",
+    "name": {
+      "ru": "Ограничить ptrace только дочерними процессами (Yama=1)",
+      "en": "Restrict ptrace to child processes (Yama=1)"
+    },
+    "description": {
+      "ru": "Защищает память запущенных приложений от несанкционированного чтения через ptrace.",
+      "en": "Restricts ptrace attachment to direct child processes via Yama LSM."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'kernel.yama.ptrace_scope' '1' | tee /etc/sysctl.d/99-supertweaker-yama-ptrace.conf >/dev/null && sysctl -w kernel.yama.ptrace_scope=1",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-yama-ptrace.conf && sysctl --system",
+    "status": "sysctl -n kernel.yama.ptrace_scope",
+    "status_expected": "1",
+    "ui_category": "system",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_sysctl_unpriv_bpf_disabled",
+    "category": "sysctl_kernel",
+    "name": {
+      "ru": "Запретить непривилегированный eBPF",
+      "en": "Disable unprivileged eBPF syscalls"
+    },
+    "description": {
+      "ru": "Отключает доступ обычных пользователей к системному вызову bpf() для повышения безопасности.",
+      "en": "Blocks unprivileged users from loading eBPF programs into the kernel."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'kernel.unprivileged_bpf_disabled' '1' | tee /etc/sysctl.d/99-supertweaker-unpriv-bpf.conf >/dev/null && sysctl -w kernel.unprivileged_bpf_disabled=1",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-unpriv-bpf.conf && sysctl --system",
+    "status": "sysctl -n kernel.unprivileged_bpf_disabled",
+    "status_expected": "1",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_sysctl_core_uses_pid",
+    "category": "sysctl_kernel",
+    "name": {
+      "ru": "Добавлять PID к именам дампов памяти (core_uses_pid=1)",
+      "en": "Append PID to core dump filenames"
+    },
+    "description": {
+      "ru": "Добавляет идентификатор процесса к имени файла core-дампа, предотвращая перезапись.",
+      "en": "Appends the process PID to generated core dump filenames."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'kernel.core_uses_pid' '1' | tee /etc/sysctl.d/99-supertweaker-core-uses-pid.conf >/dev/null && sysctl -w kernel.core_uses_pid=1",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-core-uses-pid.conf && sysctl --system",
+    "status": "sysctl -n kernel.core_uses_pid",
+    "status_expected": "1",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_net_tcp_bbr",
+    "category": "network",
+    "name": {
+      "ru": "Включить алгоритм контроля перегрузок TCP BBR",
+      "en": "Enable TCP BBR congestion control"
+    },
+    "description": {
+      "ru": "Активирует современный алгоритм Google BBR + fq qdisc для ускорения TCP-соединений.",
+      "en": "Enables TCP BBR congestion control with Fair Queueing (fq) for higher throughput and lower latency."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/sysctl.d && printf '%b' 'net.core.default_qdisc = fq\\nnet.ipv4.tcp_congestion_control = bbr\\n' > /etc/sysctl.d/99-supertweaker-tcp-bbr.conf && sysctl --system",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-tcp-bbr.conf && sysctl --system",
+    "status": "sysctl -n net.ipv4.tcp_congestion_control",
+    "status_expected": "bbr",
+    "ui_category": "network",
+    "presets": [
+      "safe",
+      "gaming"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_net_tcp_fastopen",
+    "category": "network",
+    "name": {
+      "ru": "Включить TCP Fast Open (клиент и сервер)",
+      "en": "Enable TCP Fast Open (client and server)"
+    },
+    "description": {
+      "ru": "Ускоряет повторные TCP-соединения за счёт передачи данных уже в пакете SYN.",
+      "en": "Enables TCP Fast Open (value 3) for faster TCP connection establishment."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'net.ipv4.tcp_fastopen' '3' | tee /etc/sysctl.d/99-supertweaker-tcp-fastopen.conf >/dev/null && sysctl -w net.ipv4.tcp_fastopen=3",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-tcp-fastopen.conf && sysctl --system",
+    "status": "sysctl -n net.ipv4.tcp_fastopen",
+    "status_expected": "3",
+    "ui_category": "network",
+    "presets": [
+      "gaming"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_net_tcp_syncookies",
+    "category": "network",
+    "name": {
+      "ru": "Включить защиту от SYN-флуда (tcp_syncookies=1)",
+      "en": "Enable TCP SYN cookies protection"
+    },
+    "description": {
+      "ru": "Активирует механизм SYN cookies для защиты сетевого стека от SYN-flood атак.",
+      "en": "Enables TCP SYN cookies to protect against SYN flood denial-of-service attacks."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'net.ipv4.tcp_syncookies' '1' | tee /etc/sysctl.d/99-supertweaker-tcp-syncookies.conf >/dev/null && sysctl -w net.ipv4.tcp_syncookies=1",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-tcp-syncookies.conf && sysctl --system",
+    "status": "sysctl -n net.ipv4.tcp_syncookies",
+    "status_expected": "1",
+    "ui_category": "network",
+    "presets": [
+      "safe",
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_net_tcp_mtu_probing",
+    "category": "network",
+    "name": {
+      "ru": "Включить TCP MTU Probing (tcp_mtu_probing=1)",
+      "en": "Enable TCP Path MTU Probing"
+    },
+    "description": {
+      "ru": "Помогает избежать зависаний соединений через VPN и провайдеров с нестандартным MTU.",
+      "en": "Enables TCP MTU probing to recover from Path MTU black holes on VPNs and tunnels."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'net.ipv4.tcp_mtu_probing' '1' | tee /etc/sysctl.d/99-supertweaker-tcp-mtu-probing.conf >/dev/null && sysctl -w net.ipv4.tcp_mtu_probing=1",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-tcp-mtu-probing.conf && sysctl --system",
+    "status": "sysctl -n net.ipv4.tcp_mtu_probing",
+    "status_expected": "1",
+    "ui_category": "network",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_net_rp_filter_strict",
+    "category": "network",
+    "name": {
+      "ru": "Включить строгую проверку обратного пути (rp_filter=1)",
+      "en": "Enable strict Reverse Path Filtering (rp_filter=1)"
+    },
+    "description": {
+      "ru": "Отбрасывает пакеты с поддельными исходными IP-адресами (защита от IP-спуфинга).",
+      "en": "Enables strict reverse path filtering to drop spoofed source IP packets."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'net.ipv4.conf.all.rp_filter' '1' | tee /etc/sysctl.d/99-supertweaker-rp-filter.conf >/dev/null && sysctl -w net.ipv4.conf.all.rp_filter=1",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-rp-filter.conf && sysctl --system",
+    "status": "sysctl -n net.ipv4.conf.all.rp_filter",
+    "status_expected": "1",
+    "ui_category": "network",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_net_disable_icmp_redirects",
+    "category": "network",
+    "name": {
+      "ru": "Запретить приём ICMP Redirects",
+      "en": "Ignore incoming ICMP redirects"
+    },
+    "description": {
+      "ru": "Блокирует изменение таблицы маршрутизации по входящим пакетам ICMP Redirect.",
+      "en": "Ignores ICMP redirect packets to prevent route hijacking attacks."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'net.ipv4.conf.all.accept_redirects' '0' | tee /etc/sysctl.d/99-supertweaker-no-icmp-redirects.conf >/dev/null && sysctl -w net.ipv4.conf.all.accept_redirects=0",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-no-icmp-redirects.conf && sysctl --system",
+    "status": "sysctl -n net.ipv4.conf.all.accept_redirects",
+    "status_expected": "0",
+    "ui_category": "network",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_net_disable_source_route",
+    "category": "network",
+    "name": {
+      "ru": "Запретить пакеты с маршрутизацией от источника",
+      "en": "Disable IPv4 source-routed packets"
+    },
+    "description": {
+      "ru": "Отключает приём пакетов с опцией IP source routing для защиты сети.",
+      "en": "Drops IPv4 packets carrying source routing headers."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'net.ipv4.conf.all.accept_source_route' '0' | tee /etc/sysctl.d/99-supertweaker-no-source-route.conf >/dev/null && sysctl -w net.ipv4.conf.all.accept_source_route=0",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-no-source-route.conf && sysctl --system",
+    "status": "sysctl -n net.ipv4.conf.all.accept_source_route",
+    "status_expected": "0",
+    "ui_category": "network",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_net_rmem_max_16m",
+    "category": "network",
+    "name": {
+      "ru": "Увеличить буфер приёма сокетов до 16 МБ (rmem_max)",
+      "en": "Increase max socket receive buffer to 16 MB"
+    },
+    "description": {
+      "ru": "Повышает пропускную способность на гигабитных каналах и сетях с высоким пингом.",
+      "en": "Raises net.core.rmem_max to 16 MB for high-bandwidth / high-BDP network transfers."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'net.core.rmem_max' '16777216' | tee /etc/sysctl.d/99-supertweaker-rmem-max.conf >/dev/null && sysctl -w net.core.rmem_max=16777216",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-rmem-max.conf && sysctl --system",
+    "status": "sysctl -n net.core.rmem_max",
+    "status_expected": "16777216",
+    "ui_category": "network",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_net_wmem_max_16m",
+    "category": "network",
+    "name": {
+      "ru": "Увеличить буфер отправки сокетов до 16 МБ (wmem_max)",
+      "en": "Increase max socket send buffer to 16 MB"
+    },
+    "description": {
+      "ru": "Увеличивает максимальный буфер исходящих данных сетевых сокетов до 16 МБ.",
+      "en": "Raises net.core.wmem_max to 16 MB for faster high-speed uploads."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'net.core.wmem_max' '16777216' | tee /etc/sysctl.d/99-supertweaker-wmem-max.conf >/dev/null && sysctl -w net.core.wmem_max=16777216",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-wmem-max.conf && sysctl --system",
+    "status": "sysctl -n net.core.wmem_max",
+    "status_expected": "16777216",
+    "ui_category": "network",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_net_somaxconn_4096",
+    "category": "network",
+    "name": {
+      "ru": "Увеличить очередь входящих соединений (somaxconn=4096)",
+      "en": "Increase net.core.somaxconn to 4096"
+    },
+    "description": {
+      "ru": "Расширяет очередь ожидающих TCP-подключений для локальных серверов и контейнеров.",
+      "en": "Increases the maximum listen socket backlog to 4096 for local servers."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'net.core.somaxconn' '4096' | tee /etc/sysctl.d/99-supertweaker-somaxconn.conf >/dev/null && sysctl -w net.core.somaxconn=4096",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-somaxconn.conf && sysctl --system",
+    "status": "sysctl -n net.core.somaxconn",
+    "status_expected": "4096",
+    "ui_category": "network",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_net_nm_wifi_powersave_off",
+    "category": "network",
+    "name": {
+      "ru": "Отключить энергосбережение Wi-Fi в NetworkManager",
+      "en": "Disable Wi-Fi power saving in NetworkManager"
+    },
+    "description": {
+      "ru": "Устраняет обрывы и скачки пинга Wi-Fi за счёт отключения режима энергосбережения адаптера.",
+      "en": "Disables Wi-Fi power saving via NetworkManager drop-in to fix latency spikes and drops."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/NetworkManager/conf.d && printf '%b' '[connection]\\nwifi.powersave = 2\\n' > /etc/NetworkManager/conf.d/99-supertweaker-wifi-powersave.conf && systemctl reload NetworkManager || true",
+    "restore": "rm -f /etc/NetworkManager/conf.d/99-supertweaker-wifi-powersave.conf && systemctl reload NetworkManager || true",
+    "status": "grep -h 'wifi.powersave' /etc/NetworkManager/conf.d/99-supertweaker-wifi-powersave.conf",
+    "status_expected": "wifi.powersave = 2",
+    "ui_category": "network",
+    "presets": [
+      "gaming"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_power_cpu_governor_performance",
+    "category": "power",
+    "name": {
+      "ru": "Переключить регулятор CPU в режим performance",
+      "en": "Set CPU frequency governor to performance"
+    },
+    "description": {
+      "ru": "Фиксирует регулятор частот процессора в режиме максимальной производительности.",
+      "en": "Switches the CPU frequency scaling governor to performance for lowest latency."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "for g in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do echo performance > \"$g\"; done",
+    "restore": "for g in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do echo schedutil > \"$g\" 2>/dev/null || echo powersave > \"$g\"; done",
+    "status": "cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor",
+    "status_expected": "performance",
+    "ui_category": "power",
+    "presets": [
+      "gaming"
+    ],
+    "conflicts_with": [
+      "linux_power_cpu_governor_powersave"
+    ],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_power_cpu_governor_powersave",
+    "category": "power",
+    "name": {
+      "ru": "Переключить регулятор CPU в режим powersave",
+      "en": "Set CPU frequency governor to powersave"
+    },
+    "description": {
+      "ru": "Снижает энергопотребление и нагрев ноутбука за счёт профиля powersave.",
+      "en": "Switches the CPU frequency scaling governor to powersave to maximize battery life."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "for g in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do echo powersave > \"$g\"; done",
+    "restore": "for g in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do echo schedutil > \"$g\" 2>/dev/null || echo performance > \"$g\"; done",
+    "status": "cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor",
+    "status_expected": "powersave",
+    "ui_category": "power",
+    "presets": [],
+    "conflicts_with": [
+      "linux_power_cpu_governor_performance"
+    ],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_power_gnome_power_button_suspend",
+    "category": "power",
+    "name": {
+      "ru": "Кнопка питания переводит ПК в сон (GNOME)",
+      "en": "Set power button action to suspend (GNOME)"
+    },
+    "description": {
+      "ru": "Назначает режим сна на нажатие аппаратной кнопки питания в GNOME.",
+      "en": "Configures the hardware power button to suspend the machine in GNOME."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.settings-daemon.plugins.power power-button-action 'suspend'",
+    "restore": "gsettings reset org.gnome.settings-daemon.plugins.power power-button-action",
+    "status": "gsettings get org.gnome.settings-daemon.plugins.power power-button-action",
+    "status_expected": "'suspend'",
+    "ui_category": "power",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_power_gnome_sleep_ac_off",
+    "category": "power",
+    "name": {
+      "ru": "Отключить автосон при питании от сети (GNOME)",
+      "en": "Disable automatic suspend on AC power (GNOME)"
+    },
+    "description": {
+      "ru": "Запрещает GNOME автоматически усыплять компьютер при подключённом питании от сети.",
+      "en": "Prevents GNOME from automatically suspending while plugged into AC power."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'",
+    "restore": "gsettings reset org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type",
+    "status": "gsettings get org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type",
+    "status_expected": "'nothing'",
+    "ui_category": "power",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_power_gnome_dim_idle_off",
+    "category": "power",
+    "name": {
+      "ru": "Отключить затемнение экрана при бездействии (GNOME)",
+      "en": "Disable screen dimming on idle (GNOME)"
+    },
+    "description": {
+      "ru": "Отключает автоматическое снижение яркости экрана через несколько секунд простоя.",
+      "en": "Disables automatic screen dimming when idle in GNOME."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.settings-daemon.plugins.power idle-dim false",
+    "restore": "gsettings reset org.gnome.settings-daemon.plugins.power idle-dim",
+    "status": "gsettings get org.gnome.settings-daemon.plugins.power idle-dim",
+    "status_expected": "false",
+    "ui_category": "power",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_power_logind_lid_ignore_docked",
+    "category": "power",
+    "name": {
+      "ru": "Не засыпать при закрытии крышки с внешним монитором",
+      "en": "Ignore laptop lid close when docked/external monitor attached"
+    },
+    "description": {
+      "ru": "Позволяет работать с ноутбуком в закрытом состоянии при подключённом внешнем дисплее.",
+      "en": "Configures systemd-logind to ignore lid close events when docked or using an external display."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/systemd/logind.conf.d && printf '%b' '[Login]\\nHandleLidSwitchDocked=ignore\\n' > /etc/systemd/logind.conf.d/99-supertweaker-lid-docked.conf && systemctl kill -s HUP systemd-logind",
+    "restore": "rm -f /etc/systemd/logind.conf.d/99-supertweaker-lid-docked.conf && systemctl kill -s HUP systemd-logind",
+    "status": "grep -h '^HandleLidSwitchDocked=' /etc/systemd/logind.conf.d/99-supertweaker-lid-docked.conf",
+    "status_expected": "HandleLidSwitchDocked=ignore",
+    "ui_category": "power",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_power_usb_autosuspend_disable",
+    "category": "power",
+    "name": {
+      "ru": "Отключить автозасыпание USB-устройств (udev)",
+      "en": "Disable USB autosuspend via udev rule"
+    },
+    "description": {
+      "ru": "Предотвращает засыпание и залипание USB-клавиатур, мышей и ЦАП через правило udev.",
+      "en": "Prevents USB peripherals from entering autosuspend via an isolated udev rule."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/udev/rules.d && printf '%b' 'ACTION==\"add\", SUBSYSTEM==\"usb\", TEST==\"power/control\", ATTR{power/control}=\"on\"\\n' > /etc/udev/rules.d/99-supertweaker-usb-no-autosuspend.rules && udevadm control --reload-rules && udevadm trigger --subsystem-match=usb",
+    "restore": "rm -f /etc/udev/rules.d/99-supertweaker-usb-no-autosuspend.rules && udevadm control --reload-rules && udevadm trigger --subsystem-match=usb",
+    "status": "test -f /etc/udev/rules.d/99-supertweaker-usb-no-autosuspend.rules && echo enabled",
+    "status_expected": "enabled",
+    "ui_category": "power",
+    "presets": [
+      "gaming"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_power_enable_zswap",
+    "category": "power",
+    "name": {
+      "ru": "Включить сжатие страниц zswap в ОЗУ",
+      "en": "Enable kernel zswap compressed RAM cache"
+    },
+    "description": {
+      "ru": "Активирует сжатый кэш zswap в оперативной памяти для снижения записи в swap-файл.",
+      "en": "Enables the kernel zswap compressed cache in RAM before paging to disk swap."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "echo 1 > /sys/module/zswap/parameters/enabled",
+    "restore": "echo 0 > /sys/module/zswap/parameters/enabled",
+    "status": "cat /sys/module/zswap/parameters/enabled",
+    "status_expected": "Y",
+    "ui_category": "power",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_fs_io_scheduler_none_nvme",
+    "category": "filesystem_io",
+    "name": {
+      "ru": "Планировщик I/O 'none' для NVMe-накопителей",
+      "en": "Set I/O scheduler to 'none' for NVMe drives"
+    },
+    "description": {
+      "ru": "Устанавливает минимальный оверхед планировщика ввода-вывода (none) для NVMe SSD.",
+      "en": "Assigns the low-overhead 'none' I/O scheduler to NVMe drives via udev."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/udev/rules.d && printf '%b' 'ACTION==\"add|change\", KERNEL==\"nvme[0-9]n[0-9]\", ATTR{queue/scheduler}=\"none\"\\n' > /etc/udev/rules.d/99-supertweaker-nvme-scheduler.rules && udevadm control --reload-rules && udevadm trigger --subsystem-match=block",
+    "restore": "rm -f /etc/udev/rules.d/99-supertweaker-nvme-scheduler.rules && udevadm control --reload-rules && udevadm trigger --subsystem-match=block",
+    "status": "test -f /etc/udev/rules.d/99-supertweaker-nvme-scheduler.rules && echo enabled",
+    "status_expected": "enabled",
+    "ui_category": "system",
+    "presets": [
+      "gaming"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_fs_io_scheduler_mq_deadline_ssd",
+    "category": "filesystem_io",
+    "name": {
+      "ru": "Планировщик I/O 'mq-deadline' для SATA SSD",
+      "en": "Set I/O scheduler to 'mq-deadline' for SATA SSDs"
+    },
+    "description": {
+      "ru": "Назначает оптимальный планировщик mq-deadline для твердотельных дисков SATA.",
+      "en": "Assigns the mq-deadline I/O scheduler to non-rotational SATA/SCSI SSDs via udev."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/udev/rules.d && printf '%b' 'ACTION==\"add|change\", KERNEL==\"sd[a-z]\", ATTR{queue/rotational}==\"0\", ATTR{queue/scheduler}=\"mq-deadline\"\\n' > /etc/udev/rules.d/99-supertweaker-ssd-scheduler.rules && udevadm control --reload-rules && udevadm trigger --subsystem-match=block",
+    "restore": "rm -f /etc/udev/rules.d/99-supertweaker-ssd-scheduler.rules && udevadm control --reload-rules && udevadm trigger --subsystem-match=block",
+    "status": "test -f /etc/udev/rules.d/99-supertweaker-ssd-scheduler.rules && echo enabled",
+    "status_expected": "enabled",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_fs_io_scheduler_bfq_hdd",
+    "category": "filesystem_io",
+    "name": {
+      "ru": "Планировщик I/O 'bfq' для жёстких дисков (HDD)",
+      "en": "Set I/O scheduler to 'bfq' for rotational HDDs"
+    },
+    "description": {
+      "ru": "Улучшает интерактивную отзывчивость систем на механических HDD с помощью BFQ.",
+      "en": "Assigns the BFQ I/O scheduler to rotational HDDs for smoother desktop responsiveness."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/udev/rules.d && printf '%b' 'ACTION==\"add|change\", KERNEL==\"sd[a-z]\", ATTR{queue/rotational}==\"1\", ATTR{queue/scheduler}=\"bfq\"\\n' > /etc/udev/rules.d/99-supertweaker-hdd-scheduler.rules && udevadm control --reload-rules && udevadm trigger --subsystem-match=block",
+    "restore": "rm -f /etc/udev/rules.d/99-supertweaker-hdd-scheduler.rules && udevadm control --reload-rules && udevadm trigger --subsystem-match=block",
+    "status": "test -f /etc/udev/rules.d/99-supertweaker-hdd-scheduler.rules && echo enabled",
+    "status_expected": "enabled",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_fs_protected_hardlinks",
+    "category": "filesystem_io",
+    "name": {
+      "ru": "Включить защиту жёстких ссылок (fs.protected_hardlinks=1)",
+      "en": "Enable protected hardlinks"
+    },
+    "description": {
+      "ru": "Предотвращает создание жёстких ссылок на файлы, которыми пользователь не владеет.",
+      "en": "Prevents users from creating hardlinks to files they do not own or cannot read/write."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'fs.protected_hardlinks' '1' | tee /etc/sysctl.d/99-supertweaker-protected-hardlinks.conf >/dev/null && sysctl -w fs.protected_hardlinks=1",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-protected-hardlinks.conf && sysctl --system",
+    "status": "sysctl -n fs.protected_hardlinks",
+    "status_expected": "1",
+    "ui_category": "system",
+    "presets": [
+      "safe"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_fs_protected_symlinks",
+    "category": "filesystem_io",
+    "name": {
+      "ru": "Включить защиту символических ссылок (fs.protected_symlinks=1)",
+      "en": "Enable protected symlinks"
+    },
+    "description": {
+      "ru": "Защищает от атак подмены симлинков в общих каталогах вроде /tmp.",
+      "en": "Prevents following untrusted symlinks inside world-writable sticky directories like /tmp."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'fs.protected_symlinks' '1' | tee /etc/sysctl.d/99-supertweaker-protected-symlinks.conf >/dev/null && sysctl -w fs.protected_symlinks=1",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-protected-symlinks.conf && sysctl --system",
+    "status": "sysctl -n fs.protected_symlinks",
+    "status_expected": "1",
+    "ui_category": "system",
+    "presets": [
+      "safe"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_fs_file_max_2m",
+    "category": "filesystem_io",
+    "name": {
+      "ru": "Увеличить системный лимит открытых файлов (fs.file-max)",
+      "en": "Increase system-wide max open files to 2097152"
+    },
+    "description": {
+      "ru": "Повышает общесистемный лимит файловых дескрипторов для высоконагруженных рабочих нагрузок.",
+      "en": "Raises the kernel-wide file descriptor limit (fs.file-max) to 2,097,152."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'fs.file-max' '2097152' | tee /etc/sysctl.d/99-supertweaker-file-max.conf >/dev/null && sysctl -w fs.file-max=2097152",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-file-max.conf && sysctl --system",
+    "status": "sysctl -n fs.file-max",
+    "status_expected": "2097152",
+    "ui_category": "system",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_fs_aio_max_nr",
+    "category": "filesystem_io",
+    "name": {
+      "ru": "Увеличить лимит асинхронного I/O (fs.aio-max-nr)",
+      "en": "Increase async I/O request limit (fs.aio-max-nr)"
+    },
+    "description": {
+      "ru": "Повышает лимит одновременных AIO-запросов до 1048576 (полезно для БД и виртуализации).",
+      "en": "Increases maximum concurrent asynchronous I/O requests to 1048576."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "printf '%s = %s\\n' 'fs.aio-max-nr' '1048576' | tee /etc/sysctl.d/99-supertweaker-aio-max-nr.conf >/dev/null && sysctl -w fs.aio-max-nr=1048576",
+    "restore": "rm -f /etc/sysctl.d/99-supertweaker-aio-max-nr.conf && sysctl --system",
+    "status": "sysctl -n fs.aio-max-nr",
+    "status_expected": "1048576",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_fs_tmpfs_clean_tmp_policy",
+    "category": "filesystem_io",
+    "name": {
+      "ru": "Автоочистка файлов в /tmp старше 7 дней (tmpfiles.d)",
+      "en": "Auto-clean /tmp files older than 7 days"
+    },
+    "description": {
+      "ru": "Создаёт правило systemd-tmpfiles для автоматического удаления старых временных файлов.",
+      "en": "Adds a systemd-tmpfiles policy to automatically purge files in /tmp older than 7 days."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/tmpfiles.d && printf '%b' 'd /tmp 1777 root root 7d\\n' > /etc/tmpfiles.d/99-supertweaker-tmp-age.conf && systemd-tmpfiles --clean /etc/tmpfiles.d/99-supertweaker-tmp-age.conf",
+    "restore": "rm -f /etc/tmpfiles.d/99-supertweaker-tmp-age.conf && true",
+    "status": "grep -h '^d /tmp ' /etc/tmpfiles.d/99-supertweaker-tmp-age.conf",
+    "status_expected": "d /tmp 1777 root root 7d",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_priv_gnome_disable_recent_files",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Отключить историю недавних файлов в GNOME",
+      "en": "Disable recent files history in GNOME"
+    },
+    "description": {
+      "ru": "Запрещает GNOME сохранять список недавно открытых документов.",
+      "en": "Stops GNOME from recording recently opened files."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.privacy remember-recent-files false",
+    "restore": "gsettings reset org.gnome.desktop.privacy remember-recent-files",
+    "status": "gsettings get org.gnome.desktop.privacy remember-recent-files",
+    "status_expected": "false",
+    "ui_category": "privacy",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_priv_gnome_disable_app_usage",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Отключить отслеживание частоты запуска приложений (GNOME)",
+      "en": "Disable app usage tracking in GNOME"
+    },
+    "description": {
+      "ru": "Отключает локальный учёт наиболее часто запускаемых программ в GNOME.",
+      "en": "Disables GNOME tracking of application launch frequency."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.privacy remember-app-usage false",
+    "restore": "gsettings reset org.gnome.desktop.privacy remember-app-usage",
+    "status": "gsettings get org.gnome.desktop.privacy remember-app-usage",
+    "status_expected": "false",
+    "ui_category": "privacy",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_priv_gnome_disable_problem_reports",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Отключить отправку отчётов о технических проблемах (GNOME)",
+      "en": "Disable GNOME technical problem reporting"
+    },
+    "description": {
+      "ru": "Отключает автоматическую отправку отчётов о сбоях в настройках приватности GNOME.",
+      "en": "Turns off automatic technical problem reporting in GNOME privacy settings."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.privacy report-technical-problems false",
+    "restore": "gsettings reset org.gnome.desktop.privacy report-technical-problems",
+    "status": "gsettings get org.gnome.desktop.privacy report-technical-problems",
+    "status_expected": "false",
+    "ui_category": "privacy",
+    "presets": [
+      "safe",
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_priv_gnome_disable_location",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Отключить службы геолокации в GNOME",
+      "en": "Disable GNOME Location Services"
+    },
+    "description": {
+      "ru": "Отключает системный доступ приложений к определению местоположения.",
+      "en": "Globally disables Location Services in GNOME."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.system.location enabled false",
+    "restore": "gsettings reset org.gnome.system.location enabled",
+    "status": "gsettings get org.gnome.system.location enabled",
+    "status_expected": "false",
+    "ui_category": "privacy",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_priv_gnome_auto_remove_trash",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Автоматически очищать старые файлы в Корзине (GNOME)",
+      "en": "Automatically purge old Trash files in GNOME"
+    },
+    "description": {
+      "ru": "Включает автоматическое удаление файлов из Корзины по истечении срока хранения.",
+      "en": "Enables automatic removal of old files from Trash in GNOME."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.privacy remove-old-trash-files true",
+    "restore": "gsettings reset org.gnome.desktop.privacy remove-old-trash-files",
+    "status": "gsettings get org.gnome.desktop.privacy remove-old-trash-files",
+    "status_expected": "true",
+    "ui_category": "privacy",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_priv_gnome_auto_remove_temp",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Автоматически удалять старые временные файлы (GNOME)",
+      "en": "Automatically remove old temporary files in GNOME"
+    },
+    "description": {
+      "ru": "Включает фоновую очистку старых временных файлов средствами GNOME.",
+      "en": "Enables GNOME automatic cleanup of old temporary files."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.privacy remove-old-temp-files true",
+    "restore": "gsettings reset org.gnome.desktop.privacy remove-old-temp-files",
+    "status": "gsettings get org.gnome.desktop.privacy remove-old-temp-files",
+    "status_expected": "true",
+    "ui_category": "privacy",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_priv_nm_randomize_mac_scan",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Рандомизация MAC-адреса при поиске Wi-Fi",
+      "en": "Enable Wi-Fi MAC address randomization during scanning"
+    },
+    "description": {
+      "ru": "Скрывает реальный MAC-адрес Wi-Fi адаптера при сканировании доступных сетей.",
+      "en": "Randomizes the Wi-Fi MAC address while scanning for networks via NetworkManager."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/NetworkManager/conf.d && printf '%b' '[device]\\nwifi.scan-rand-mac-address=yes\\n' > /etc/NetworkManager/conf.d/99-supertweaker-mac-rand.conf && systemctl reload NetworkManager || true",
+    "restore": "rm -f /etc/NetworkManager/conf.d/99-supertweaker-mac-rand.conf && systemctl reload NetworkManager || true",
+    "status": "grep -h 'wifi.scan-rand-mac-address' /etc/NetworkManager/conf.d/99-supertweaker-mac-rand.conf",
+    "status_expected": "wifi.scan-rand-mac-address=yes",
+    "ui_category": "privacy",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_priv_disable_core_dumps_limits",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Отключить создание core-дампов для безопасности (limits.d)",
+      "en": "Disable core dumps via PAM limits.d"
+    },
+    "description": {
+      "ru": "Предотвращает сохранение дампов памяти приложений (с возможными паролями/ключами) на диск.",
+      "en": "Prevents processes from writing memory core dumps to disk via limits.d."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/security/limits.d && printf '%b' '* hard core 0\\n' > /etc/security/limits.d/99-supertweaker-nocore.conf",
+    "restore": "rm -f /etc/security/limits.d/99-supertweaker-nocore.conf",
+    "status": "grep -h 'hard core 0' /etc/security/limits.d/99-supertweaker-nocore.conf",
+    "status_expected": "* hard core 0",
+    "ui_category": "privacy",
+    "presets": [
+      "privacy"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_priv_ufw_enable",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Включить брандмауэр UFW (запрет входящих по умолчанию)",
+      "en": "Enable UFW firewall (deny incoming by default)"
+    },
+    "description": {
+      "ru": "Активирует брандмауэр UFW с блокировкой всех неразрешённых входящих подключений.",
+      "en": "Enables the UFW firewall with default-deny policy for incoming connections."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "ufw default deny incoming && ufw default allow outgoing && ufw --force enable",
+    "restore": "ufw disable",
+    "status": "ufw status",
+    "status_expected": "Status: active",
+    "ui_category": "privacy",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_priv_ssh_disable_root_login",
+    "category": "privacy_security",
+    "name": {
+      "ru": "Запретить вход по SSH под пользователем root",
+      "en": "Disable SSH root login via sshd_config.d"
+    },
+    "description": {
+      "ru": "Запрещает прямой вход root по SSH через изолированный drop-in файл sshd_config.d.",
+      "en": "Disables direct root SSH login via an isolated sshd_config.d drop-in."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/ssh/sshd_config.d && printf '%b' 'PermitRootLogin no\\n' > /etc/ssh/sshd_config.d/99-supertweaker-no-root.conf && systemctl reload sshd 2>/dev/null || systemctl reload ssh 2>/dev/null || true",
+    "restore": "rm -f /etc/ssh/sshd_config.d/99-supertweaker-no-root.conf && systemctl reload sshd 2>/dev/null || systemctl reload ssh 2>/dev/null || true",
+    "status": "grep -h '^PermitRootLogin no' /etc/ssh/sshd_config.d/99-supertweaker-no-root.conf",
+    "status_expected": "PermitRootLogin no",
+    "ui_category": "privacy",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_dev_git_default_branch_main",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Ветка Git по умолчанию — main",
+      "en": "Set Git default initial branch to main"
+    },
+    "description": {
+      "ru": "Настраивает git init на создание основной ветки main по умолчанию.",
+      "en": "Configures Git globally to name the default initial branch 'main'."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "git config --global init.defaultBranch main",
+    "restore": "git config --global --unset init.defaultBranch",
+    "status": "git config --global --get init.defaultBranch",
+    "status_expected": "main",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_dev_git_pull_rebase",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Использовать rebase при git pull",
+      "en": "Enable git pull --rebase by default"
+    },
+    "description": {
+      "ru": "Поддерживает линейную историю коммитов без лишних merge-коммитов при git pull.",
+      "en": "Configures Git globally to rebase local commits on top of upstream changes during git pull."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "git config --global pull.rebase true",
+    "restore": "git config --global --unset pull.rebase",
+    "status": "git config --global --get pull.rebase",
+    "status_expected": "true",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_dev_git_rerere_enable",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Включить запоминание решений конфликтов Git (rerere)",
+      "en": "Enable Git rerere conflict resolution cache"
+    },
+    "description": {
+      "ru": "Автоматически повторно применяет ранее решённые конфликты слияния в Git.",
+      "en": "Enables Git Reuse Recorded Resolution (rerere) to remember conflict resolutions."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "git config --global rerere.enabled true",
+    "restore": "git config --global --unset rerere.enabled",
+    "status": "git config --global --get rerere.enabled",
+    "status_expected": "true",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_dev_git_fetch_prune",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Автоматически удалять устаревшие remote-ветки (fetch.prune)",
+      "en": "Enable automatic Git fetch --prune"
+    },
+    "description": {
+      "ru": "Очищает локальные ссылки на удалённые ветки, которых больше нет на сервере.",
+      "en": "Automatically prunes deleted remote-tracking branches on git fetch."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "git config --global fetch.prune true",
+    "restore": "git config --global --unset fetch.prune",
+    "status": "git config --global --get fetch.prune",
+    "status_expected": "true",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_dev_git_diff_histogram",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Улучшенный алгоритм diff в Git (histogram)",
+      "en": "Use histogram diff algorithm in Git"
+    },
+    "description": {
+      "ru": "Делает вывод git diff более читаемым при рефакторинге блоков кода.",
+      "en": "Sets Git's diff algorithm to histogram for cleaner, more readable diffs."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "git config --global diff.algorithm histogram",
+    "restore": "git config --global --unset diff.algorithm",
+    "status": "git config --global --get diff.algorithm",
+    "status_expected": "histogram",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_dev_git_merge_zdiff3",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Показывать базовую версию в конфликтах Git (zdiff3)",
+      "en": "Use zdiff3 conflict style in Git"
+    },
+    "description": {
+      "ru": "Отображает общего предка в маркерах конфликта слияния, упрощая разбор.",
+      "en": "Configures Git merge conflict markers to zdiff3 showing common ancestor context."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "git config --global merge.conflictStyle zdiff3",
+    "restore": "git config --global --unset merge.conflictStyle",
+    "status": "git config --global --get merge.conflictStyle",
+    "status_expected": "zdiff3",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_dev_git_autocrlf_input",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Нормализация окончаний строк LF в Git (autocrlf=input)",
+      "en": "Normalize line endings to LF in Git (autocrlf=input)"
+    },
+    "description": {
+      "ru": "Автоматически преобразует CRLF в LF при коммите в Linux-репозиториях.",
+      "en": "Configures Git core.autocrlf=input to keep LF line endings in repositories."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "git config --global core.autocrlf input",
+    "restore": "git config --global --unset core.autocrlf",
+    "status": "git config --global --get core.autocrlf",
+    "status_expected": "input",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_dev_limits_nofile_65536",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Увеличить лимит открытых файлов процесса до 65536 (nofile)",
+      "en": "Increase per-process open file limit to 65536"
+    },
+    "description": {
+      "ru": "Предотвращает ошибку 'Too many open files' в Node.js, Rust, Docker и IDE.",
+      "en": "Raises the soft/hard nofile limit to 65536 via /etc/security/limits.d/."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/security/limits.d && printf '%b' '* soft nofile 65536\\n* hard nofile 524288\\n' > /etc/security/limits.d/99-supertweaker-nofile.conf",
+    "restore": "rm -f /etc/security/limits.d/99-supertweaker-nofile.conf",
+    "status": "grep -h 'soft nofile 65536' /etc/security/limits.d/99-supertweaker-nofile.conf",
+    "status_expected": "* soft nofile 65536",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_dev_disable_audible_bell",
+    "category": "dev_terminal",
+    "name": {
+      "ru": "Отключить звуковой сигнал терминала/окон (audible-bell)",
+      "en": "Disable desktop audible bell"
+    },
+    "description": {
+      "ru": "Отключает раздражающий звуковой сигнал (beep) при ошибках в терминале и окнах GNOME.",
+      "en": "Disables the system audible bell beep in GNOME terminals and windows."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.wm.preferences audible-bell false",
+    "restore": "gsettings reset org.gnome.desktop.wm.preferences audible-bell",
+    "status": "gsettings get org.gnome.desktop.wm.preferences audible-bell",
+    "status_expected": "false",
+    "ui_category": "tools",
+    "presets": [
+      "dev"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_audio_gnome_overamplification",
+    "category": "audio_media",
+    "name": {
+      "ru": "Разрешить громкость выше 100% в GNOME",
+      "en": "Allow volume over-amplification (>100%) in GNOME"
+    },
+    "description": {
+      "ru": "Позволяет увеличивать программную громкость звука выше 100% для тихих видео и ноутбуков.",
+      "en": "Enables software volume boost above 100% in GNOME sound settings."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "gnome"
+    ],
+    "apply": "gsettings set org.gnome.desktop.sound allow-volume-above-100-percent true",
+    "restore": "gsettings reset org.gnome.desktop.sound allow-volume-above-100-percent",
+    "status": "gsettings get org.gnome.desktop.sound allow-volume-above-100-percent",
+    "status_expected": "true",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_audio_alsa_disable_powersave",
+    "category": "audio_media",
+    "name": {
+      "ru": "Отключить энергосбережение snd_hda_intel (убрать щелчки)",
+      "en": "Disable Intel HDA audio power saving (fix popping)"
+    },
+    "description": {
+      "ru": "Устраняет щелчки и треск в наушниках/колонках при пробуждении звуковой карты.",
+      "en": "Disables snd_hda_intel power saving via modprobe.d to eliminate audio popping/crackling."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "reboot",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/modprobe.d && printf '%b' 'options snd_hda_intel power_save=0 power_save_controller=N\\n' > /etc/modprobe.d/99-supertweaker-snd-hda-nopowersave.conf",
+    "restore": "rm -f /etc/modprobe.d/99-supertweaker-snd-hda-nopowersave.conf",
+    "status": "grep -h 'power_save=0' /etc/modprobe.d/99-supertweaker-snd-hda-nopowersave.conf",
+    "status_expected": "options snd_hda_intel power_save=0 power_save_controller=N",
+    "ui_category": "system",
+    "presets": [
+      "gaming"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_audio_pipewire_disable_suspend",
+    "category": "audio_media",
+    "name": {
+      "ru": "Отключить засыпание аудиоузлов PipeWire/WirePlumber",
+      "en": "Disable PipeWire/WirePlumber node auto-suspend"
+    },
+    "description": {
+      "ru": "Предотвращает задержку старта звука и щелчки в Bluetooth/USB-ЦАП под WirePlumber.",
+      "en": "Prevents WirePlumber from suspending idle audio sinks/sources (fixes startup audio lag)."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p $HOME/.config/wireplumber/wireplumber.conf.d && printf '%b' 'monitor.alsa.rules = [\\n  { matches = [ { node.name = \"~alsa_output.*\" } ], actions = { update-props = { session.suspend-timeout-seconds = 0 } } }\\n]\\n' > $HOME/.config/wireplumber/wireplumber.conf.d/99-supertweaker-no-suspend.conf && systemctl --user restart wireplumber 2>/dev/null || true",
+    "restore": "rm -f $HOME/.config/wireplumber/wireplumber.conf.d/99-supertweaker-no-suspend.conf && systemctl --user restart wireplumber 2>/dev/null || true",
+    "status": "test -f $HOME/.config/wireplumber/wireplumber.conf.d/99-supertweaker-no-suspend.conf && echo enabled",
+    "status_expected": "enabled",
+    "ui_category": "system",
+    "presets": [
+      "gaming"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_audio_pipewire_quantum_512",
+    "category": "audio_media",
+    "name": {
+      "ru": "Установить буфер PipeWire 512 сэмплов (низкая задержка)",
+      "en": "Set PipeWire quantum to 512 samples"
+    },
+    "description": {
+      "ru": "Задаёт фиксированный размер буфера 512 сэмплов в PipeWire для стабильного низколатентного звука.",
+      "en": "Forces PipeWire clock quantum to 512 samples for predictable low-latency audio."
+    },
+    "risk": "advanced",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "pw-metadata -n settings 0 clock.force-quantum 512",
+    "restore": "pw-metadata -n settings 0 clock.force-quantum 0",
+    "status": "pw-metadata -n settings 0 clock.force-quantum",
+    "status_expected": "value:'512'",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_audio_pipewire_rate_48000",
+    "category": "audio_media",
+    "name": {
+      "ru": "Фиксировать частоту дискретизации PipeWire 48 кГц",
+      "en": "Force PipeWire sample rate to 48000 Hz"
+    },
+    "description": {
+      "ru": "Устанавливает единую частоту дискретизации 48 кГц для предотвращения ресемплинга.",
+      "en": "Sets PipeWire forced clock rate to 48000 Hz."
+    },
+    "risk": "advanced",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "pw-metadata -n settings 0 clock.force-rate 48000",
+    "restore": "pw-metadata -n settings 0 clock.force-rate 0",
+    "status": "pw-metadata -n settings 0 clock.force-rate",
+    "status_expected": "value:'48000'",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_audio_realtime_limits",
+    "category": "audio_media",
+    "name": {
+      "ru": "Разрешить приоритет реального времени для группы audio",
+      "en": "Enable realtime audio scheduling limits for @audio group"
+    },
+    "description": {
+      "ru": "Добавляет лимиты rtprio 95 и memlock unlimited для работы с DAW и профессиональным аудио.",
+      "en": "Grants realtime priority (rtprio 95) and unlimited memlock to the @audio group."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "logoff",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/security/limits.d && printf '%b' '@audio - rtprio 95\\n@audio - memlock unlimited\\n' > /etc/security/limits.d/99-supertweaker-audio.conf",
+    "restore": "rm -f /etc/security/limits.d/99-supertweaker-audio.conf",
+    "status": "grep -h '@audio - rtprio 95' /etc/security/limits.d/99-supertweaker-audio.conf",
+    "status_expected": "@audio - rtprio 95",
+    "ui_category": "system",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_clean_coredump_storage_none",
+    "category": "cleanup_maintenance",
+    "name": {
+      "ru": "Отключить хранение дампов systemd-coredump на диске",
+      "en": "Disable systemd-coredump disk storage"
+    },
+    "description": {
+      "ru": "Предотвращает накопление гигабайтов файлов core-дампов в /var/lib/systemd/coredump.",
+      "en": "Sets Storage=none in a systemd-coredump drop-in to save disk space."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "mkdir -p /etc/systemd/coredump.conf.d && printf '%b' '[Coredump]\\nStorage=none\\n' > /etc/systemd/coredump.conf.d/99-supertweaker-nocoredump.conf && systemctl daemon-reload",
+    "restore": "rm -f /etc/systemd/coredump.conf.d/99-supertweaker-nocoredump.conf && systemctl daemon-reload",
+    "status": "grep -h '^Storage=none' /etc/systemd/coredump.conf.d/99-supertweaker-nocoredump.conf",
+    "status_expected": "Storage=none",
+    "ui_category": "cleanup",
+    "presets": [
+      "minimal"
+    ],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_clean_apt_no_recommends",
+    "category": "cleanup_maintenance",
+    "name": {
+      "ru": "Не устанавливать рекомендуемые пакеты в APT автоматически",
+      "en": "Disable automatic installation of APT recommended packages"
+    },
+    "description": {
+      "ru": "Экономит место на диске и уменьшает число лишних пакетов в Ubuntu/Debian/Mint.",
+      "en": "Configures APT via apt.conf.d drop-in to skip non-essential Recommended packages."
+    },
+    "risk": "advanced",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint"
+    ],
+    "apply": "mkdir -p /etc/apt/apt.conf.d && printf '%b' 'APT::Install-Recommends \"false\";\\nAPT::Install-Suggests \"false\";\\n' > /etc/apt/apt.conf.d/99-supertweaker-no-recommends",
+    "restore": "rm -f /etc/apt/apt.conf.d/99-supertweaker-no-recommends",
+    "status": "grep -h 'Install-Recommends' /etc/apt/apt.conf.d/99-supertweaker-no-recommends",
+    "status_expected": "APT::Install-Recommends \"false\";",
+    "ui_category": "cleanup",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_clean_pacman_paccache_timer",
+    "category": "cleanup_maintenance",
+    "name": {
+      "ru": "Включить автоочистку кэша пакетов Pacman (paccache.timer)",
+      "en": "Enable weekly Pacman package cache cleanup (paccache.timer)"
+    },
+    "description": {
+      "ru": "Автоматически удаляет старые версии пакетов из кэша Pacman в Arch Linux (оставляя 3 последних).",
+      "en": "Enables the paccache.timer unit on Arch Linux to prune old package caches weekly."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": true,
+    "applies_to": [
+      "arch"
+    ],
+    "apply": "systemctl enable --now paccache.timer",
+    "restore": "systemctl disable --now paccache.timer",
+    "status": "systemctl is-enabled paccache.timer",
+    "status_expected": "enabled",
+    "ui_category": "cleanup",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "toggle"
+  },
+  {
+    "id": "linux_clean_journal_vacuum_size",
+    "category": "cleanup_maintenance",
+    "name": {
+      "ru": "Сжать текущие логи systemd-journald до 100 МБ",
+      "en": "Vacuum systemd journal logs down to 100 MB"
+    },
+    "description": {
+      "ru": "Разово удаляет архивные файлы журнала journald, оставляя не более 100 МБ последних записей.",
+      "en": "Reclaims disk space immediately by vacuuming archived systemd journal logs down to 100 MB."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": false,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "journalctl --vacuum-size=100M",
+    "restore": "echo \"One-shot cleanup: vacuumed journal logs cannot be restored.\"",
+    "status": null,
+    "status_expected": null,
+    "ui_category": "cleanup",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "action"
+  },
+  {
+    "id": "linux_clean_apt_cache",
+    "category": "cleanup_maintenance",
+    "name": {
+      "ru": "Очистить кэш пакетов APT и неиспользуемые зависимости",
+      "en": "Clean APT package cache and autoremove unused packages"
+    },
+    "description": {
+      "ru": "Удаляет скачанные .deb-архивы и осиротевшие пакеты в Ubuntu/Debian/Mint.",
+      "en": "Cleans cached .deb files and removes unused dependency packages on Debian/Ubuntu/Mint."
+    },
+    "risk": "safe",
+    "requires_admin": true,
+    "requires_restart": "none",
+    "reversible": false,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint"
+    ],
+    "apply": "apt-get clean && apt-get autoremove -y",
+    "restore": "echo \"One-shot cleanup: cleared APT cache cannot be restored.\"",
+    "status": null,
+    "status_expected": null,
+    "ui_category": "cleanup",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "action"
+  },
+  {
+    "id": "linux_clean_user_thumbnails",
+    "category": "cleanup_maintenance",
+    "name": {
+      "ru": "Очистить кэш миниатюр пользователя (~/.cache/thumbnails)",
+      "en": "Clear user thumbnail cache (~/.cache/thumbnails)"
+    },
+    "description": {
+      "ru": "Удаляет накопленный кэш превью изображений и видео текущего пользователя.",
+      "en": "Removes cached image and video thumbnails for the current user."
+    },
+    "risk": "safe",
+    "requires_admin": false,
+    "requires_restart": "none",
+    "reversible": false,
+    "applies_to": [
+      "ubuntu",
+      "debian",
+      "mint",
+      "arch",
+      "fedora"
+    ],
+    "apply": "rm -rf \"$HOME/.cache/thumbnails/\"*",
+    "restore": "echo \"One-shot cleanup: thumbnails will regenerate automatically as needed.\"",
+    "status": null,
+    "status_expected": null,
+    "ui_category": "cleanup",
+    "presets": [],
+    "conflicts_with": [],
+    "control_type": "action"
+  }
+]

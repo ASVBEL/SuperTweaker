@@ -2,6 +2,37 @@
 
 > Windows (`x86` / `x64` / `ARM64`) + Linux (`amd64` / `arm64` / `armv7`) + macOS (`Apple Silicon arm64` & `Intel x86_64`) in one repository.
 
+## SuperTweaker v2.0 desktop UI
+
+v2.0 adds a native-feeling desktop app on top of the existing CLI scripts. The window auto-selects Windows 11 Fluent, macOS HIG, or Linux Libadwaita styling from the host OS via `data-os`, with a live switcher in the TopBar and Settings. It uses a TopBar, 10-category Sidebar, and StatusBar, with instant RU+EN `Ctrl+K` search, chip filters, expandable tweak details, a batch queue with Sticky Apply Bar, Instant Apply, five presets with Preview Diff, and Backup & Restore.
+
+```bash
+./gui.sh                         # Linux / macOS
+# Windows: gui.bat
+```
+
+From source:
+
+```bash
+cd desktop
+go build -o supertweaker .
+./supertweaker                   # opens http://127.0.0.1:17890
+```
+
+Catalogs live in `desktop/catalogs/` and use Cloudy’s canonical `schema_version: 2.0` dataset: 116 Windows + 113 Linux + 116 macOS = **345** tweaks. Each tweak carries `ui_category`, `control_type`, `presets`, and `conflicts_with`. Empty sidebar categories are hidden per OS. One-shot cleanup actions use a Run button and are never marked Applied from status checks. `requires_restart` supports `none`, `reboot`, `logoff`, `explorer`, `finder`, `dock`, and `systemuiserver`. Live apply is limited to the host OS; use Dry-Run or `SUPERTWEAKER_MOCK=1` for previews. User-session tweaks run unelevated; `requires_admin` tweaks are batched into one UAC / `pkexec` / `sudo` helper.
+
+Cross-compile:
+
+```bash
+cd desktop
+CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o dist/supertweaker-windows-amd64.exe .
+CGO_ENABLED=0 GOOS=windows GOARCH=arm64 go build -o dist/supertweaker-windows-arm64.exe .
+CGO_ENABLED=0 GOOS=linux   GOARCH=amd64 go build -o dist/supertweaker-linux-amd64 .
+CGO_ENABLED=0 GOOS=linux   GOARCH=arm64 go build -o dist/supertweaker-linux-arm64 .
+CGO_ENABLED=0 GOOS=darwin  GOARCH=amd64 go build -o dist/supertweaker-macos-amd64 .
+CGO_ENABLED=0 GOOS=darwin  GOARCH=arm64 go build -o dist/supertweaker-macos-arm64 .
+```
+
 All-in-one interactive checkbox-style system tweaker, junk cleaner, and developer setup toolkit for **Windows** (Windows 7 32-bit x86 through Windows 11 x64/ARM64), **Linux** (**Ubuntu**, **Debian**, **Linux Mint**, and **Arch Linux** on `amd64`/`arm64`/`armv7`), and **macOS** (macOS 12 Monterey through macOS 15 Sequoia+ on **Apple Silicon `arm64`** & **Intel `x86_64`**) — in **one single repository**.
 
 ## Pick Your OS / Выбери свою ОС
@@ -67,6 +98,8 @@ cd SuperTweaker
 | `windows/` | [win-boost](windows/README.md) — Windows 7 x86/x64 → Windows 11 x64/ARM64 tweaker, uninstaller & tests |
 | `linux/` | [linux-boost](linux/README.md) — Ubuntu / Debian / Mint / Arch (`amd64`/`arm64`/`armv7`) tweaker, uninstaller & tests |
 | `macos/` | [mac-tweaker](macos/README.md) — macOS Apple Silicon (`arm64`) & Intel (`x86_64`) tweaker, uninstaller & tests |
+| `desktop/` | SuperTweaker v2.0 Fluent desktop UI, catalogs, and local API |
+| `gui.sh` / `gui.bat` | Launch the v2.0 desktop UI without changing the classic CLI |
 
 ## Testing
 
@@ -74,6 +107,7 @@ cd SuperTweaker
 ./macos/tests/test_mac_tweaker.sh          # sandbox tests (arm64, x86_64, presets, restore, bash 3.2 check)
 ./linux/tests/test_linux_boost.sh          # 50 sandbox tests (Ubuntu, Debian, Mint, Arch)
 python3 windows/tests/test_win_boost.py    # PowerShell 2.0/5.1/7+ syntax & OS/Arch matrix verifier
+(cd desktop && go test ./...)              # catalogs, RestartSpec, API, UI, cross-compile
 ```
 
 On Windows:

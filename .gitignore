@@ -10,4 +10,6 @@ desktop/state/
 **/__pycache__/
 *.user
 apps/linux/.venv/
+dist/
+publish/
 

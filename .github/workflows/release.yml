@@ -1,0 +1,528 @@
+name: CI & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to create or update (must start with v)
+        required: true
+        default: v3.0.0
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+jobs:
+  prepare:
+    name: prepare
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.vars.outputs.version }}
+      tag: ${{ steps.vars.outputs.tag }}
+      publish_release: ${{ steps.vars.outputs.publish_release }}
+    steps:
+      - name: Resolve version and release mode
+        id: vars
+        shell: bash
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          publish_release=false
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            tag="${GITHUB_REF_NAME}"
+            publish_release=true
+          elif [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            tag="${INPUT_TAG}"
+            publish_release=true
+          else
+            tag="v3.0.0"
+          fi
+          if [[ ! "${tag}" =~ ^v[0-9]+([.][0-9A-Za-z._-]+)*$ ]]; then
+            echo "Release tag must look like vX.Y.Z, got: ${tag}" >&2
+            exit 1
+          fi
+          version="${tag#v}"
+          echo "tag=${tag}" >> "${GITHUB_OUTPUT}"
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+          echo "publish_release=${publish_release}" >> "${GITHUB_OUTPUT}"
+          echo "Resolved tag=${tag} version=${version} publish_release=${publish_release}"
+
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: "1.22"
+
+      - name: Validate catalogs
+        run: python3 tests/validate_catalogs.py
+
+      - name: Run hosts and engine unit tests
+        run: python3 tests/test_engine.py
+
+      - name: Compile Linux Python sources
+        run: python3 -m py_compile apps/linux/engine.py apps/linux/helper.py apps/linux/supertweaker.py tests/validate_catalogs.py tests/test_engine.py
+
+      - name: Run legacy CLI unit tests
+        run: |
+          set -euo pipefail
+          python3 windows/tests/test_win_boost.py
+          chmod +x linux/linux-boost.sh linux/uninstall.sh linux/tests/test_linux_boost.sh \
+            macos/mac-tweaker.sh macos/uninstall.sh macos/tests/test_mac_tweaker.sh boost.sh
+          bash linux/tests/test_linux_boost.sh
+          bash macos/tests/test_mac_tweaker.sh
+
+      - name: Run archived desktop Go tests
+        working-directory: desktop
+        run: go test -count=1 ./...
+
+  build-windows:
+    name: build-windows
+    needs: [prepare]
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore and test
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $testProjects = @(Get-ChildItem -Path apps/windows -Recurse -Filter *.csproj |
+            Where-Object { $_.Name -match 'Test' })
+          if ($testProjects.Count -gt 0) {
+            foreach ($proj in $testProjects) {
+              dotnet test $proj.FullName -c Release --nologo
+            }
+          } else {
+            Write-Host "No .NET test projects found; building SuperTweaker.Core and the WPF app instead."
+            dotnet build apps/windows/SuperTweaker.Core/SuperTweaker.Core.csproj -c Release --nologo
+            dotnet build apps/windows/SuperTweaker/SuperTweaker.csproj -c Release --nologo
+          }
+
+      - name: Publish self-contained single-file win-x64 build
+        shell: pwsh
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $publishDir = Join-Path $PWD "publish/windows"
+          if (Test-Path $publishDir) { Remove-Item -Recurse -Force $publishDir }
+          New-Item -ItemType Directory -Force -Path $publishDir | Out-Null
+
+          dotnet publish apps/windows/SuperTweaker/SuperTweaker.csproj `
+            -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:Version=$env:VERSION `
+            -o $publishDir
+
+          $exe = Join-Path $publishDir "SuperTweaker.exe"
+          if (-not (Test-Path $exe)) {
+            throw "Publish did not produce SuperTweaker.exe"
+          }
+
+          $catalogDir = Join-Path $publishDir "catalog"
+          New-Item -ItemType Directory -Force -Path $catalogDir | Out-Null
+          Copy-Item catalog/windows.json (Join-Path $catalogDir "windows.json") -Force
+          Copy-Item catalog/presets.json (Join-Path $catalogDir "presets.json") -Force
+
+          foreach ($doc in @("CREDITS.md", "LICENSE", "THIRD_PARTY_LICENSES.md", "README.md")) {
+            if (Test-Path $doc) {
+              Copy-Item $doc (Join-Path $publishDir $doc) -Force
+            }
+          }
+
+          Get-ChildItem $publishDir -Recurse | Select-Object FullName, Length | Format-Table -AutoSize
+
+          $distDir = Join-Path $PWD "dist"
+          New-Item -ItemType Directory -Force -Path $distDir | Out-Null
+          $zipName = "SuperTweaker-$($env:VERSION)-windows-x64.zip"
+          $zipPath = Join-Path $distDir $zipName
+          if (Test-Path $zipPath) { Remove-Item -Force $zipPath }
+          Compress-Archive -Path (Join-Path $publishDir "*") -DestinationPath $zipPath -Force
+          if (-not (Test-Path $zipPath)) {
+            throw "Failed to create $zipName"
+          }
+          Write-Host "Created $zipPath ($((Get-Item $zipPath).Length) bytes)"
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: SuperTweaker-windows-x64
+          path: dist/SuperTweaker-${{ needs.prepare.outputs.version }}-windows-x64.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  build-macos:
+    name: build-macos
+    needs: [prepare]
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Show Swift toolchain
+        run: |
+          set -euo pipefail
+          swift --version
+          uname -m
+          xcodebuild -version || true
+
+      - name: Build SuperTweaker (universal if possible)
+        working-directory: apps/macos
+        run: |
+          set -euo pipefail
+          if swift build -c release --arch arm64 --arch x86_64; then
+            echo "universal=true" >> "$GITHUB_ENV"
+          else
+            echo "Universal build failed; falling back to the runner architecture."
+            swift build -c release
+            echo "universal=false" >> "$GITHUB_ENV"
+          fi
+
+      - name: Package .app bundle
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          binary=""
+          for candidate in \
+            "apps/macos/.build/apple/Products/Release/SuperTweaker" \
+            "apps/macos/.build/release/SuperTweaker" \
+            "apps/macos/.build/arm64-apple-macosx/release/SuperTweaker" \
+            "apps/macos/.build/x86_64-apple-macosx/release/SuperTweaker"
+          do
+            if [[ -x "$candidate" ]]; then
+              binary="$candidate"
+              break
+            fi
+          done
+          if [[ -z "$binary" ]]; then
+            echo "Could not find a release SuperTweaker binary" >&2
+            find apps/macos/.build -type f -name SuperTweaker -print || true
+            exit 1
+          fi
+          echo "Using binary: $binary"
+          file "$binary"
+          lipo -info "$binary" || true
+
+          arch_label="macos-$(uname -m)"
+          if lipo -info "$binary" 2>/dev/null | grep -q "Architectures in the fat file"; then
+            arch_label="macos-universal"
+          elif [[ "${universal:-false}" == "true" ]]; then
+            arch_label="macos-universal"
+          fi
+
+          stage="dist/SuperTweaker.app"
+          rm -rf dist
+          mkdir -p "$stage/Contents/MacOS" "$stage/Contents/Resources/catalog"
+          cp "$binary" "$stage/Contents/MacOS/SuperTweaker"
+          chmod +x "$stage/Contents/MacOS/SuperTweaker"
+          cp catalog/macos.json "$stage/Contents/Resources/catalog/macos.json"
+          cp catalog/presets.json "$stage/Contents/Resources/catalog/presets.json"
+          for doc in CREDITS.md LICENSE THIRD_PARTY_LICENSES.md README.md; do
+            if [[ -f "$doc" ]]; then
+              cp "$doc" "$stage/Contents/Resources/$doc"
+            fi
+          done
+
+          python3 - "$stage/Contents/Info.plist" "$VERSION" <<'PY'
+          import sys
+          from pathlib import Path
+          path = Path(sys.argv[1])
+          version = sys.argv[2]
+          path.write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleDevelopmentRegion</key>
+            <string>en</string>
+            <key>CFBundleExecutable</key>
+            <string>SuperTweaker</string>
+            <key>CFBundleIdentifier</key>
+            <string>io.teamofcats.SuperTweaker</string>
+            <key>CFBundleInfoDictionaryVersion</key>
+            <string>6.0</string>
+            <key>CFBundleName</key>
+            <string>SuperTweaker</string>
+            <key>CFBundleDisplayName</key>
+            <string>SuperTweaker</string>
+            <key>CFBundlePackageType</key>
+            <string>APPL</string>
+            <key>CFBundleShortVersionString</key>
+            <string>{version}</string>
+            <key>CFBundleVersion</key>
+            <string>{version}</string>
+            <key>LSMinimumSystemVersion</key>
+            <string>13.0</string>
+            <key>NSHighResolutionCapable</key>
+            <true/>
+            <key>NSPrincipalClass</key>
+            <string>NSApplication</string>
+          </dict>
+          </plist>
+          ''', encoding="utf-8")
+          PY
+          python3 - "$stage/Contents/Info.plist" <<'PY'
+          import sys
+          from pathlib import Path
+          path = Path(sys.argv[1])
+          lines = []
+          for line in path.read_text(encoding="utf-8").splitlines():
+              lines.append(line[10:] if line.startswith(" " * 10) else line)
+          path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+          plutil -lint "$stage/Contents/Info.plist"
+
+          zip_name="SuperTweaker-${VERSION}-${arch_label}.zip"
+          ditto -c -k --keepParent "$stage" "dist/${zip_name}"
+          echo "MACOS_ZIP=${zip_name}" >> "$GITHUB_ENV"
+          ls -lh dist
+
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: SuperTweaker-macos
+          path: dist/SuperTweaker-${{ needs.prepare.outputs.version }}-macos-*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  build-linux:
+    name: build-linux
+    needs: [prepare]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install GTK4 and Libadwaita introspection data
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
+            python3 python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-adw-1 \
+            libgtk-4-1 libadwaita-1-0
+
+      - name: Verify Python syntax and GTK4/Libadwaita structure
+        run: |
+          set -euo pipefail
+          # Distro PyGObject lives on the system interpreter, not the hosted toolcache Python.
+          /usr/bin/python3 -m py_compile apps/linux/engine.py apps/linux/helper.py apps/linux/supertweaker.py
+          test -x apps/linux/run.sh
+          test -f apps/linux/engine.py
+          test -f apps/linux/helper.py
+          test -f apps/linux/supertweaker.py
+          grep -q 'gi.require_version("Gtk", "4.0")' apps/linux/supertweaker.py
+          grep -q 'gi.require_version("Adw", "1")' apps/linux/supertweaker.py
+          grep -q 'Adw.Application' apps/linux/supertweaker.py
+          grep -q 'from engine import' apps/linux/supertweaker.py
+          /usr/bin/python3 - <<'PY'
+          import ast
+          from pathlib import Path
+          for name in ("engine.py", "helper.py", "supertweaker.py"):
+              ast.parse(Path("apps/linux", name).read_text(encoding="utf-8"), filename=name)
+          import gi
+          gi.require_version("Gtk", "4.0")
+          gi.require_version("Adw", "1")
+          from gi.repository import Adw, Gtk
+          print(f"GTK {Gtk.get_major_version()}.{Gtk.get_minor_version()}")
+          print(f"Libadwaita {Adw.MAJOR_VERSION}.{Adw.MINOR_VERSION}")
+          PY
+
+      - name: Package Linux GTK4 tarball
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          pkg="SuperTweaker-${VERSION}-linux-gtk4"
+          rm -rf "dist/${pkg}" dist/*.tar.gz
+          mkdir -p "dist/${pkg}/apps/linux" "dist/${pkg}/catalog"
+          cp -a apps/linux/. "dist/${pkg}/apps/linux/"
+          find "dist/${pkg}/apps/linux" -type d -name '__pycache__' -prune -exec rm -rf {} +
+          find "dist/${pkg}/apps/linux" -type f -name '*.pyc' -delete
+          cp catalog/linux.json catalog/presets.json "dist/${pkg}/catalog/"
+          for doc in CREDITS.md LICENSE THIRD_PARTY_LICENSES.md README.md; do
+            if [[ -f "$doc" ]]; then
+              cp "$doc" "dist/${pkg}/$doc"
+            fi
+          done
+          chmod +x "dist/${pkg}/apps/linux/run.sh" \
+            "dist/${pkg}/apps/linux/helper.py" \
+            "dist/${pkg}/apps/linux/supertweaker.py"
+          # engine.py resolves catalogs from parents[2], so keep apps/linux + catalog layout.
+          /usr/bin/python3 - <<PY
+          from pathlib import Path
+          root = Path("dist/${pkg}")
+          engine = (root / "apps/linux/engine.py").read_text(encoding="utf-8")
+          assert 'parents[2]' in engine
+          assert (root / "catalog/linux.json").is_file()
+          assert (root / "catalog/presets.json").is_file()
+          PY
+          tar -C dist -czf "dist/${pkg}.tar.gz" "$pkg"
+          tar -tzf "dist/${pkg}.tar.gz"
+          ls -lh "dist/${pkg}.tar.gz"
+
+      - name: Upload Linux artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: SuperTweaker-linux-gtk4
+          path: dist/SuperTweaker-${{ needs.prepare.outputs.version }}-linux-gtk4.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: release
+    needs: [prepare, validate, build-windows, build-macos, build-linux]
+    if: needs.prepare.outputs.publish_release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download native build artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt and bilingual release notes
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          set -euo pipefail
+          ls -la dist
+          windows="SuperTweaker-${VERSION}-windows-x64.zip"
+          linux="SuperTweaker-${VERSION}-linux-gtk4.tar.gz"
+          macos="$(find dist -maxdepth 1 -type f -name "SuperTweaker-${VERSION}-macos-*.zip" -print -quit)"
+          test -f "dist/${windows}"
+          test -f "dist/${linux}"
+          test -n "${macos}"
+          test -f "${macos}"
+          macos_base="$(basename "${macos}")"
+
+          (
+            cd dist
+            sha256sum "${windows}" "${macos_base}" "${linux}" > SHA256SUMS.txt
+            cat SHA256SUMS.txt
+          )
+
+          python3 - "$TAG" "$windows" "$macos_base" "$linux" <<'PY'
+          import sys
+          from pathlib import Path
+          tag, windows, macos, linux = sys.argv[1:]
+          Path("RELEASE_NOTES.md").write_text(f"""# SuperTweaker {tag}
+
+          ## English
+
+          SuperTweaker {tag} ships native desktop apps for Windows, macOS, and Linux, plus **1,046 deep tweaks** (362 Windows / 344 Linux / 340 macOS).
+
+          - **Windows:** C# / .NET 8 / WPF + MicaWPF, self-contained single-file `win-x64` build
+          - **macOS:** SwiftUI / AppKit app bundle
+          - **Linux:** GTK4 / Libadwaita Python app
+          - Data-driven catalogs and presets: `quick`, `video`, `gaming`, `streaming`, `audio`, `dev`, `privacy`, `battery`, `clean`
+          - MIT License
+
+          SuperTweaker uses ideas and work from **Mark Adderly** ([MarkAdderly/MakuTweaker](https://github.com/MarkAdderly/MakuTweaker), MIT) with the author's personal permission.
+
+          ### Downloads
+          | File | Platform |
+          |---|---|
+          | `{windows}` | Windows x64 |
+          | `{macos}` | macOS |
+          | `{linux}` | Linux GTK4 / Libadwaita |
+          | `SHA256SUMS.txt` | SHA-256 checksums |
+
+          **Windows:** extract the zip and run `SuperTweaker.exe`. Keep the `catalog` folder next to the executable.
+          **macOS:** extract the zip and open `SuperTweaker.app`. If Gatekeeper blocks the unsigned app, allow it in System Settings → Privacy & Security.
+          **Linux:** extract the tarball and run `./apps/linux/run.sh` from the extracted folder. The GUI refuses to start as root.
+
+          Verify downloads with `SHA256SUMS.txt`.
+
+          ---
+
+          ## Русский
+
+          SuperTweaker {tag} — нативные приложения для Windows, macOS и Linux и **1 046 глубоких твиков** (362 Windows / 344 Linux / 340 macOS).
+
+          - **Windows:** C# / .NET 8 / WPF + MicaWPF, автономная single-file сборка `win-x64`
+          - **macOS:** приложение SwiftUI / AppKit
+          - **Linux:** GTK4 / Libadwaita
+          - Каталоги и подборки: `quick`, `video`, `gaming`, `streaming`, `audio`, `dev`, `privacy`, `battery`, `clean`
+          - Лицензия MIT
+
+          SuperTweaker использует идеи и наработки **Марка Аддерли (Mark Adderly)** ([MarkAdderly/MakuTweaker](https://github.com/MarkAdderly/MakuTweaker), MIT) с личного разрешения автора.
+
+          ### Файлы
+          | Файл | Платформа |
+          |---|---|
+          | `{windows}` | Windows x64 |
+          | `{macos}` | macOS |
+          | `{linux}` | Linux GTK4 / Libadwaita |
+          | `SHA256SUMS.txt` | контрольные суммы SHA-256 |
+
+          **Windows:** распакуйте архив и запустите `SuperTweaker.exe`. Папка `catalog` должна лежать рядом с программой.
+          **macOS:** распакуйте архив и откройте `SuperTweaker.app`. Если Gatekeeper блокирует неподписанное приложение, разрешите его в «Системные настройки → Конфиденциальность и безопасность».
+          **Linux:** распакуйте архив и запустите `./apps/linux/run.sh`. GUI нельзя запускать от root.
+
+          Целостность файлов проверяйте по `SHA256SUMS.txt`.
+          """, encoding="utf-8")
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("RELEASE_NOTES.md")
+          lines = []
+          for line in path.read_text(encoding="utf-8").splitlines():
+              lines.append(line[10:] if line.startswith(" " * 10) else line)
+          path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+          cat RELEASE_NOTES.md
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          name: SuperTweaker ${{ needs.prepare.outputs.tag }}
+          body_path: RELEASE_NOTES.md
+          files: |
+            dist/SuperTweaker-${{ needs.prepare.outputs.version }}-windows-x64.zip
+            dist/SuperTweaker-${{ needs.prepare.outputs.version }}-macos-*.zip
+            dist/SuperTweaker-${{ needs.prepare.outputs.version }}-linux-gtk4.tar.gz
+            dist/SHA256SUMS.txt
+          fail_on_unmatched_files: true
+          overwrite_files: true
+          draft: false
+          prerelease: false
+          target_commitish: ${{ github.sha }}

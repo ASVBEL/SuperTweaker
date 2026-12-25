@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import Darwin
 
 @main
 struct SuperTweakerApp: App {
@@ -33,7 +34,7 @@ extension Notification.Name {
 struct ContentView: View {
     @State private var engine: Engine?
     @State private var presets: [String: Preset] = [:]
-    @State private var selection = "quick"
+    @State private var selection: String? = "quick"
     @State private var query = ""
     @State private var lang = "ru"
     @State private var errorText = ""
@@ -187,8 +188,8 @@ struct ContentView: View {
             }
         } else if selection == "quick", let ids = presets["quick"]?.tweaks["macos"] {
             items = items.filter { ids.contains($0.id) }
-        } else if !["backups", "tools-page", "settings", "about", "presets"].contains(selection) {
-            items = items.filter { $0.ui_category == selection }
+        } else if let page = selection, !["backups", "tools-page", "settings", "about", "presets"].contains(page) {
+            items = items.filter { $0.ui_category == page }
         }
         return items.sorted { $0.id < $1.id }
     }

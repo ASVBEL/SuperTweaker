@@ -1,4 +1,5 @@
 import Foundation
+import Darwin
 
 struct LocalizedText: Codable {
     var ru: String

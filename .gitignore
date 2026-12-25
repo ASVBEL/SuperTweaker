@@ -4,4 +4,10 @@ desktop/dist/
 *.test
 .DS_Store
 desktop/state/
+**/bin/
+**/obj/
+**/.build/
+**/__pycache__/
+*.user
+apps/linux/.venv/
 

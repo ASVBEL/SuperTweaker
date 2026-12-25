@@ -1,0 +1,487 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-23",
+  "sidebar_categories": [
+    {
+      "id": "system",
+      "icon": "⚙",
+      "name": {
+        "ru": "Система и производительность",
+        "en": "System & Performance"
+      }
+    },
+    {
+      "id": "privacy",
+      "icon": "🔒",
+      "name": {
+        "ru": "Конфиденциальность и телеметрия",
+        "en": "Privacy & Telemetry"
+      }
+    },
+    {
+      "id": "ui-explorer",
+      "icon": "◫",
+      "name": {
+        "ru": "Интерфейс и Проводник",
+        "en": "UI & File Manager"
+      }
+    },
+    {
+      "id": "network",
+      "icon": "⇄",
+      "name": {
+        "ru": "Сеть и Интернет",
+        "en": "Network & Internet"
+      }
+    },
+    {
+      "id": "gaming",
+      "icon": "🎮",
+      "name": {
+        "ru": "Игры и GPU",
+        "en": "Gaming & GPU"
+      }
+    },
+    {
+      "id": "services",
+      "icon": "☰",
+      "name": {
+        "ru": "Службы и автозагрузка",
+        "en": "Services & Startup"
+      }
+    },
+    {
+      "id": "power",
+      "icon": "⚡",
+      "name": {
+        "ru": "Питание",
+        "en": "Power"
+      }
+    },
+    {
+      "id": "cleanup",
+      "icon": "🧹",
+      "name": {
+        "ru": "Очистка и обслуживание",
+        "en": "Cleanup & Maintenance"
+      }
+    },
+    {
+      "id": "security-update",
+      "icon": "🛡",
+      "name": {
+        "ru": "Безопасность и обновления",
+        "en": "Security & Updates"
+      }
+    },
+    {
+      "id": "tools",
+      "icon": "🛠",
+      "name": {
+        "ru": "Инструменты и приложения",
+        "en": "Tools & Apps"
+      }
+    }
+  ],
+  "category_map": {
+    "performance": "system",
+    "sysctl_kernel": "system",
+    "filesystem_io": "system",
+    "input_mouse_kb": "system",
+    "trackpad_keyboard": "system",
+    "audio_media": "system",
+    "privacy_telemetry": "privacy",
+    "privacy_security": "privacy",
+    "spotlight": "privacy",
+    "explorer": "ui-explorer",
+    "context_menu": "ui-explorer",
+    "start_menu": "ui-explorer",
+    "taskbar": "ui-explorer",
+    "ui_appearance": "ui-explorer",
+    "gnome_ui": "ui-explorer",
+    "kde_ui": "ui-explorer",
+    "finder": "ui-explorer",
+    "dock": "ui-explorer",
+    "animations_ui": "ui-explorer",
+    "network": "network",
+    "gaming": "gaming",
+    "systemd_services": "services",
+    "bloatware_uwp": "services",
+    "power": "power",
+    "cleanup_storage": "cleanup",
+    "cleanup_maintenance": "cleanup",
+    "windows_update": "security-update",
+    "dev_terminal": "tools",
+    "safari_apps": "tools",
+    "screenshots": "tools"
+  },
+  "mutually_exclusive_groups": [
+    {
+      "id": "win_power_plan",
+      "os": "windows",
+      "tweak_ids": [
+        "win_power_high_performance_plan",
+        "win_power_ultimate_performance_plan"
+      ]
+    },
+    {
+      "id": "linux_cpu_governor",
+      "os": "linux",
+      "tweak_ids": [
+        "linux_power_cpu_governor_performance",
+        "linux_power_cpu_governor_powersave"
+      ]
+    },
+    {
+      "id": "mac_screenshot_format",
+      "os": "macos",
+      "tweak_ids": [
+        "mac_shot_format_png",
+        "mac_shot_format_jpg"
+      ]
+    }
+  ],
+  "presets": {
+    "safe": {
+      "id": "safe",
+      "risk": "safe",
+      "name": {
+        "ru": "Safe (Безопасный)",
+        "en": "Safe"
+      },
+      "description": {
+        "ru": "Только проверенные безопасные и полностью обратимые улучшения удобства и базовой приватности.",
+        "en": "Only verified safe, fully reversible usability and baseline privacy improvements."
+      },
+      "tweaks": {
+        "windows": [
+          "win_explorer_show_file_ext",
+          "win_explorer_open_this_pc",
+          "win_explorer_disable_sync_provider_ads",
+          "win_explorer_disable_shortcut_suffix",
+          "win_explorer_enable_end_task_taskbar",
+          "win_ctx_classic_context_menu",
+          "win_start_disable_bing_search",
+          "win_start_disable_recommendations",
+          "win_start_disable_suggestions",
+          "win_taskbar_hide_widgets",
+          "win_privacy_disable_advertising_id",
+          "win_privacy_disable_feedback_prompts",
+          "win_privacy_disable_lockscreen_tips",
+          "win_privacy_disable_settings_ads",
+          "win_storage_enable_storage_sense",
+          "win_storage_long_paths_enable",
+          "win_wu_disable_delivery_optimization_p2p",
+          "win_net_disable_smb1"
+        ],
+        "linux": [
+          "linux_sysctl_swappiness_10",
+          "linux_sysctl_vfs_cache_pressure_50",
+          "linux_sysctl_inotify_max_watches",
+          "linux_net_tcp_bbr",
+          "linux_net_tcp_syncookies",
+          "linux_systemd_fast_stop_timeout",
+          "linux_systemd_journal_max_use_200m",
+          "linux_systemd_enable_fstrim_timer",
+          "linux_systemd_disable_apport",
+          "linux_systemd_disable_whoopsie",
+          "linux_priv_gnome_disable_problem_reports",
+          "linux_gnome_show_battery_pct",
+          "linux_gnome_nautilus_folders_first",
+          "linux_fs_protected_hardlinks",
+          "linux_fs_protected_symlinks"
+        ],
+        "macos": [
+          "mac_finder_show_all_extensions",
+          "mac_finder_show_path_bar",
+          "mac_finder_show_status_bar",
+          "mac_finder_folders_on_top",
+          "mac_finder_search_current_folder",
+          "mac_finder_disable_dsstore_network",
+          "mac_finder_disable_dsstore_usb",
+          "mac_dock_hide_recents",
+          "mac_ui_expand_save_panel",
+          "mac_ui_expand_print_panel",
+          "mac_sec_enable_firewall",
+          "mac_sec_disable_ad_tracking",
+          "mac_sec_disable_siri_analytics",
+          "mac_spot_disable_siri_suggestions",
+          "mac_clean_timemachine_no_new_disk_prompt",
+          "mac_shot_disable_shadow"
+        ]
+      }
+    },
+    "gaming": {
+      "id": "gaming",
+      "risk": "advanced",
+      "name": {
+        "ru": "Gaming (Игровой)",
+        "en": "Gaming"
+      },
+      "description": {
+        "ru": "Максимум стабильности FPS и минимум задержек ввода, GPU и сети.",
+        "en": "Maximizes FPS stability and minimizes input, GPU, and network latency."
+      },
+      "tweaks": {
+        "windows": [
+          "win_gaming_enable_game_mode",
+          "win_gaming_disable_game_bar",
+          "win_gaming_enable_hags",
+          "win_gaming_gpu_priority_high",
+          "win_gaming_scheduling_category_high",
+          "win_gaming_system_responsiveness_10",
+          "win_perf_disable_background_recording",
+          "win_perf_priority_foreground",
+          "win_input_disable_mouse_accel",
+          "win_input_disable_sticky_keys_prompt",
+          "win_power_high_performance_plan",
+          "win_power_disable_power_throttling",
+          "win_power_usb_selective_suspend_off",
+          "win_net_disable_network_throttling",
+          "win_net_enable_rss",
+          "win_taskbar_hide_widgets",
+          "win_uwp_disable_edge_preload",
+          "win_uwp_disable_edge_startup_boost"
+        ],
+        "linux": [
+          "linux_sysctl_max_map_count_gaming",
+          "linux_sysctl_swappiness_10",
+          "linux_sysctl_nmi_watchdog_off",
+          "linux_power_cpu_governor_performance",
+          "linux_power_usb_autosuspend_disable",
+          "linux_net_tcp_bbr",
+          "linux_net_tcp_fastopen",
+          "linux_net_nm_wifi_powersave_off",
+          "linux_audio_alsa_disable_powersave",
+          "linux_audio_pipewire_disable_suspend",
+          "linux_gnome_mouse_flat_accel",
+          "linux_gnome_disable_animations",
+          "linux_kde_animation_speed_instant",
+          "linux_fs_io_scheduler_none_nvme"
+        ],
+        "macos": [
+          "mac_ui_fast_window_resize",
+          "mac_ui_disable_window_open_anim",
+          "mac_ui_disable_finder_animations",
+          "mac_dock_autohide_delay_zero",
+          "mac_dock_autohide_time_fast",
+          "mac_dock_disable_launch_bounce",
+          "mac_clean_disable_app_nap_global",
+          "mac_power_disable_powernap",
+          "mac_power_prevent_disk_sleep_ac",
+          "mac_net_disable_tcp_delayed_ack",
+          "mac_kb_fast_key_repeat",
+          "mac_kb_short_initial_repeat"
+        ]
+      }
+    },
+    "developer": {
+      "id": "developer",
+      "risk": "safe",
+      "name": {
+        "ru": "Developer (Разработчик)",
+        "en": "Developer"
+      },
+      "description": {
+        "ru": "Удобство разработки: скрытые файлы, длинные пути, Git, быстрый ввод и инструменты отладки.",
+        "en": "Built for coding: hidden files, long paths, Git defaults, fast keyboard, and dev tools."
+      },
+      "tweaks": {
+        "windows": [
+          "win_storage_long_paths_enable",
+          "win_explorer_show_file_ext",
+          "win_explorer_show_hidden_files",
+          "win_explorer_show_full_path_title",
+          "win_explorer_open_this_pc",
+          "win_explorer_compact_mode",
+          "win_explorer_enable_end_task_taskbar",
+          "win_ctx_classic_context_menu",
+          "win_start_disable_bing_search",
+          "win_input_fast_keyboard_repeat",
+          "win_input_short_keyboard_delay",
+          "win_ui_verbose_status_messages",
+          "win_wu_no_auto_reboot_logged_on",
+          "win_taskbar_show_seconds_clock"
+        ],
+        "linux": [
+          "linux_dev_git_default_branch_main",
+          "linux_dev_git_pull_rebase",
+          "linux_dev_git_rerere_enable",
+          "linux_dev_git_fetch_prune",
+          "linux_dev_git_diff_histogram",
+          "linux_dev_git_merge_zdiff3",
+          "linux_dev_git_autocrlf_input",
+          "linux_dev_limits_nofile_65536",
+          "linux_dev_disable_audible_bell",
+          "linux_sysctl_inotify_max_watches",
+          "linux_sysctl_inotify_max_instances",
+          "linux_fs_file_max_2m",
+          "linux_gnome_nautilus_show_hidden",
+          "linux_kde_dolphin_show_hidden",
+          "linux_kde_dolphin_full_path",
+          "linux_kde_dolphin_editable_url"
+        ],
+        "macos": [
+          "mac_dev_terminal_utf8_only",
+          "mac_dev_terminal_secure_keyboard",
+          "mac_dev_terminal_disable_line_marks",
+          "mac_dev_xcode_show_build_duration",
+          "mac_dev_show_user_library",
+          "mac_dev_git_default_branch_main",
+          "mac_dev_git_pull_rebase",
+          "mac_finder_show_all_extensions",
+          "mac_finder_show_hidden_files",
+          "mac_finder_show_path_bar",
+          "mac_finder_posix_path_title",
+          "mac_kb_disable_press_and_hold",
+          "mac_kb_fast_key_repeat",
+          "mac_kb_short_initial_repeat",
+          "mac_kb_disable_smart_quotes",
+          "mac_kb_disable_smart_dashes",
+          "mac_safari_enable_develop_menu",
+          "mac_safari_show_full_url",
+          "mac_textedit_plain_text_default",
+          "mac_textedit_utf8_encoding"
+        ]
+      }
+    },
+    "privacy": {
+      "id": "privacy",
+      "risk": "advanced",
+      "name": {
+        "ru": "Privacy (Приватность)",
+        "en": "Privacy"
+      },
+      "description": {
+        "ru": "Максимальное отключение телеметрии, трекинга, рекламных рекомендаций и сетевых утечек.",
+        "en": "Maximizes privacy by disabling telemetry, ad tracking, suggestions, and network leaks."
+      },
+      "tweaks": {
+        "windows": [
+          "win_privacy_telemetry_security_only",
+          "win_privacy_disable_diagtrack_service",
+          "win_privacy_disable_advertising_id",
+          "win_privacy_disable_tailored_experiences",
+          "win_privacy_disable_activity_history",
+          "win_privacy_disable_publish_user_activities",
+          "win_privacy_disable_feedback_prompts",
+          "win_privacy_disable_consumer_features",
+          "win_privacy_disable_lockscreen_tips",
+          "win_privacy_disable_settings_ads",
+          "win_privacy_disable_recall_policy",
+          "win_start_disable_bing_search",
+          "win_start_disable_web_search_policy",
+          "win_start_disable_app_tracking",
+          "win_taskbar_disable_copilot_button",
+          "win_explorer_disable_recent_files",
+          "win_explorer_disable_sync_provider_ads",
+          "win_net_disable_llmnr",
+          "win_net_disable_smb1",
+          "win_wu_disable_delivery_optimization_p2p"
+        ],
+        "linux": [
+          "linux_priv_gnome_disable_recent_files",
+          "linux_priv_gnome_disable_app_usage",
+          "linux_priv_gnome_disable_problem_reports",
+          "linux_priv_gnome_disable_location",
+          "linux_priv_nm_randomize_mac_scan",
+          "linux_priv_disable_core_dumps_limits",
+          "linux_systemd_disable_apport",
+          "linux_systemd_disable_whoopsie",
+          "linux_sysctl_dmesg_restrict",
+          "linux_sysctl_kptr_restrict",
+          "linux_sysctl_yama_ptrace_scope",
+          "linux_net_disable_icmp_redirects",
+          "linux_net_disable_source_route",
+          "linux_net_tcp_syncookies"
+        ],
+        "macos": [
+          "mac_sec_enable_firewall",
+          "mac_sec_firewall_stealth_mode",
+          "mac_sec_require_password_immediately",
+          "mac_sec_disable_crash_reporter_dialog",
+          "mac_sec_disable_siri_analytics",
+          "mac_sec_disable_ad_tracking",
+          "mac_sec_disable_remote_apple_events",
+          "mac_sec_disable_guest_login",
+          "mac_spot_disable_safari_suggestions",
+          "mac_spot_disable_lookup_suggestions",
+          "mac_spot_disable_siri_suggestions",
+          "mac_safari_disable_preload_top_hit",
+          "mac_safari_disable_auto_open_safe",
+          "mac_net_disable_ipv6_redirects",
+          "mac_net_drop_icmp_redirects"
+        ]
+      }
+    },
+    "minimal": {
+      "id": "minimal",
+      "risk": "advanced",
+      "name": {
+        "ru": "Minimal (Минимализм)",
+        "en": "Minimal"
+      },
+      "description": {
+        "ru": "Чистая и лёгкая ОС без визуального шума, лишних анимаций, виджетов и фоновых служб.",
+        "en": "Clean, lean OS without visual clutter, animations, widgets, or unnecessary background services."
+      },
+      "tweaks": {
+        "windows": [
+          "win_perf_menu_show_delay_zero",
+          "win_perf_disable_startup_delay",
+          "win_perf_disable_transparency",
+          "win_perf_disable_window_animations",
+          "win_perf_disable_sysmain",
+          "win_perf_disable_background_recording",
+          "win_taskbar_hide_widgets",
+          "win_taskbar_hide_chat",
+          "win_taskbar_hide_task_view",
+          "win_taskbar_disable_copilot_button",
+          "win_taskbar_disable_news_interests",
+          "win_start_disable_recommendations",
+          "win_start_disable_suggestions",
+          "win_start_disable_bing_search",
+          "win_uwp_disable_cortana_policy",
+          "win_uwp_disable_edge_preload",
+          "win_uwp_disable_edge_startup_boost",
+          "win_ctx_remove_cast_to_device",
+          "win_ctx_remove_edit_with_clipchamp",
+          "win_ctx_remove_share_modern"
+        ],
+        "linux": [
+          "linux_gnome_disable_animations",
+          "linux_gnome_disable_hot_corners",
+          "linux_gnome_disable_event_sounds",
+          "linux_kde_animation_speed_instant",
+          "linux_kde_disable_baloo",
+          "linux_kde_kwin_disable_blur",
+          "linux_kde_disable_splash",
+          "linux_systemd_fast_stop_timeout",
+          "linux_systemd_journal_max_use_200m",
+          "linux_systemd_journal_max_age_14d",
+          "linux_systemd_disable_cups_browsed",
+          "linux_systemd_disable_apport",
+          "linux_systemd_disable_whoopsie",
+          "linux_clean_coredump_storage_none"
+        ],
+        "macos": [
+          "mac_ui_fast_window_resize",
+          "mac_ui_disable_window_open_anim",
+          "mac_ui_disable_quicklook_anim",
+          "mac_ui_disable_finder_animations",
+          "mac_dock_autohide",
+          "mac_dock_autohide_delay_zero",
+          "mac_dock_autohide_time_fast",
+          "mac_dock_hide_recents",
+          "mac_dock_minimize_scale",
+          "mac_dock_disable_launch_bounce",
+          "mac_spot_hide_menubar_icon",
+          "mac_clean_auto_empty_trash_30d",
+          "mac_clean_disable_startup_chime",
+          "mac_shot_disable_shadow",
+          "mac_shot_disable_thumbnail"
+        ]
+      }
+    }
+  }
+}

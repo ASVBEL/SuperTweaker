@@ -325,23 +325,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-
       - name: Install GTK4 and Libadwaita introspection data
         run: |
           set -euo pipefail
           sudo apt-get update
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
-            python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-adw-1 \
+            python3 python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-adw-1 \
             libgtk-4-1 libadwaita-1-0
 
       - name: Verify Python syntax and GTK4/Libadwaita structure
         run: |
           set -euo pipefail
-          python3 -m py_compile apps/linux/engine.py apps/linux/helper.py apps/linux/supertweaker.py
+          # Distro PyGObject lives on the system interpreter, not the hosted toolcache Python.
+          /usr/bin/python3 -m py_compile apps/linux/engine.py apps/linux/helper.py apps/linux/supertweaker.py
           test -x apps/linux/run.sh
           test -f apps/linux/engine.py
           test -f apps/linux/helper.py
@@ -350,7 +346,7 @@ jobs:
           grep -q 'gi.require_version("Adw", "1")' apps/linux/supertweaker.py
           grep -q 'Adw.Application' apps/linux/supertweaker.py
           grep -q 'from engine import' apps/linux/supertweaker.py
-          python3 - <<'PY'
+          /usr/bin/python3 - <<'PY'
           import ast
           from pathlib import Path
           for name in ("engine.py", "helper.py", "supertweaker.py"):
@@ -384,7 +380,7 @@ jobs:
             "dist/${pkg}/apps/linux/helper.py" \
             "dist/${pkg}/apps/linux/supertweaker.py"
           # engine.py resolves catalogs from parents[2], so keep apps/linux + catalog layout.
-          python3 - <<PY
+          /usr/bin/python3 - <<PY
           from pathlib import Path
           root = Path("dist/${pkg}")
           engine = (root / "apps/linux/engine.py").read_text(encoding="utf-8")

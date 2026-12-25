@@ -1,121 +1,72 @@
-# SuperTweaker
+# SuperTweaker v3.0
 
-> Windows (`x86` / `x64` / `ARM64`) + Linux (`amd64` / `arm64` / `armv7`) + macOS (`Apple Silicon arm64` & `Intel x86_64`) in one repository.
+Native desktop suite for Windows, macOS, and Linux. No localhost server, no browser UI, no WebView.
 
-## SuperTweaker v2.0 desktop UI
+The tweak catalog is data: `catalog/windows.json`, `catalog/macos.json`, `catalog/linux.json`, `catalog/presets.json`.
 
-v2.0 adds a native-feeling desktop app on top of the existing CLI scripts. The window auto-selects Windows 11 Fluent, macOS HIG, or Linux Libadwaita styling from the host OS via `data-os`, with a live switcher in the TopBar and Settings. It uses a TopBar, 10-category Sidebar, and StatusBar, with instant RU+EN `Ctrl+K` search, chip filters, expandable tweak details, a batch queue with Sticky Apply Bar, Instant Apply, five presets with Preview Diff, and Backup & Restore.
+## Credits
 
-```bash
-./gui.sh                         # Linux / macOS
-# Windows: gui.bat
-```
+SuperTweaker v3.0 uses ideas and work from **Mark Adderly** ([MarkAdderly/MakuTweaker](https://github.com/MarkAdderly/MakuTweaker), MIT) with the author's personal permission. See `CREDITS.md` and `THIRD_PARTY_LICENSES.md`.
 
-From source:
+## Run
 
-```bash
-cd desktop
-go build -o supertweaker .
-./supertweaker                   # opens http://127.0.0.1:17890
-```
-
-Catalogs live in `desktop/catalogs/` and use Cloudy’s canonical `schema_version: 2.0` dataset: 116 Windows + 113 Linux + 116 macOS = **345** tweaks. Each tweak carries `ui_category`, `control_type`, `presets`, and `conflicts_with`. Empty sidebar categories are hidden per OS. One-shot cleanup actions use a Run button and are never marked Applied from status checks. `requires_restart` supports `none`, `reboot`, `logoff`, `explorer`, `finder`, `dock`, and `systemuiserver`. Live apply is limited to the host OS; use Dry-Run or `SUPERTWEAKER_MOCK=1` for previews. User-session tweaks run unelevated; `requires_admin` tweaks are batched into one UAC / `pkexec` / `sudo` helper.
-
-Cross-compile:
+### Linux (GTK4 + Libadwaita)
 
 ```bash
-cd desktop
-CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o dist/supertweaker-windows-amd64.exe .
-CGO_ENABLED=0 GOOS=windows GOARCH=arm64 go build -o dist/supertweaker-windows-arm64.exe .
-CGO_ENABLED=0 GOOS=linux   GOARCH=amd64 go build -o dist/supertweaker-linux-amd64 .
-CGO_ENABLED=0 GOOS=linux   GOARCH=arm64 go build -o dist/supertweaker-linux-arm64 .
-CGO_ENABLED=0 GOOS=darwin  GOARCH=amd64 go build -o dist/supertweaker-macos-amd64 .
-CGO_ENABLED=0 GOOS=darwin  GOARCH=arm64 go build -o dist/supertweaker-macos-arm64 .
+./apps/linux/run.sh
 ```
 
-All-in-one interactive checkbox-style system tweaker, junk cleaner, and developer setup toolkit for **Windows** (Windows 7 32-bit x86 through Windows 11 x64/ARM64), **Linux** (**Ubuntu**, **Debian**, **Linux Mint**, and **Arch Linux** on `amd64`/`arm64`/`armv7`), and **macOS** (macOS 12 Monterey through macOS 15 Sequoia+ on **Apple Silicon `arm64`** & **Intel `x86_64`**) — in **one single repository**.
+The GUI refuses to start as root. System tweaks go through `pkexec` and `apps/linux/helper.py`, which accepts only catalog tweak ids.
 
-## Pick Your OS / Выбери свою ОС
-
-### Windows (Windows 7 x86/x64, 8, 8.1, 10, 11 x64 & ARM64)
-
-Double-click **`boost.bat`** (or `windows\run.bat`), or run in PowerShell (compatible with **PowerShell 2.0, 5.1, and 7+**):
+### Windows (C# / .NET 8 / WPF + MicaWPF)
 
 ```powershell
-git clone https://github.com/TeamOfCats/SuperTweaker.git
-cd SuperTweaker
-.\boost.bat                                                      # interactive OS launcher
-.\windows\win-boost.ps1                                          # auto-detect OS & arch (x86/x64/ARM64)
-.\windows\win-boost.ps1 -DryRun -Preset Developer                # preview without changes
-.\windows\win-boost.ps1 -DryRun -SimOS Win7 -SimArch x86 -Preset Full  # preview Win 7 32-bit
-.\windows\win-boost.ps1 -Restore                                 # exact rollback
+dotnet publish apps/windows/SuperTweaker/SuperTweaker.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
 ```
 
-### Linux (Ubuntu, Debian, Linux Mint, Arch Linux — `amd64` / `arm64` / `armv7`)
+The app starts as the current user (`asInvoker`). HKLM, services, and `powercfg` run in an elevated helper (`--helper <id> <apply|restore>`).
+
+### macOS (SwiftUI / AppKit)
 
 ```bash
-git clone https://github.com/TeamOfCats/SuperTweaker.git
-cd SuperTweaker
-./boost.sh                                      # pick distro or auto-detect
-./linux/linux-boost.sh --dry-run --preset developer
-./linux/linux-boost.sh --preset cleanup --yes
-./linux/linux-boost.sh --restore                # exact rollback
+cd apps/macos
+swift build -c release
+.build/release/SuperTweaker
 ```
 
-### macOS (Apple Silicon `arm64` & Intel `x86_64`)
+The GUI never runs as root. Privileged commands use `osascript` with administrator privileges. Persistent file limits use a LaunchDaemon and `kern.maxfiles`, not `/etc/launchd.conf`.
 
-Works out of the box with stock macOS `/bin/bash` **3.2** (no extra dependencies):
+## Catalog
+
+Regenerate from the v2 catalogs plus v3 extras:
 
 ```bash
-git clone https://github.com/TeamOfCats/SuperTweaker.git
-cd SuperTweaker
-./boost.sh                                                      # auto-dispatches to macos/mac-tweaker.sh
-./macos/mac-tweaker.sh --dry-run --preset safe --non-interactive
-./macos/mac-tweaker.sh --preset dev --non-interactive           # Apple Silicon (/opt/homebrew) or Intel (/usr/local)
-./macos/mac-tweaker.sh --status
-./macos/mac-tweaker.sh --restore                                # exact rollback
+python3 tools/generate_v3.py
+python3 tools/postprocess_catalogs.py
+python3 tests/validate_catalogs.py
+python3 tests/test_engine.py
 ```
 
-## Что внутри (RU)
+Each OS catalog has at least 305 unique tweaks. Presets: `quick`, `video`, `gaming`, `streaming`, `audio`, `dev`, `privacy`, `battery`, `clean`.
 
-- **Один репозиторий под все ОС (Windows + Linux + macOS):** выбираешь свою систему (или скрипт определяет её сам) и отмечаешь галочками `[x]` / `[ ]` только то, что хочешь сделать со своим компьютером. Ничего не запускается без твоего выбора.
-- **Windows (7 x86/x64 → 11 x64 / ARM64):**
-  - Работает даже на встроенном в Windows 7 **PowerShell 2.0** (а также на PS 5.1 и 7+).
-  - Неподходящие твики автоматически помечаются `[N/A]` и не ломают старую ОС.
-  - На Windows 10/11 (x64 & ARM64) программы ставятся через `winget` с учётом архитектуры; на Windows 7/8/8.1 (x86/x64) подбираются совместимые официальные установщики.
-- **Linux (Ubuntu, Debian, Linux Mint, Arch Linux — `amd64` / `arm64` / `armv7`):** автоопределение по `/etc/os-release` (`apt` / `pacman`), очистка кэшей, журналов и миниатюр, установка инструментов разработчика, оптимизация через `/etc/sysctl.d/99-linux-boost.conf`, алиасы в `~/.bashrc` / `~/.zshrc` строго в маркерном блоке и твики GNOME/Cinnamon.
-- **macOS (Apple Silicon `arm64` и Intel `x86_64`):**
-  - Полная совместимость со встроенным в macOS `/bin/bash` 3.2 (без сторонних зависимостей).
-  - Автоопределение архитектуры (`arm64` → `/opt/homebrew`, `x86_64` → `/usr/local`), пресеты `safe` / `dev` / `full`, `--dry-run`, `--status` и точный откат `--restore` из `~/.local/state/supertweaker/macos-baseline.tsv`.
-  - Ускорение Dock и анимаций, быстрый повтор клавиш, настройки Finder и скриншотов (PNG без тени в `~/Desktop/Screenshots`, без `.DS_Store` на USB/сети), отключение лишней телеметрии Siri/CrashReporter, безопасная очистка пользовательских кэшей и установка dev-утилит через Homebrew.
+## Safety
 
-## Repository Layout
+- Baseline snapshot before the first change; undo restores baseline values.
+- `GPU Priority` default is 8. USB/PCIe ASPM keep AC and DC. NTFS last-access and 8dot3 restore the original 0..3 value.
+- `AllowTelemetry=1` on Home/Pro. `SystemResponsiveness=10`. `kernel.split_lock_mitigate=0`. `vm.max_map_count=2147483642`.
+- UWP removal calls `Remove-AppxPackage` and `Remove-AppxProvisionedPackage`, with a critical-package deny-list.
+- `hosts` edits stay inside the SuperTweaker marker block and never delete user `microsoft.com` lines.
+- Empty `catch` blocks are not used; operations write a structured execution log.
+- Red lines: no UAC/SmartScreen/VBS/Defender/SIP/Gatekeeper/SELinux disable, no pagefile disable, no full Windows Update disable.
 
-| Path | Purpose |
-| --- | --- |
-| `boost.bat` | Windows root launcher (auto-detect or preview any Windows version) |
-| `boost.sh` | Unified Unix root launcher (dispatches macOS → `macos/mac-tweaker.sh`, Linux → `linux/linux-boost.sh`) |
-| `windows/` | [win-boost](windows/README.md) — Windows 7 x86/x64 → Windows 11 x64/ARM64 tweaker, uninstaller & tests |
-| `linux/` | [linux-boost](linux/README.md) — Ubuntu / Debian / Mint / Arch (`amd64`/`arm64`/`armv7`) tweaker, uninstaller & tests |
-| `macos/` | [mac-tweaker](macos/README.md) — macOS Apple Silicon (`arm64`) & Intel (`x86_64`) tweaker, uninstaller & tests |
-| `desktop/` | SuperTweaker v2.0 Fluent desktop UI, catalogs, and local API |
-| `gui.sh` / `gui.bat` | Launch the v2.0 desktop UI without changing the classic CLI |
+## v2 archive
 
-## Testing
+The v2 localhost UI lives in `archive/v2/`. CLI scripts remain in `windows/`, `linux/`, and `macos/`.
 
-```bash
-./macos/tests/test_mac_tweaker.sh          # sandbox tests (arm64, x86_64, presets, restore, bash 3.2 check)
-./linux/tests/test_linux_boost.sh          # 50 sandbox tests (Ubuntu, Debian, Mint, Arch)
-python3 windows/tests/test_win_boost.py    # PowerShell 2.0/5.1/7+ syntax & OS/Arch matrix verifier
-(cd desktop && go test ./...)              # catalogs, RestartSpec, API, UI, cross-compile
-```
+---
 
-On Windows:
+# SuperTweaker v3.0 (RU)
 
-```powershell
-.\windows\tests\Test-WinBoost.ps1
-```
+Нативные приложения: Windows WPF, macOS SwiftUI, Linux GTK4/Libadwaita. Каталог — JSON. Подборки: видеомонтаж, гейминг, стриминг, студийный звук, разработка, приватность, автономность.
 
-## License
-
-MIT — see [LICENSE](LICENSE).
+Благодарность: **Марк Аддерли (Mark Adderly)**, автор [MakuTweaker](https://github.com/MarkAdderly/MakuTweaker). Идеи использованы с личного разрешения автора.
